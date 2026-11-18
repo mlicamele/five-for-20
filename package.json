@@ -1,0 +1,11 @@
+{
+  "name": "five-for-20",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.8.1"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm --prefix client run dev\" \"npm --prefix server run start\"",
+    "format": "prettier --write ./client"
+  }
+}

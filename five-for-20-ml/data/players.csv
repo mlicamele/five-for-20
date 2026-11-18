@@ -1,0 +1,241 @@
+id,category,name,role,franchise,color,speed,rebounding,playmaking,finishing,shooting,defense,description,basketball_traits
+nba_01,nba,Michael Jordan,guard,Chicago Bulls,#CE1141,10,6,8,10,9,10,Six-time champion and six-time Finals MVP with the Bulls.,"Elite scorer, lockdown defender, and the most competitive player ever."
+nba_02,nba,LeBron James,wing,Miami Heat,#98002E,9,8,10,10,7,8,Four-time champion and the NBA's all-time leading scorer.,Point guard vision in a power forward's body; does everything well.
+nba_03,nba,Kareem Abdul-Jabbar,big,Milwaukee Bucks,#00471B,5,9,6,10,6,8,Six-time champion and six-time MVP.,Unblockable skyhook and a dominant presence at the rim.
+nba_04,nba,Magic Johnson,guard,Los Angeles Lakers,#552583,8,7,10,8,6,6,Five-time champion who led the Showtime Lakers.,"6'9"" point guard with all-time passing and fast-break flair."
+nba_05,nba,Larry Bird,wing,Boston Celtics,#007A33,5,8,8,7,10,7,Three-time MVP and Celtics legend.,Deadly shooter and brilliant passer with elite court sense.
+nba_06,nba,Stephen Curry,guard,Golden State Warriors,#1D428A,8,3,7,5,8,4,Four-time champion and the greatest shooter in NBA history.,Unlimited range and constant off-ball movement that bends defenses.
+nba_07,nba,Kobe Bryant,guard,Los Angeles Lakers,#552583,9,5,7,10,10,10,Five-time champion and Lakers icon.,Fearless scorer with flawless footwork and tough defense.
+nba_08,nba,Shaquille O'Neal,big,Los Angeles Lakers,#552583,4,7,3,7,2,6,Four-time champion and one of the most dominant centers ever.,Unstoppable size and strength in the paint; can't shoot free throws.
+nba_09,nba,Tim Duncan,big,San Antonio Spurs,#8A8D8F,4,9,5,8,5,9,Five-time champion and Spurs cornerstone.,Fundamentally perfect big man; elite rebounder and rim protector.
+nba_10,nba,Hakeem Olajuwon,big,Houston Rockets,#CE1141,9,10,6,10,6,10,Two-time champion known as The Dream.,Dream Shake post moves plus elite shot blocking and steals.
+nba_11,nba,Nikola Jokic,big,Denver Nuggets,#0E2240,5,10,10,10,9,7,Multiple-time MVP and an NBA champion with the Nuggets.,"The best passing big man ever, with soft touch and great rebounding."
+nba_12,nba,Giannis Antetokounmpo,big,Milwaukee Bucks,#00471B,10,10,8,10,4,10,Two-time MVP and an NBA champion with the Bucks.,"Huge strides, freakish length, and relentless attacks on the rim."
+nba_13,nba,Kevin Durant,wing,Oklahoma City Thunder,#007AC1,8,8,7,10,10,8,Two-time champion and one of the best scorers ever.,Seven-footer who shoots like a guard; nearly impossible to block.
+nba_14,nba,Shai Gilgeous-Alexander,guard,Oklahoma City Thunder,#007AC1,10,5,7,10,9,9,MVP and Finals MVP who led the Thunder to a title.,Crafty driver with a smooth midrange game who draws tons of fouls.
+nba_15,nba,Victor Wembanyama,big,San Antonio Spurs,#8A8D8F,8,10,6,10,8,10,Generational French big man and Rookie of the Year.,"Over 7'4"" with guard skills; blocks everything and can shoot threes."
+nba_16,nba,Luka Doncic,guard,Dallas Mavericks,#00538C,5,8,10,8,9,4,Slovenian superstar and perennial MVP candidate.,"Step-back threes, elite passing, and total control of the pace."
+nba_17,nba,Wilt Chamberlain,big,Philadelphia 76ers,#006BB6,7,10,6,10,3,9,Two-time champion who once scored 100 points in a game.,Overwhelming size and athleticism; holds the career rebounding record.
+nba_18,nba,Bill Russell,big,Boston Celtics,#007A33,6,8,5,5,2,8,Eleven-time champion with the Celtics.,The ultimate defensive anchor and winner; dominant rebounder.
+nba_19,nba,Kevin Garnett,big,Minnesota Timberwolves,#0C2340,8,10,6,9,6,10,Champion and former MVP with relentless intensity.,Versatile defender with a reliable jumper and nonstop energy.
+nba_20,nba,Dirk Nowitzki,big,Dallas Mavericks,#00538C,3,5,3,5,6,3,"Champion and Finals MVP, Mavericks legend.",Seven-footer with a one-legged fadeaway nobody could guard.
+nba_21,nba,Allen Iverson,guard,Philadelphia 76ers,#006BB6,8,3,6,7,6,5,MVP and four-time scoring champion despite his small size.,"Blinding quickness, killer crossover, and fearless drives."
+nba_22,nba,Dwyane Wade,guard,Miami Heat,#98002E,9,5,7,10,5,8,Three-time champion and Heat legend.,Explosive slasher and one of the best shot-blocking guards ever.
+nba_23,nba,Chris Paul,guard,New Orleans Hornets,#00788C,8,4,9,6,8,8,Twelve-time All-Star known as the Point God.,Elite passer and ball protector with pesky on-ball defense.
+nba_24,nba,Jayson Tatum,wing,Boston Celtics,#007A33,6,6,5,7,7,6,Champion and the Celtics' star forward.,Smooth three-level scorer with size and solid defense.
+nba_25,nba,Anthony Edwards,guard,Minnesota Timberwolves,#0C2340,9,6,6,9,8,7,Explosive young star known as Ant-Man.,Powerful athlete who attacks the rim and can get hot from deep.
+nba_26,nba,Joel Embiid,big,Philadelphia 76ers,#006BB6,5,8,5,8,6,7,Former MVP and dominant two-way center.,"Huge, skilled post scorer with a midrange jumper and rim protection."
+nba_27,nba,Kawhi Leonard,wing,Toronto Raptors,#CE1141,7,7,5,8,8,10,Two-time champion and two-time Finals MVP.,"Massive hands, lockdown defense, and a deadly midrange game."
+nba_28,nba,Anthony Davis,big,Los Angeles Lakers,#552583,6,8,4,8,4,8,Champion and one of the best defensive bigs of his era.,Long shot blocker who finishes everything around the rim.
+nba_29,nba,Jimmy Butler,wing,Miami Heat,#98002E,6,5,5,6,5,6,Six-time All-Star known for playoff toughness.,Physical two-way wing who gets to the line and guards anyone.
+nba_30,nba,Ja Morant,guard,Memphis Grizzlies,#5D76A9,8,4,6,7,4,3,High-flying guard and former Most Improved Player.,Absurd athleticism and acrobatic finishes for his size.
+nba_31,nba,Steve Nash,guard,Phoenix Suns,#E56020,6,2,7,4,7,2,Two-time MVP and an elite point guard.,Pinpoint passer and one of the most efficient shooters ever.
+nba_32,nba,James Harden,guard,Houston Rockets,#CE1141,5,5,9,7,8,4,Former MVP and three-time scoring champion.,"Step-back threes, elite passing, and great at drawing fouls."
+nba_33,nba,Dennis Rodman,big,Detroit Pistons,#C8102E,4,6,2,3,1,6,Five-time champion and seven-time rebounding champion.,Relentless rebounder and defender; won't score much.
+nba_34,nba,Draymond Green,big,Golden State Warriors,#1D428A,5,6,7,4,3,7,Four-time champion and Defensive Player of the Year.,Defensive quarterback and great passer; limited scorer.
+nba_35,nba,Scottie Pippen,wing,Chicago Bulls,#CE1141,9,7,9,7,6,10,Six-time champion alongside Jordan.,"Long, versatile defender who can run the offense as a forward."
+nba_36,nba,Charles Barkley,big,Phoenix Suns,#E56020,5,7,5,7,3,4,Former MVP nicknamed the Round Mound of Rebound.,Undersized but powerful rebounder and bully-ball scorer.
+nba_37,nba,Karl Malone,big,Utah Jazz,#002B5C,5,7,4,8,4,6,Two-time MVP known as The Mailman.,"Strong, durable finisher on the pick and roll; always delivers."
+nba_38,nba,John Stockton,guard,Utah Jazz,#002B5C,5,2,7,4,5,6,NBA all-time leader in assists and steals.,Elite passer and pick-and-roll maestro; tough defender.
+nba_39,nba,Ray Allen,guard,Boston Celtics,#007A33,4,3,3,4,6,4,Two-time champion with one of the most famous clutch threes.,Textbook jump shot and great movement off screens.
+nba_40,nba,Reggie Miller,guard,Indiana Pacers,#FDBB30,4,2,3,3,6,3,Pacers legend and famous clutch shooter.,Long-range sniper who thrives in big moments.
+nba_41,nba,Damian Lillard,guard,Portland Trail Blazers,#E03A3E,6,3,6,5,7,3,Nine-time All-Star known for logo threes.,Range from anywhere and ice-cold in clutch moments.
+nba_42,nba,Kyrie Irving,guard,Cleveland Cavaliers,#860038,9,4,8,10,9,5,Champion with some of the best handles ever.,Wizard ball handler and creative finisher at the rim.
+nba_43,nba,Tracy McGrady,wing,Orlando Magic,#0077C0,8,6,7,8,8,6,Two-time scoring champion and Hall of Famer.,"Long, smooth scorer who could take over any game."
+nba_44,nba,Vince Carter,wing,Toronto Raptors,#CE1141,7,4,4,8,7,4,Eight-time All-Star and legendary dunker.,Spectacular athlete with a reliable outside shot.
+nba_45,nba,Dwight Howard,big,Orlando Magic,#0077C0,4,6,2,6,1,6,Champion and three-time Defensive Player of the Year.,Physical rebounder and shot blocker; no jump shot.
+nba_46,nba,Klay Thompson,guard,Golden State Warriors,#1D428A,4,3,2,3,6,5,Four-time champion and one half of the Splash Brothers.,Pure catch-and-shoot sniper and strong perimeter defender.
+nba_47,nba,Jalen Brunson,guard,New York Knicks,#F58426,5,3,5,5,5,3,Knicks star guard and clutch scorer.,Crafty footwork and a reliable midrange game.
+nba_48,nba,Tyrese Haliburton,guard,Indiana Pacers,#FDBB30,5,3,7,3,5,3,All-Star point guard and elite passer.,"Fast pace, high assists, and very few turnovers."
+nba_49,nba,Devin Booker,guard,Phoenix Suns,#E56020,5,3,5,5,6,3,Four-time All-Star who once scored 70 points.,Smooth shotmaker from every spot on the floor.
+nba_50,nba,Bam Adebayo,big,Miami Heat,#98002E,5,6,4,5,2,6,Versatile big man and multiple-time All-Defensive pick.,Can guard all five positions and pass out of the post.
+nba_51,nba,Rudy Gobert,big,Utah Jazz,#002B5C,3,6,2,4,1,6,Four-time Defensive Player of the Year.,Elite rim protector and rebounder; limited offense.
+nba_52,nba,Cooper Flagg,wing,Dallas Mavericks,#00538C,6,6,5,6,5,6,Former Duke star and the No. 1 pick in the 2025 draft.,"Long, high-energy two-way forward who does a bit of everything."
+nba_53,nba,Alex Caruso,guard,Los Angeles Lakers,#552583,4,3,3,3,4,5,Champion and fan-favorite defensive guard.,Pesky perimeter defender who makes winning hustle plays.
+nba_54,nba,Marcus Smart,guard,Boston Celtics,#007A33,4,3,4,3,3,5,Former Defensive Player of the Year.,"Tough, physical defender and emotional leader."
+nba_55,nba,Steven Adams,big,Oklahoma City Thunder,#007AC1,2,6,2,4,1,4,Strong New Zealand center known for screens.,Massive screens and offensive rebounding; slow and no jumper.
+nba_56,nba,Kyle Korver,wing,Atlanta Hawks,#E03A3E,3,2,2,2,6,2,One of the best three-point shooters ever.,Elite spot-up shooter; not much else.
+nba_57,nba,JaVale McGee,big,Golden State Warriors,#1D428A,4,5,1,5,1,4,Three-time champion and frequent highlight-reel blooper.,"Long, bouncy shot blocker and lob target; can't shoot."
+nba_58,nba,Boban Marjanovic,big,Dallas Mavericks,#00538C,1,6,2,5,2,2,"Fan-favorite 7'4"" Serbian center.",Gigantic hands and easy layups; very slow.
+nba_59,nba,Brian Scalabrine,big,Boston Celtics,#007A33,3,3,3,3,4,3,Champion and cult hero known as the White Mamba.,Great teammate and bench cheerleader; limited athleticism.
+nba_60,nba,Tacko Fall,big,Boston Celtics,#007A33,1,5,1,5,1,4,"7'6"" fan favorite from UCF.",Can nearly dunk without jumping; struggles with speed.
+nba_61,nba,Oscar Robertson,guard,Cincinnati Royals,#0046AD,7,8,10,8,7,6,Hall of Famer who averaged a triple-double for the 1961-62 season.,"The original triple-double machine; big, strong guard who does it all."
+nba_62,nba,Jerry West,guard,Los Angeles Lakers,#552583,8,5,8,8,9,8,Lakers legend whose silhouette is the NBA logo.,Clutch shooter and tough defender; nicknamed Mr. Clutch.
+nba_63,nba,Elgin Baylor,wing,Los Angeles Lakers,#552583,7,8,6,8,6,6,Lakers Hall of Famer who pioneered hang-time scoring.,Acrobatic scorer and strong rebounder for a forward.
+nba_64,nba,Julius Erving,wing,Philadelphia 76ers,#006BB6,8,6,6,9,5,6,"Dr. J, the 1981 MVP and a 1983 champion with the 76ers.",Legendary leaper who glides to the rim from anywhere.
+nba_65,nba,Moses Malone,big,Philadelphia 76ers,#006BB6,4,6,2,6,2,4,Three-time MVP who led the 1983 76ers to a title.,One of the greatest offensive rebounders ever; relentless in the paint.
+nba_66,nba,David Robinson,big,San Antonio Spurs,#8A8D8F,8,9,4,9,5,10,"The Admiral, the 1995 MVP and a two-time champion.","Fast, athletic center who blocks shots and runs the floor."
+nba_67,nba,Patrick Ewing,big,New York Knicks,#F58426,5,7,3,7,5,7,Knicks legend and 11-time All-Star.,Physical rim protector with a smooth baseline jumper.
+nba_68,nba,Isiah Thomas,guard,Detroit Pistons,#C8102E,8,4,9,6,6,5,Led the Bad Boy Pistons to two titles.,"Quick, tough point guard and creative passer."
+nba_69,nba,Gary Payton,guard,Seattle SuperSonics,#00653A,7,4,7,5,5,9,"The Glove, the 1996 Defensive Player of the Year.",Smothering on-ball defender and constant trash talker.
+nba_70,nba,Jason Kidd,guard,New Jersey Nets,#002A60,7,6,8,4,4,7,Hall of Fame point guard and triple-double machine.,Elite passer and rebounder for a guard; great defender.
+nba_71,nba,Paul Pierce,wing,Boston Celtics,#007A33,4,4,4,6,6,5,"The Truth, the 2008 Finals MVP with the Celtics.",Crafty scorer with a deadly step-back.
+nba_72,nba,Carmelo Anthony,wing,New York Knicks,#F58426,4,5,3,6,5,3,Ten-time All-Star and the 2013 scoring champion.,Pure scorer with a jab step and smooth midrange game.
+nba_73,nba,Russell Westbrook,guard,Oklahoma City Thunder,#007AC1,10,9,9,8,4,6,2017 MVP who averaged a triple-double for the season.,Relentless athlete who attacks the rim and crashes the boards.
+nba_74,nba,Paul George,wing,Oklahoma City Thunder,#007AC1,6,6,5,6,7,8,Multiple-time All-Star and two-way wing.,"Long, smooth shooter and strong perimeter defender."
+nba_75,nba,Donovan Mitchell,guard,Cleveland Cavaliers,#860038,6,3,4,6,6,4,Explosive All-Star scoring guard.,Quick first step and big-time scoring bursts.
+nba_76,nba,Trae Young,guard,Atlanta Hawks,#E03A3E,4,2,6,4,5,2,All-Star point guard with deep range.,Logo-range shooter and elite passer; weak on defense.
+nba_77,nba,Paolo Banchero,wing,Orlando Magic,#0077C0,5,5,4,6,4,4,2023 Rookie of the Year and the Magic's star forward.,"Big, skilled forward who handles and scores inside."
+nba_78,nba,Chet Holmgren,big,Oklahoma City Thunder,#007AC1,6,6,3,6,6,7,7-foot-1 shot blocker who won a title with the Thunder.,Long rim protector who can also hit threes.
+nba_79,nba,Manute Bol,big,Washington Bullets,#E31837,2,5,1,2,2,6,"7'7"" center, one of the tallest players ever.",Huge shot blocker; very thin and limited on offense.
+nba_80,nba,Muggsy Bogues,guard,Charlotte Hornets,#00788C,5,2,5,2,3,4,"At 5'3"", the shortest player in NBA history.",Lightning quick and a pesky ball hawk; can't rebound.
+pkmn_01,pokemon,Mewtwo,wing,Psychic,#F95587,9,7,8,10,10,8,Genetically engineered Psychic legendary created from Mew.,Telekinesis guides every shot; incredible power and intelligence.
+pkmn_02,pokemon,Arceus,big,Normal,#A8A77A,8,9,8,10,8,9,Legendary said to have created the Pokémon universe.,Can change its type to counter any opponent.
+pkmn_03,pokemon,Rayquaza,big,Dragon,#6F35FC,10,10,6,10,7,8,Dragon and Flying legendary that lives in the ozone layer.,"Huge, fast, and powerful; dominates the air."
+pkmn_04,pokemon,Charizard,wing,Fire,#EE8130,9,8,5,10,8,7,"Fire and Flying starter evolution, beloved since Gen 1.",Flies for dunks and breathes fire; can be hotheaded.
+pkmn_05,pokemon,Pikachu,guard,Electric,#F7D02C,10,3,7,6,8,5,Electric mouse and Ash's partner.,Quick Attack speed and electric energy; small for the paint.
+pkmn_06,pokemon,Lucario,wing,Fighting,#C22E28,9,5,9,9,9,9,Fighting and Steel Pokémon that reads aura.,Senses opponents' moves before they happen; great all-around.
+pkmn_07,pokemon,Gengar,guard,Ghost,#735797,10,4,10,6,9,6,Mischievous Ghost and Poison Pokémon.,Phases through defenders and loves tricking opponents.
+pkmn_08,pokemon,Dragonite,big,Dragon,#6F35FC,7,10,6,10,4,8,Kind-hearted Dragon that can circle the globe quickly.,"Strong, tough, and a reliable finisher."
+pkmn_09,pokemon,Tyranitar,big,Rock,#B6A136,4,10,3,10,3,9,Armored Rock and Dark pseudo-legendary.,Bulldozes into the paint with near-impenetrable armor.
+pkmn_10,pokemon,Garchomp,wing,Dragon,#6F35FC,10,9,4,10,5,9,Dragon and Ground pseudo-legendary that flies like a jet.,Blazing speed with sharp scales that deter defenders.
+pkmn_11,pokemon,Mew,guard,Psychic,#F95587,10,5,10,8,10,8,Mythical Pokémon said to contain the DNA of all Pokémon.,Can learn any move; playful and creative passer.
+pkmn_12,pokemon,Lugia,big,Psychic,#F95587,9,10,7,9,7,10,Legendary guardian of the seas.,Enormous wingspan blocks shots and grabs every rebound.
+pkmn_13,pokemon,Ho-Oh,big,Fire,#EE8130,9,10,6,10,6,9,Rainbow legendary bird from Johto.,"Big, powerful, and can revive teammates."
+pkmn_14,pokemon,Groudon,big,Ground,#E2BF65,3,10,3,10,3,9,Legendary that expanded the continents.,Massive strength under the rim; slow up the court.
+pkmn_15,pokemon,Kyogre,big,Water,#6390F0,5,10,4,10,6,9,Legendary that expanded the seas.,Huge presence that floods the paint.
+pkmn_16,pokemon,Snorlax,big,Normal,#A8A77A,1,8,2,6,1,8,Giant sleepy Pokémon that blocks roads.,"Unmovable wall on defense, if it's awake."
+pkmn_17,pokemon,Blastoise,big,Water,#6390F0,4,8,5,7,10,8,Water starter evolution with cannons on its shell.,Built-in water cannons make it a natural shooter.
+pkmn_18,pokemon,Venusaur,big,Grass,#7AC74C,3,7,5,6,5,7,Grass starter evolution with a flower on its back.,Vine Whip snags rebounds and passes; slow but sturdy.
+pkmn_19,pokemon,Greninja,guard,Water,#6390F0,10,5,9,9,10,7,Ninja frog and Ash's star Pokémon in Kalos.,Ninja speed and water shuriken; crafty and elusive.
+pkmn_20,pokemon,Gyarados,big,Water,#6390F0,5,8,3,8,4,5,Fearsome sea serpent that evolves from Magikarp.,"Huge, intimidating, and strong; bad passer."
+pkmn_21,pokemon,Machamp,big,Fighting,#C22E28,5,8,6,8,3,7,Fighting Pokémon with four arms.,Four arms means four hands for rebounds and blocks.
+pkmn_22,pokemon,Alakazam,guard,Psychic,#F95587,6,3,8,3,8,3,"Psychic with an IQ around 5,000.",Brilliant playmaker and accurate shooter; physically frail.
+pkmn_23,pokemon,Metagross,big,Steel,#B7B7CE,5,10,8,9,7,10,Steel and Psychic pseudo-legendary with four brains.,Supercomputer brain plus steel body; elite defender.
+pkmn_24,pokemon,Lapras,big,Water,#6390F0,4,6,7,4,5,6,Gentle Water and Ice Pokémon that ferries people.,"Smart, kind team player who sees the whole floor."
+pkmn_25,pokemon,Eevee,guard,Normal,#A8A77A,6,3,5,4,4,3,Adaptable Normal Pokémon with many evolutions.,Versatile and quick; tiny and not very strong.
+pkmn_26,pokemon,Umbreon,wing,Dark,#705746,6,4,4,4,3,8,Dark Eeveelution that glows under the moon.,"Stealthy, durable defender who shuts down opponents."
+pkmn_27,pokemon,Espeon,guard,Psychic,#F95587,7,4,7,4,7,4,Psychic Eeveelution that senses the future.,Predicts plays before they happen; great passer.
+pkmn_28,pokemon,Vaporeon,wing,Water,#6390F0,5,6,4,5,5,5,Water Eeveelution that can melt into water.,Fluid movement and solid all-around game.
+pkmn_29,pokemon,Jolteon,guard,Electric,#F7D02C,8,3,4,5,6,3,Electric Eeveelution with needle-sharp fur.,Lightning-fast on the break; light frame.
+pkmn_30,pokemon,Flareon,wing,Fire,#EE8130,5,3,3,7,4,3,Fire Eeveelution with a fluffy mane.,Fiery attacker who finishes strong.
+pkmn_31,pokemon,Sylveon,guard,Fairy,#D685AD,5,3,6,4,5,5,Fairy Eeveelution with ribbon-like feelers.,Ribbon feelers feed passes and calm opponents.
+pkmn_32,pokemon,Jigglypuff,guard,Normal,#A8A77A,3,2,4,2,3,3,Singing balloon Pokémon.,Sings opponents to sleep; that's about it.
+pkmn_33,pokemon,Bulbasaur,wing,Grass,#7AC74C,4,4,4,4,3,4,"Grass starter, the first Pokémon in the Pokédex.",Vine Whip and steady effort; small and slow.
+pkmn_34,pokemon,Charmander,guard,Fire,#EE8130,6,3,3,5,4,3,Fire starter with a flame on its tail.,Spirited and quick; small and inexperienced.
+pkmn_35,pokemon,Squirtle,guard,Water,#6390F0,4,4,4,3,5,5,Water starter and leader of the Squirtle Squad.,Water Gun gives it a shooting touch; shell helps on defense.
+pkmn_36,pokemon,Psyduck,wing,Water,#6390F0,3,3,2,3,5,2,Confused duck with constant headaches.,Occasional psychic bursts; usually lost on the court.
+pkmn_37,pokemon,Slowpoke,big,Water,#6390F0,1,5,2,3,2,4,Extremely slow Pokémon that fishes with its tail.,Takes five seconds to notice the ball.
+pkmn_38,pokemon,Magikarp,guard,Water,#6390F0,9,1,1,1,1,1,Famously useless fish Pokémon.,Splash. Does nothing.
+pkmn_39,pokemon,Ditto,wing,Normal,#A8A77A,4,4,5,4,4,4,Purple blob that transforms into anything.,Copies whoever it's guarding.
+pkmn_40,pokemon,Onix,big,Rock,#B6A136,3,8,1,5,1,6,Giant rock snake from Brock's team.,Enormous height for rebounds; clumsy and stiff.
+pkmn_41,pokemon,Scyther,wing,Bug,#A6B91A,9,4,4,7,5,7,Bug and Flying Pokémon with scythe arms.,Ninja-like speed and sharp reflexes on defense.
+pkmn_42,pokemon,Zapdos,wing,Electric,#F7D02C,9,6,5,8,8,5,Legendary Electric bird of the Kanto trio.,"Fast, high-flying, and electric in transition."
+pkmn_43,pokemon,Articuno,wing,Ice,#96D9D6,7,6,6,6,7,8,Legendary Ice bird of the Kanto trio.,Ice-cold under pressure; graceful defender.
+pkmn_44,pokemon,Moltres,wing,Fire,#EE8130,7,6,5,7,6,5,Legendary Fire bird of the Kanto trio.,"Fiery, aggressive attacker in the air."
+pkmn_45,pokemon,Blaziken,wing,Fire,#EE8130,10,6,6,10,6,6,Fire and Fighting Hoenn starter evolution.,Legendary leg strength makes it an elite leaper and finisher.
+pkmn_46,pokemon,Sceptile,guard,Grass,#7AC74C,10,5,6,8,7,5,Grass Hoenn starter evolution.,Agile and quick with sharp leaf blades.
+pkmn_47,pokemon,Swampert,big,Water,#6390F0,5,9,5,8,4,8,Water and Ground Hoenn starter evolution.,"Powerful, sturdy big who controls the boards."
+pkmn_48,pokemon,Infernape,guard,Fire,#EE8130,10,4,7,8,6,5,Fire and Fighting Sinnoh starter evolution.,Acrobatic speed and a fiery competitive streak.
+pkmn_49,pokemon,Incineroar,big,Fire,#EE8130,5,7,5,8,3,7,Fire and Dark wrestler Pokémon from Alola.,Physical heel who bullies opponents in the paint.
+pkmn_50,pokemon,Cinderace,guard,Fire,#EE8130,10,4,7,8,9,4,Fire Galar starter evolution that plays soccer.,Striker footwork and a natural instinct for scoring.
+pkmn_51,pokemon,Mimikyu,guard,Ghost,#735797,5,3,6,4,5,6,Ghost and Fairy Pokémon disguised as Pikachu.,Its disguise absorbs the first hit; sneaky defender.
+pkmn_52,pokemon,Meowth,guard,Normal,#A8A77A,6,2,6,3,5,3,Team Rocket's talking cat.,Talks a big game and scratches for steals.
+pkmn_53,pokemon,Arcanine,wing,Fire,#EE8130,10,6,5,8,5,6,Legendary-looking Fire dog known for incredible speed.,One of the fastest Pokémon; loyal and fierce.
+pkmn_54,pokemon,Gardevoir,guard,Psychic,#F95587,5,4,9,4,7,5,Psychic and Fairy Pokémon that protects its trainer.,"Graceful, smart playmaker who sees the future."
+pkmn_55,pokemon,Salamence,big,Dragon,#6F35FC,9,8,4,9,5,6,Dragon and Flying pseudo-legendary.,Powerful flyer who attacks the rim.
+pkmn_56,pokemon,Togepi,guard,Fairy,#D685AD,3,1,7,1,3,3,Baby Pokémon that hatches from an egg.,Lucky but tiny; mostly cheers from the bench.
+pkmn_57,pokemon,Piplup,guard,Water,#6390F0,5,3,5,3,5,4,Proud Water starter from Sinnoh.,Feisty and determined; very small.
+pkmn_58,pokemon,Hitmonlee,wing,Fighting,#C22E28,6,5,2,7,2,4,Fighting Pokémon with stretchy kicking legs.,Spring-loaded legs for huge jumps and blocks.
+pkmn_59,pokemon,Wobbuffet,big,Psychic,#F95587,2,5,2,2,1,8,Patient Psychic Pokémon that only counterattacks.,Counter and Mirror Coat make it a pure defender.
+pkmn_60,pokemon,Sprigatito,guard,Grass,#7AC74C,6,2,5,3,4,3,Grass starter cat from Paldea.,Quick and playful; still learning the game.
+pkmn_61,pokemon,Darkrai,wing,Dark,#705746,9,5,9,7,9,9,Mythical Pokémon that causes nightmares.,Puts defenders to sleep and strikes from the shadows.
+pkmn_62,pokemon,Giratina,big,Ghost,#735797,8,10,5,10,5,10,Legendary ruler of the Distortion World.,"Massive, ghostly big who dominates the paint."
+pkmn_63,pokemon,Dialga,big,Steel,#B7B7CE,6,10,8,10,8,10,Legendary that controls time.,Can slow down time to make the right play.
+pkmn_64,pokemon,Palkia,big,Water,#6390F0,9,9,7,10,9,7,Legendary that controls space.,Warps space to get open anywhere on the court.
+pkmn_65,pokemon,Zoroark,guard,Dark,#705746,9,4,9,6,7,6,Illusion fox Pokémon from Unova.,Illusions fake out defenders on every possession.
+pkmn_66,pokemon,Absol,wing,Dark,#705746,9,4,5,8,6,7,Dark Pokémon that senses disasters.,"Quick, sharp attacker that predicts trouble."
+pkmn_67,pokemon,Mudkip,wing,Water,#6390F0,4,4,4,3,4,4,Water starter from Hoenn and a meme favorite.,Steady and sturdy; small.
+pkmn_68,pokemon,Torchic,guard,Fire,#EE8130,5,2,3,4,3,2,Fire starter from Hoenn.,Spunky little chick with a lot of heart.
+pkmn_69,pokemon,Rowlet,guard,Grass,#7AC74C,5,3,5,2,5,3,Grass and Flying owl starter from Alola.,Silent flier with surprising accuracy.
+pkmn_70,pokemon,Decidueye,wing,Grass,#7AC74C,7,5,6,5,10,6,Archer owl Pokémon from Alola.,Arrow-quill archer makes it an elite shooter.
+pkmn_71,pokemon,Lycanroc,wing,Rock,#B6A136,8,4,3,7,4,5,Rock wolf Pokémon from Alola.,"Fast, fierce attacker on the break."
+pkmn_72,pokemon,Hydreigon,big,Dark,#705746,7,8,6,9,6,6,Three-headed Dragon pseudo-legendary.,Three heads see everything; powerful finisher.
+pkmn_73,pokemon,Leafeon,guard,Grass,#7AC74C,6,3,4,5,5,5,Grass Eeveelution.,Quick and nimble with sharp leaf blades.
+pkmn_74,pokemon,Glaceon,wing,Ice,#96D9D6,5,4,5,4,7,6,Ice Eeveelution.,Ice-cold shooter and steady defender.
+pkmn_75,pokemon,Dragapult,guard,Dragon,#6F35FC,10,5,8,9,10,5,Dragon and Ghost Pokémon that launches Dreepy.,Launches Dreepy like missiles; blazing fast.
+pkmn_76,pokemon,Togekiss,guard,Fairy,#D685AD,5,4,6,4,5,5,Fairy and Flying Pokémon that spreads joy.,"Lucky, graceful passer."
+pkmn_77,pokemon,Typhlosion,wing,Fire,#EE8130,6,5,4,8,5,4,Fire starter evolution from Johto.,Explosive flames power strong drives.
+pkmn_78,pokemon,Feraligatr,big,Water,#6390F0,6,8,4,8,4,8,Water starter evolution from Johto.,Strong jaws and a powerful frame in the paint.
+pkmn_79,pokemon,Totodile,wing,Water,#6390F0,4,4,3,4,3,4,Water starter from Johto.,Energetic biter; small.
+pkmn_80,pokemon,Cyndaquil,guard,Fire,#EE8130,6,2,3,3,4,2,Fire starter from Johto.,Shy but speedy; tiny.
+mtv_01,movies_tv,Shrek,big,Shrek,#6B8E23,4,9,4,8,3,8,Grumpy ogre from Far Far Away.,"Huge, strong, and tough to move in the paint."
+mtv_02,movies_tv,Donkey,guard,Shrek,#8C8C8C,6,2,6,3,3,2,Shrek's talkative best friend.,Endless energy and trash talk; not much of a player.
+mtv_03,movies_tv,Puss in Boots,guard,Shrek,#E39B2C,10,2,8,8,9,7,Swashbuckling feline hero.,"Quick, nimble swordsman with flashy moves and confidence."
+mtv_04,movies_tv,Elsa,wing,Frozen,#8FD3F4,7,7,8,8,10,10,Snow Queen of Arendelle from Frozen.,Ice powers for perfect shots and freezing opponents.
+mtv_05,movies_tv,Olaf,guard,Frozen,#CFE8F3,5,1,6,1,3,1,Lovable snowman from Frozen.,Positive attitude; falls apart on contact.
+mtv_06,movies_tv,Buzz Lightyear,wing,Toy Story,#6CC24A,8,5,6,7,6,6,Space Ranger toy from Toy Story.,Disciplined leader with gadgets and great hops.
+mtv_07,movies_tv,Woody,guard,Toy Story,#C68E3F,6,4,8,4,5,4,Sheriff toy and leader of Andy's toys.,Natural leader and organizer; floppy athlete.
+mtv_08,movies_tv,Simba,wing,The Lion King,#D9A441,9,6,6,8,4,6,Lion King of the Pride Lands.,"Agile, athletic, and powerful pouncer."
+mtv_09,movies_tv,Mufasa,big,The Lion King,#B5651D,9,9,8,9,4,9,Simba's father and the wise Lion King.,"Strong, commanding leader on both ends."
+mtv_10,movies_tv,Genie,wing,Aladdin,#3A7BD5,9,8,10,9,9,7,All-powerful genie from Aladdin.,Phenomenal cosmic power; can become anything mid-play.
+mtv_11,movies_tv,Mulan,guard,Mulan,#C8102E,9,6,9,8,9,9,Warrior who saved China.,"Disciplined, clever, and trained for combat."
+mtv_12,movies_tv,Hercules,big,Hercules,#C9A227,9,10,6,10,5,10,Son of Zeus and a true hero.,Godlike strength and athleticism.
+mtv_13,movies_tv,Moana,guard,Moana,#D2462E,7,6,8,6,6,6,Wayfinder and voyager of Motunui.,"Brave, determined leader who reads the play."
+mtv_14,movies_tv,Maui,big,Moana,#8B4513,9,9,6,10,6,8,Shapeshifting demigod from Moana.,Massive strength and can shapeshift into a hawk.
+mtv_15,movies_tv,Mr. Incredible,big,The Incredibles,#D7261E,7,10,6,10,3,10,Super-strong hero of The Incredibles.,Super strength dominates the paint.
+mtv_16,movies_tv,Elastigirl,wing,The Incredibles,#C0392B,9,10,8,8,6,9,Stretchy hero and mom of the Incredibles.,Stretchy limbs reach every rebound and pass.
+mtv_17,movies_tv,Dash,guard,The Incredibles,#F25C2A,9,2,5,6,4,4,Super-speed kid from The Incredibles.,The fastest player on the court by far.
+mtv_18,movies_tv,Lightning McQueen,guard,Cars,#E10600,10,2,5,7,6,3,Champion race car from Cars.,Blazing speed on the fast break.
+mtv_19,movies_tv,Mater,big,Cars,#8B5A2B,4,6,6,4,3,5,"Rusty, loyal tow truck from Cars.",Tow hook grabs rebounds; great teammate.
+mtv_20,movies_tv,Doc Hudson,guard,Cars,#1F4E9C,7,4,9,6,6,6,Retired racing legend and coach from Cars.,Veteran smarts and coaching wisdom.
+mtv_21,movies_tv,Sally Carrera,wing,Cars,#4FA3D9,7,3,7,5,6,5,Porsche and town attorney in Radiator Springs.,"Smart, smooth, and fast."
+mtv_22,movies_tv,Po,big,Kung Fu Panda,#4B4B4B,4,8,6,7,5,9,Dragon Warrior of Kung Fu Panda.,Surprisingly agile kung fu master with a big body.
+mtv_23,movies_tv,Tigress,wing,Kung Fu Panda,#F28C28,10,5,7,9,7,10,Fierce leader of the Furious Five.,"Disciplined, explosive, and tough on defense."
+mtv_24,movies_tv,Toothless,wing,How to Train Your Dragon,#1C1C1C,10,8,6,10,8,7,Night Fury dragon from How to Train Your Dragon.,"Flight, speed, and plasma blasts."
+mtv_25,movies_tv,SpongeBob SquarePants,guard,SpongeBob SquarePants,#FFF56D,6,3,5,3,4,4,Optimistic fry cook from Bikini Bottom.,Enthusiasm and endless energy; not athletic.
+mtv_26,movies_tv,Patrick Star,big,SpongeBob SquarePants,#F59FB3,2,5,1,4,1,5,SpongeBob's lovable starfish best friend.,Strong for his size; forgets which basket is his.
+mtv_27,movies_tv,Sully,big,"Monsters, Inc.",#3FB5D4,6,9,5,8,3,8,"Top scarer from Monsters, Inc.","Big, furry, intimidating presence."
+mtv_28,movies_tv,Mike Wazowski,guard,"Monsters, Inc.",#7BC043,5,2,6,2,5,3,One-eyed monster and Sully's partner.,Big personality and good vision; tiny.
+mtv_29,movies_tv,Stitch,wing,Lilo & Stitch,#2E5FAC,10,6,5,9,6,7,Experiment 626 from Lilo & Stitch.,"Super strong, fast, and nearly indestructible."
+mtv_30,movies_tv,Baymax,big,Big Hero 6,#D0D0D0,3,8,5,4,3,8,Inflatable healthcare robot from Big Hero 6.,Soft but huge; great at blocking.
+mtv_31,movies_tv,Miles Morales,guard,Spider-Verse,#B11226,10,7,8,10,8,9,Spider-Man from Into the Spider-Verse.,"Spidey agility, venom blasts, and camouflage."
+mtv_32,movies_tv,Gru,wing,Despicable Me,#3B3B3B,4,4,7,4,5,4,Supervillain-turned-dad from Despicable Me.,Clever schemes and gadgets; not athletic.
+mtv_33,movies_tv,Kevin the Minion,guard,Despicable Me,#FDD835,6,2,3,2,3,2,"Tall, brave Minion from Despicable Me.",Funny and loyal; tiny and chaotic.
+mtv_34,movies_tv,Winnie the Pooh,big,Winnie the Pooh,#F2B134,2,4,4,2,2,3,Honey-loving bear from the Hundred Acre Wood.,"Sweet and steady, but slow."
+mtv_35,movies_tv,WALL-E,wing,WALL-E,#C68B2A,4,5,4,3,5,4,Trash-compacting robot from WALL-E.,Hardworking and durable; compact build.
+mtv_36,movies_tv,Remy,guard,Ratatouille,#6C7A89,6,1,7,2,6,2,Rat chef from Ratatouille.,Great vision and creativity; tiny.
+mtv_37,movies_tv,Bluey,guard,Bluey,#4A90D9,7,2,6,3,4,3,Energetic Blue Heeler pup.,"Fast, imaginative, and loves games."
+mtv_38,movies_tv,Peppa Pig,guard,Peppa Pig,#F7A1B8,4,2,4,2,2,2,Cheerful pig from Peppa Pig.,Loves jumping in muddy puddles; not much else.
+mtv_39,movies_tv,Scooby-Doo,wing,Scooby-Doo,#A0522D,7,4,3,4,2,2,Mystery-solving Great Dane.,Fast when scared; easily distracted by snacks.
+mtv_40,movies_tv,Perry the Platypus,guard,Phineas and Ferb,#0FA3A3,8,4,7,6,7,8,Secret agent platypus from Phineas and Ferb.,Elite secret agent training and gadgets.
+mtv_41,movies_tv,Aang,guard,Avatar: The Last Airbender,#F39C12,10,7,9,8,10,8,Last Airbender and the Avatar.,"Airbending for flight, speed, and perfect shots."
+mtv_42,movies_tv,Zuko,wing,Avatar: The Last Airbender,#B22222,8,5,5,8,8,7,Firebending prince of the Fire Nation.,"Intense, disciplined firebender."
+mtv_43,movies_tv,Bugs Bunny,guard,Looney Tunes,#A9A9A9,10,5,10,9,10,7,Looney Tunes star and Space Jam veteran.,Trickster with Space Jam championship experience.
+mtv_44,movies_tv,Mickey Mouse,guard,Mickey Mouse & Friends,#D32F2F,6,3,7,4,6,4,Disney's iconic mascot.,Cheerful leader and solid ball handler.
+mtv_45,movies_tv,Goofy,wing,Mickey Mouse & Friends,#2E7D32,6,6,5,6,6,4,"Mickey's clumsy, lovable friend.",Gangly and enthusiastic; very unpredictable.
+mtv_46,movies_tv,Luke Skywalker,wing,Star Wars,#43A047,10,5,7,9,8,9,Jedi Knight who saved the galaxy.,Force reflexes and a heroic clutch gene.
+mtv_47,movies_tv,Darth Vader,big,Star Wars,#B71C1C,6,9,6,10,6,10,Sith Lord and Luke's father.,Force choke is the ultimate defense.
+mtv_48,movies_tv,Yoda,guard,Star Wars,#7CB342,10,2,10,7,10,10,Wise Jedi Master.,Force mastery means perfect shots and passes; tiny.
+mtv_49,movies_tv,Chewbacca,big,Star Wars,#8B5A2B,6,10,4,9,3,7,Wookiee co-pilot of the Millennium Falcon.,Tall and incredibly strong rebounder.
+mtv_50,movies_tv,Han Solo,guard,Star Wars,#2C3E50,7,4,7,6,9,5,Smuggler and captain of the Millennium Falcon.,"Confident, quick, and a great shot."
+mtv_51,movies_tv,Princess Leia,guard,Star Wars,#E0E0E0,6,3,8,4,8,6,Rebel leader and senator.,Born leader and sharp shooter.
+mtv_52,movies_tv,R2-D2,guard,Star Wars,#1565C0,3,3,7,2,4,5,Brave astromech droid.,Gadgets and hacking; can't jump.
+mtv_53,movies_tv,Grogu,guard,Star Wars,#8BC34A,2,1,5,2,6,5,Force-sensitive child from The Mandalorian.,Force powers but very small; loves snacks.
+mtv_54,movies_tv,Obi-Wan Kenobi,wing,Star Wars,#1E88E5,8,4,9,7,8,10,Jedi Master who trained Anakin and Luke.,"Calm, defensive Jedi master; has the high ground."
+mtv_55,movies_tv,The Mandalorian,wing,Star Wars,#9E9E9E,8,6,6,9,9,9,Bounty hunter Din Djarin.,"Beskar armor, a jetpack, and lots of weapons."
+mtv_56,movies_tv,Luisa Madrigal,big,Encanto,#5C6BC0,5,10,4,10,3,9,Super-strong sister from Encanto.,Superhuman strength under the basket.
+mtv_57,movies_tv,Judy Hopps,guard,Zootopia,#7E8FB3,10,3,7,6,6,6,Bunny police officer from Zootopia.,"Quick, clever, and determined."
+mtv_58,movies_tv,Sonic the Hedgehog,guard,Sonic the Hedgehog,#1E5EFF,10,3,6,9,6,4,Super-fast blue hedgehog.,Supersonic speed; gets cocky.
+mtv_59,movies_tv,Mario,guard,Super Mario Bros.,#E52521,7,5,7,7,6,5,Plumber hero of the Mushroom Kingdom.,Famous jumping and power-ups; has played basketball before.
+mtv_60,movies_tv,Ursula,big,The Little Mermaid,#6A1B9A,5,7,6,6,5,6,Sea witch from The Little Mermaid.,Eight tentacles for rebounds and steals.
+mtv_61,movies_tv,Scar,wing,The Lion King,#5D4037,7,5,7,6,6,6,Simba's scheming uncle from The Lion King.,"Cunning, sneaky, and great at setting traps."
+mtv_62,movies_tv,Aladdin,guard,Aladdin,#7B3F99,8,3,7,6,6,5,Street-smart hero from Aladdin.,"Quick, agile, and full of tricks."
+mtv_63,movies_tv,Rapunzel,wing,Tangled,#9C6ADE,6,6,6,5,6,5,Princess with magical long hair from Tangled.,70 feet of hair for grabbing rebounds and passes.
+mtv_64,movies_tv,Tarzan,wing,Tarzan,#8D6E63,9,8,4,8,4,7,Raised by gorillas in the jungle.,Superhuman agility and strength from swinging on vines.
+mtv_65,movies_tv,Joy,guard,Inside Out,#FFD54F,7,2,7,3,4,3,Leader of the emotions in Inside Out.,Endless energy and positivity; small.
+mtv_66,movies_tv,Dug,guard,Up,#C49A6C,6,3,3,3,2,2,Talking golden retriever from Up.,Loyal and friendly; distracted by squirrels.
+mtv_67,movies_tv,Russell,guard,Up,#FFB300,4,2,5,2,3,3,Wilderness Explorer from Up.,Determined Scout; small and slow.
+mtv_68,movies_tv,Nick Wilde,guard,Zootopia,#E67E22,6,3,8,4,5,4,Sly fox from Zootopia.,Smooth hustler and clever passer.
+mtv_69,movies_tv,Master Shifu,guard,Kung Fu Panda,#A1887F,9,2,10,6,9,10,Kung fu master and teacher in Kung Fu Panda.,Tiny but a lethal kung fu master.
+mtv_70,movies_tv,The Iron Giant,big,The Iron Giant,#546E7A,3,9,3,8,2,8,Giant robot from The Iron Giant.,Massive metal body; controls the paint.
+mtv_71,movies_tv,Garfield,big,Garfield,#FB8C00,2,5,3,2,3,2,Lasagna-loving cat who hates Mondays.,Refuses to run; would rather nap.
+mtv_72,movies_tv,Jerry Mouse,guard,Tom and Jerry,#B5794A,8,1,6,4,5,5,Clever mouse from Tom and Jerry.,"Quick, crafty, and always outsmarts defenders."
+mtv_73,movies_tv,Tom Cat,wing,Tom and Jerry,#607D8B,6,3,3,4,3,3,Cat who always chases Jerry.,Persistent but always gets outsmarted.
+mtv_74,movies_tv,Shaggy Rogers,wing,Scooby-Doo,#7CB342,5,4,4,4,3,3,Scooby-Doo's best friend.,Fast when scared; meme legend for hidden power.
+mtv_75,movies_tv,Chase,guard,PAW Patrol,#1E3A8A,7,3,5,4,4,5,Police pup from PAW Patrol.,"Quick, organized, and a natural leader."
+mtv_76,movies_tv,Francesco Bernoulli,guard,Cars,#009246,9,2,4,5,5,2,Italian Formula racer from Cars 2.,Incredibly fast and very confident.
+mtv_77,movies_tv,Chick Hicks,guard,Cars,#2E7D32,7,3,3,4,3,5,Rival racer from Cars.,"Dirty, aggressive defender."
+mtv_78,movies_tv,Rey,wing,Star Wars,#D7C4A3,8,5,7,7,7,8,Jedi scavenger from the Star Wars sequels.,Force-sensitive and quick; strong all-around.
+mtv_79,movies_tv,Kylo Ren,wing,Star Wars,#C62828,7,6,4,8,5,8,Sith-aligned son of Han and Leia.,"Powerful, aggressive Force user."
+mtv_80,movies_tv,Boba Fett,wing,Star Wars,#4E6E58,6,5,4,6,8,7,Famous bounty hunter from Star Wars.,Jetpack and precision aim make him a deadly shooter.

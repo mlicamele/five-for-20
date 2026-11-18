@@ -1,0 +1,717 @@
+You are judging imaginary 5v5 basketball games between two teams.
+Each player has a position (guard, wing, or big), six ratings from 1 to 10: speed (SPD),
+rebounding (REB), playmaking (PLY), finishing (FIN), shooting (SHT), and defense (DEF),
+plus a short note on their traits.
+Players can be NBA players, Pokemon, or movie and TV characters. Judge each game as a
+basketball game, using the ratings and traits. Consider team balance as well as talent:
+a team needs ball handling, shooting, rebounding, and defense, not just one star.
+Also consider positional matchups: how each team's guards, wings, and bigs match up
+against the other team's, and whether a team with no bigs or no guards gets exploited.
+
+For each matchup, decide which team wins and how confident you are (50 = coin flip,
+100 = certain). Reply with ONLY CSV rows in this exact format, one per matchup, no header,
+no extra text:
+
+matchup_id,winner,confidence
+
+where winner is A or B. Example: m0001,A,72
+
+m0359 (pokemon)
+ Team A:
+  - Sprigatito, guard (SPD 6 REB 2 PLY 5 FIN 3 SHT 4 DEF 3): Quick and playful; still learning the game.
+  - Lucario, wing (SPD 9 REB 5 PLY 9 FIN 9 SHT 9 DEF 9): Senses opponents' moves before they happen; great all-around.
+  - Charizard, wing (SPD 9 REB 8 PLY 5 FIN 10 SHT 8 DEF 7): Flies for dunks and breathes fire; can be hotheaded.
+  - Lugia, big (SPD 9 REB 10 PLY 7 FIN 9 SHT 7 DEF 10): Enormous wingspan blocks shots and grabs every rebound.
+  - Lapras, big (SPD 4 REB 6 PLY 7 FIN 4 SHT 5 DEF 6): Smart, kind team player who sees the whole floor.
+ Team B:
+  - Leafeon, guard (SPD 6 REB 3 PLY 4 FIN 5 SHT 5 DEF 5): Quick and nimble with sharp leaf blades.
+  - Absol, wing (SPD 9 REB 4 PLY 5 FIN 8 SHT 6 DEF 7): Quick, sharp attacker that predicts trouble.
+  - Decidueye, wing (SPD 7 REB 5 PLY 6 FIN 5 SHT 10 DEF 6): Arrow-quill archer makes it an elite shooter.
+  - Hydreigon, big (SPD 7 REB 8 PLY 6 FIN 9 SHT 6 DEF 6): Three heads see everything; powerful finisher.
+  - Machamp, big (SPD 5 REB 8 PLY 6 FIN 8 SHT 3 DEF 7): Four arms means four hands for rebounds and blocks.
+
+m0238s (nba)
+ Team A:
+  - Anthony Edwards, guard (SPD 9 REB 6 PLY 6 FIN 9 SHT 8 DEF 7): Powerful athlete who attacks the rim and can get hot from deep.
+  - Stephen Curry, guard (SPD 8 REB 3 PLY 7 FIN 5 SHT 8 DEF 4): Unlimited range and constant off-ball movement that bends defenses.
+  - Ja Morant, guard (SPD 8 REB 4 PLY 6 FIN 7 SHT 4 DEF 3): Absurd athleticism and acrobatic finishes for his size.
+  - Tyrese Haliburton, guard (SPD 5 REB 3 PLY 7 FIN 3 SHT 5 DEF 3): Fast pace, high assists, and very few turnovers.
+  - Tacko Fall, big (SPD 1 REB 5 PLY 1 FIN 5 SHT 1 DEF 4): Can nearly dunk without jumping; struggles with speed.
+ Team B:
+  - Dwyane Wade, guard (SPD 9 REB 5 PLY 7 FIN 10 SHT 5 DEF 8): Explosive slasher and one of the best shot-blocking guards ever.
+  - Devin Booker, guard (SPD 5 REB 3 PLY 5 FIN 5 SHT 6 DEF 3): Smooth shotmaker from every spot on the floor.
+  - Reggie Miller, guard (SPD 4 REB 2 PLY 3 FIN 3 SHT 6 DEF 3): Long-range sniper who thrives in big moments.
+  - Jimmy Butler, wing (SPD 6 REB 5 PLY 5 FIN 6 SHT 5 DEF 6): Physical two-way wing who gets to the line and guards anyone.
+  - Dennis Rodman, big (SPD 4 REB 6 PLY 2 FIN 3 SHT 1 DEF 6): Relentless rebounder and defender; won't score much.
+
+m0340s (pokemon)
+ Team A:
+  - Infernape, guard (SPD 10 REB 4 PLY 7 FIN 8 SHT 6 DEF 5): Acrobatic speed and a fiery competitive streak.
+  - Darkrai, wing (SPD 9 REB 5 PLY 9 FIN 7 SHT 9 DEF 9): Puts defenders to sleep and strikes from the shadows.
+  - Totodile, wing (SPD 4 REB 4 PLY 3 FIN 4 SHT 3 DEF 4): Energetic biter; small.
+  - Arceus, big (SPD 8 REB 9 PLY 8 FIN 10 SHT 8 DEF 9): Can change its type to counter any opponent.
+  - Tyranitar, big (SPD 4 REB 10 PLY 3 FIN 10 SHT 3 DEF 9): Bulldozes into the paint with near-impenetrable armor.
+ Team B:
+  - Togekiss, guard (SPD 5 REB 4 PLY 6 FIN 4 SHT 5 DEF 5): Lucky, graceful passer.
+  - Sylveon, guard (SPD 5 REB 3 PLY 6 FIN 4 SHT 5 DEF 5): Ribbon feelers feed passes and calm opponents.
+  - Rowlet, guard (SPD 5 REB 3 PLY 5 FIN 2 SHT 5 DEF 3): Silent flier with surprising accuracy.
+  - Articuno, wing (SPD 7 REB 6 PLY 6 FIN 6 SHT 7 DEF 8): Ice-cold under pressure; graceful defender.
+  - Flareon, wing (SPD 5 REB 3 PLY 3 FIN 7 SHT 4 DEF 3): Fiery attacker who finishes strong.
+
+m0184 (nba)
+ Team A:
+  - Jerry West, guard (SPD 8 REB 5 PLY 8 FIN 8 SHT 9 DEF 8): Clutch shooter and tough defender; nicknamed Mr. Clutch.
+  - Larry Bird, wing (SPD 5 REB 8 PLY 8 FIN 7 SHT 10 DEF 7): Deadly shooter and brilliant passer with elite court sense.
+  - Paul Pierce, wing (SPD 4 REB 4 PLY 4 FIN 6 SHT 6 DEF 5): Crafty scorer with a deadly step-back.
+  - David Robinson, big (SPD 8 REB 9 PLY 4 FIN 9 SHT 5 DEF 10): Fast, athletic center who blocks shots and runs the floor.
+  - Tim Duncan, big (SPD 4 REB 9 PLY 5 FIN 8 SHT 5 DEF 9): Fundamentally perfect big man; elite rebounder and rim protector.
+ Team B:
+  - Gary Payton, guard (SPD 7 REB 4 PLY 7 FIN 5 SHT 5 DEF 9): Smothering on-ball defender and constant trash talker.
+  - Trae Young, guard (SPD 4 REB 2 PLY 6 FIN 4 SHT 5 DEF 2): Logo-range shooter and elite passer; weak on defense.
+  - Jayson Tatum, wing (SPD 6 REB 6 PLY 5 FIN 7 SHT 7 DEF 6): Smooth three-level scorer with size and solid defense.
+  - Kyle Korver, wing (SPD 3 REB 2 PLY 2 FIN 2 SHT 6 DEF 2): Elite spot-up shooter; not much else.
+  - Bam Adebayo, big (SPD 5 REB 6 PLY 4 FIN 5 SHT 2 DEF 6): Can guard all five positions and pass out of the post.
+
+m0465s (all)
+ Team A:
+  - Dwyane Wade, guard (SPD 9 REB 5 PLY 7 FIN 10 SHT 5 DEF 8): Explosive slasher and one of the best shot-blocking guards ever.
+  - Tarzan, wing (SPD 9 REB 8 PLY 4 FIN 8 SHT 4 DEF 7): Superhuman agility and strength from swinging on vines.
+  - Buzz Lightyear, wing (SPD 8 REB 5 PLY 6 FIN 7 SHT 6 DEF 6): Disciplined leader with gadgets and great hops.
+  - WALL-E, wing (SPD 4 REB 5 PLY 4 FIN 3 SHT 5 DEF 4): Hardworking and durable; compact build.
+  - Blastoise, big (SPD 4 REB 8 PLY 5 FIN 7 SHT 10 DEF 8): Built-in water cannons make it a natural shooter.
+ Team B:
+  - Rowlet, guard (SPD 5 REB 3 PLY 5 FIN 2 SHT 5 DEF 3): Silent flier with surprising accuracy.
+  - Muggsy Bogues, guard (SPD 5 REB 2 PLY 5 FIN 2 SHT 3 DEF 4): Lightning quick and a pesky ball hawk; can't rebound.
+  - Elgin Baylor, wing (SPD 7 REB 8 PLY 6 FIN 8 SHT 6 DEF 6): Acrobatic scorer and strong rebounder for a forward.
+  - Absol, wing (SPD 9 REB 4 PLY 5 FIN 8 SHT 6 DEF 7): Quick, sharp attacker that predicts trouble.
+  - Ho-Oh, big (SPD 9 REB 10 PLY 6 FIN 10 SHT 6 DEF 9): Big, powerful, and can revive teammates.
+
+m0301s (pokemon)
+ Team A:
+  - Infernape, guard (SPD 10 REB 4 PLY 7 FIN 8 SHT 6 DEF 5): Acrobatic speed and a fiery competitive streak.
+  - Pikachu, guard (SPD 10 REB 3 PLY 7 FIN 6 SHT 8 DEF 5): Quick Attack speed and electric energy; small for the paint.
+  - Rowlet, guard (SPD 5 REB 3 PLY 5 FIN 2 SHT 5 DEF 3): Silent flier with surprising accuracy.
+  - Kyogre, big (SPD 5 REB 10 PLY 4 FIN 10 SHT 6 DEF 9): Huge presence that floods the paint.
+  - Slowpoke, big (SPD 1 REB 5 PLY 2 FIN 3 SHT 2 DEF 4): Takes five seconds to notice the ball.
+ Team B:
+  - Gardevoir, guard (SPD 5 REB 4 PLY 9 FIN 4 SHT 7 DEF 5): Graceful, smart playmaker who sees the future.
+  - Eevee, guard (SPD 6 REB 3 PLY 5 FIN 4 SHT 4 DEF 3): Versatile and quick; tiny and not very strong.
+  - Glaceon, wing (SPD 5 REB 4 PLY 5 FIN 4 SHT 7 DEF 6): Ice-cold shooter and steady defender.
+  - Hitmonlee, wing (SPD 6 REB 5 PLY 2 FIN 7 SHT 2 DEF 4): Spring-loaded legs for huge jumps and blocks.
+  - Palkia, big (SPD 9 REB 9 PLY 7 FIN 10 SHT 9 DEF 7): Warps space to get open anywhere on the court.
+
+m0377s (pokemon)
+ Team A:
+  - Infernape, guard (SPD 10 REB 4 PLY 7 FIN 8 SHT 6 DEF 5): Acrobatic speed and a fiery competitive streak.
+  - Gardevoir, guard (SPD 5 REB 4 PLY 9 FIN 4 SHT 7 DEF 5): Graceful, smart playmaker who sees the future.
+  - Alakazam, guard (SPD 6 REB 3 PLY 8 FIN 3 SHT 8 DEF 3): Brilliant playmaker and accurate shooter; physically frail.
+  - Giratina, big (SPD 8 REB 10 PLY 5 FIN 10 SHT 5 DEF 10): Massive, ghostly big who dominates the paint.
+  - Tyranitar, big (SPD 4 REB 10 PLY 3 FIN 10 SHT 3 DEF 9): Bulldozes into the paint with near-impenetrable armor.
+ Team B:
+  - Cinderace, guard (SPD 10 REB 4 PLY 7 FIN 8 SHT 9 DEF 4): Striker footwork and a natural instinct for scoring.
+  - Togekiss, guard (SPD 5 REB 4 PLY 6 FIN 4 SHT 5 DEF 5): Lucky, graceful passer.
+  - Piplup, guard (SPD 5 REB 3 PLY 5 FIN 3 SHT 5 DEF 4): Feisty and determined; very small.
+  - Charmander, guard (SPD 6 REB 3 PLY 3 FIN 5 SHT 4 DEF 3): Spirited and quick; small and inexperienced.
+  - Arcanine, wing (SPD 10 REB 6 PLY 5 FIN 8 SHT 5 DEF 6): One of the fastest Pokémon; loyal and fierce.
+
+m0450 (pokemon)
+ Team A:
+  - Gardevoir, guard (SPD 5 REB 4 PLY 9 FIN 4 SHT 7 DEF 5): Graceful, smart playmaker who sees the future.
+  - Leafeon, guard (SPD 6 REB 3 PLY 4 FIN 5 SHT 5 DEF 5): Quick and nimble with sharp leaf blades.
+  - Piplup, guard (SPD 5 REB 3 PLY 5 FIN 3 SHT 5 DEF 4): Feisty and determined; very small.
+  - Arceus, big (SPD 8 REB 9 PLY 8 FIN 10 SHT 8 DEF 9): Can change its type to counter any opponent.
+  - Salamence, big (SPD 9 REB 8 PLY 4 FIN 9 SHT 5 DEF 6): Powerful flyer who attacks the rim.
+ Team B:
+  - Zoroark, guard (SPD 9 REB 4 PLY 9 FIN 6 SHT 7 DEF 6): Illusions fake out defenders on every possession.
+  - Alakazam, guard (SPD 6 REB 3 PLY 8 FIN 3 SHT 8 DEF 3): Brilliant playmaker and accurate shooter; physically frail.
+  - Articuno, wing (SPD 7 REB 6 PLY 6 FIN 6 SHT 7 DEF 8): Ice-cold under pressure; graceful defender.
+  - Vaporeon, wing (SPD 5 REB 6 PLY 4 FIN 5 SHT 5 DEF 5): Fluid movement and solid all-around game.
+  - Incineroar, big (SPD 5 REB 7 PLY 5 FIN 8 SHT 3 DEF 7): Physical heel who bullies opponents in the paint.
+
+m0063 (movies_tv)
+ Team A:
+  - Moana, guard (SPD 7 REB 6 PLY 8 FIN 6 SHT 6 DEF 6): Brave, determined leader who reads the play.
+  - SpongeBob SquarePants, guard (SPD 6 REB 3 PLY 5 FIN 3 SHT 4 DEF 4): Enthusiasm and endless energy; not athletic.
+  - The Mandalorian, wing (SPD 8 REB 6 PLY 6 FIN 9 SHT 9 DEF 9): Beskar armor, a jetpack, and lots of weapons.
+  - Sully, big (SPD 6 REB 9 PLY 5 FIN 8 SHT 3 DEF 8): Big, furry, intimidating presence.
+  - The Iron Giant, big (SPD 3 REB 9 PLY 3 FIN 8 SHT 2 DEF 8): Massive metal body; controls the paint.
+ Team B:
+  - Mickey Mouse, guard (SPD 6 REB 3 PLY 7 FIN 4 SHT 6 DEF 4): Cheerful leader and solid ball handler.
+  - Peppa Pig, guard (SPD 4 REB 2 PLY 4 FIN 2 SHT 2 DEF 2): Loves jumping in muddy puddles; not much else.
+  - Kylo Ren, wing (SPD 7 REB 6 PLY 4 FIN 8 SHT 5 DEF 8): Powerful, aggressive Force user.
+  - Shaggy Rogers, wing (SPD 5 REB 4 PLY 4 FIN 4 SHT 3 DEF 3): Fast when scared; meme legend for hidden power.
+  - Maui, big (SPD 9 REB 9 PLY 6 FIN 10 SHT 6 DEF 8): Massive strength and can shapeshift into a hawk.
+
+m0237s (nba)
+ Team A:
+  - Damian Lillard, guard (SPD 6 REB 3 PLY 6 FIN 5 SHT 7 DEF 3): Range from anywhere and ice-cold in clutch moments.
+  - Steve Nash, guard (SPD 6 REB 2 PLY 7 FIN 4 SHT 7 DEF 2): Pinpoint passer and one of the most efficient shooters ever.
+  - Muggsy Bogues, guard (SPD 5 REB 2 PLY 5 FIN 2 SHT 3 DEF 4): Lightning quick and a pesky ball hawk; can't rebound.
+  - Vince Carter, wing (SPD 7 REB 4 PLY 4 FIN 8 SHT 7 DEF 4): Spectacular athlete with a reliable outside shot.
+  - Paul Pierce, wing (SPD 4 REB 4 PLY 4 FIN 6 SHT 6 DEF 5): Crafty scorer with a deadly step-back.
+ Team B:
+  - Oscar Robertson, guard (SPD 7 REB 8 PLY 10 FIN 8 SHT 7 DEF 6): The original triple-double machine; big, strong guard who does it all.
+  - Dwyane Wade, guard (SPD 9 REB 5 PLY 7 FIN 10 SHT 5 DEF 8): Explosive slasher and one of the best shot-blocking guards ever.
+  - Jason Kidd, guard (SPD 7 REB 6 PLY 8 FIN 4 SHT 4 DEF 7): Elite passer and rebounder for a guard; great defender.
+  - Carmelo Anthony, wing (SPD 4 REB 5 PLY 3 FIN 6 SHT 5 DEF 3): Pure scorer with a jab step and smooth midrange game.
+  - Bill Russell, big (SPD 6 REB 8 PLY 5 FIN 5 SHT 2 DEF 8): The ultimate defensive anchor and winner; dominant rebounder.
+
+m0227 (nba)
+ Team A:
+  - Damian Lillard, guard (SPD 6 REB 3 PLY 6 FIN 5 SHT 7 DEF 3): Range from anywhere and ice-cold in clutch moments.
+  - Steve Nash, guard (SPD 6 REB 2 PLY 7 FIN 4 SHT 7 DEF 2): Pinpoint passer and one of the most efficient shooters ever.
+  - Julius Erving, wing (SPD 8 REB 6 PLY 6 FIN 9 SHT 5 DEF 6): Legendary leaper who glides to the rim from anywhere.
+  - David Robinson, big (SPD 8 REB 9 PLY 4 FIN 9 SHT 5 DEF 10): Fast, athletic center who blocks shots and runs the floor.
+  - Shaquille O'Neal, big (SPD 4 REB 7 PLY 3 FIN 7 SHT 2 DEF 6): Unstoppable size and strength in the paint; can't shoot free throws.
+ Team B:
+  - Russell Westbrook, guard (SPD 10 REB 9 PLY 9 FIN 8 SHT 4 DEF 6): Relentless athlete who attacks the rim and crashes the boards.
+  - Trae Young, guard (SPD 4 REB 2 PLY 6 FIN 4 SHT 5 DEF 2): Logo-range shooter and elite passer; weak on defense.
+  - Kyle Korver, wing (SPD 3 REB 2 PLY 2 FIN 2 SHT 6 DEF 2): Elite spot-up shooter; not much else.
+  - Giannis Antetokounmpo, big (SPD 10 REB 10 PLY 8 FIN 10 SHT 4 DEF 10): Huge strides, freakish length, and relentless attacks on the rim.
+  - Kevin Garnett, big (SPD 8 REB 10 PLY 6 FIN 9 SHT 6 DEF 10): Versatile defender with a reliable jumper and nonstop energy.
+
+m0122 (movies_tv)
+ Team A:
+  - Miles Morales, guard (SPD 10 REB 7 PLY 8 FIN 10 SHT 8 DEF 9): Spidey agility, venom blasts, and camouflage.
+  - Dash, guard (SPD 9 REB 2 PLY 5 FIN 6 SHT 4 DEF 4): The fastest player on the court by far.
+  - Jerry Mouse, guard (SPD 8 REB 1 PLY 6 FIN 4 SHT 5 DEF 5): Quick, crafty, and always outsmarts defenders.
+  - Kevin the Minion, guard (SPD 6 REB 2 PLY 3 FIN 2 SHT 3 DEF 2): Funny and loyal; tiny and chaotic.
+  - Obi-Wan Kenobi, wing (SPD 8 REB 4 PLY 9 FIN 7 SHT 8 DEF 10): Calm, defensive Jedi master; has the high ground.
+ Team B:
+  - Lightning McQueen, guard (SPD 10 REB 2 PLY 5 FIN 7 SHT 6 DEF 3): Blazing speed on the fast break.
+  - Chase, guard (SPD 7 REB 3 PLY 5 FIN 4 SHT 4 DEF 5): Quick, organized, and a natural leader.
+  - Elastigirl, wing (SPD 9 REB 10 PLY 8 FIN 8 SHT 6 DEF 9): Stretchy limbs reach every rebound and pass.
+  - Zuko, wing (SPD 8 REB 5 PLY 5 FIN 8 SHT 8 DEF 7): Intense, disciplined firebender.
+  - WALL-E, wing (SPD 4 REB 5 PLY 4 FIN 3 SHT 5 DEF 4): Hardworking and durable; compact build.
+
+m0400s (pokemon)
+ Team A:
+  - Mewtwo, wing (SPD 9 REB 7 PLY 8 FIN 10 SHT 10 DEF 8): Telekinesis guides every shot; incredible power and intelligence.
+  - Charizard, wing (SPD 9 REB 8 PLY 5 FIN 10 SHT 8 DEF 7): Flies for dunks and breathes fire; can be hotheaded.
+  - Arceus, big (SPD 8 REB 9 PLY 8 FIN 10 SHT 8 DEF 9): Can change its type to counter any opponent.
+  - Palkia, big (SPD 9 REB 9 PLY 7 FIN 10 SHT 9 DEF 7): Warps space to get open anywhere on the court.
+  - Tyranitar, big (SPD 4 REB 10 PLY 3 FIN 10 SHT 3 DEF 9): Bulldozes into the paint with near-impenetrable armor.
+ Team B:
+  - Jolteon, guard (SPD 8 REB 3 PLY 4 FIN 5 SHT 6 DEF 3): Lightning-fast on the break; light frame.
+  - Glaceon, wing (SPD 5 REB 4 PLY 5 FIN 4 SHT 7 DEF 6): Ice-cold shooter and steady defender.
+  - Rayquaza, big (SPD 10 REB 10 PLY 6 FIN 10 SHT 7 DEF 8): Huge, fast, and powerful; dominates the air.
+  - Kyogre, big (SPD 5 REB 10 PLY 4 FIN 10 SHT 6 DEF 9): Huge presence that floods the paint.
+  - Blastoise, big (SPD 4 REB 8 PLY 5 FIN 7 SHT 10 DEF 8): Built-in water cannons make it a natural shooter.
+
+m0444s (pokemon)
+ Team A:
+  - Psyduck, wing (SPD 3 REB 3 PLY 2 FIN 3 SHT 5 DEF 2): Occasional psychic bursts; usually lost on the court.
+  - Ho-Oh, big (SPD 9 REB 10 PLY 6 FIN 10 SHT 6 DEF 9): Big, powerful, and can revive teammates.
+  - Metagross, big (SPD 5 REB 10 PLY 8 FIN 9 SHT 7 DEF 10): Supercomputer brain plus steel body; elite defender.
+  - Kyogre, big (SPD 5 REB 10 PLY 4 FIN 10 SHT 6 DEF 9): Huge presence that floods the paint.
+  - Lapras, big (SPD 4 REB 6 PLY 7 FIN 4 SHT 5 DEF 6): Smart, kind team player who sees the whole floor.
+ Team B:
+  - Mimikyu, guard (SPD 5 REB 3 PLY 6 FIN 4 SHT 5 DEF 6): Its disguise absorbs the first hit; sneaky defender.
+  - Giratina, big (SPD 8 REB 10 PLY 5 FIN 10 SHT 5 DEF 10): Massive, ghostly big who dominates the paint.
+  - Dragonite, big (SPD 7 REB 10 PLY 6 FIN 10 SHT 4 DEF 8): Strong, tough, and a reliable finisher.
+  - Salamence, big (SPD 9 REB 8 PLY 4 FIN 9 SHT 5 DEF 6): Powerful flyer who attacks the rim.
+  - Venusaur, big (SPD 3 REB 7 PLY 5 FIN 6 SHT 5 DEF 7): Vine Whip snags rebounds and passes; slow but sturdy.
+
+m0070s (movies_tv)
+ Team A:
+  - Joy, guard (SPD 7 REB 2 PLY 7 FIN 3 SHT 4 DEF 3): Endless energy and positivity; small.
+  - Olaf, guard (SPD 5 REB 1 PLY 6 FIN 1 SHT 3 DEF 1): Positive attitude; falls apart on contact.
+  - Toothless, wing (SPD 10 REB 8 PLY 6 FIN 10 SHT 8 DEF 7): Flight, speed, and plasma blasts.
+  - Shaggy Rogers, wing (SPD 5 REB 4 PLY 4 FIN 4 SHT 3 DEF 3): Fast when scared; meme legend for hidden power.
+  - Maui, big (SPD 9 REB 9 PLY 6 FIN 10 SHT 6 DEF 8): Massive strength and can shapeshift into a hawk.
+ Team B:
+  - Miles Morales, guard (SPD 10 REB 7 PLY 8 FIN 10 SHT 8 DEF 9): Spidey agility, venom blasts, and camouflage.
+  - Dug, guard (SPD 6 REB 3 PLY 3 FIN 3 SHT 2 DEF 2): Loyal and friendly; distracted by squirrels.
+  - The Mandalorian, wing (SPD 8 REB 6 PLY 6 FIN 9 SHT 9 DEF 9): Beskar armor, a jetpack, and lots of weapons.
+  - Winnie the Pooh, big (SPD 2 REB 4 PLY 4 FIN 2 SHT 2 DEF 3): Sweet and steady, but slow.
+  - Garfield, big (SPD 2 REB 5 PLY 3 FIN 2 SHT 3 DEF 2): Refuses to run; would rather nap.
+
+m0380s (pokemon)
+ Team A:
+  - Dragapult, guard (SPD 10 REB 5 PLY 8 FIN 9 SHT 10 DEF 5): Launches Dreepy like missiles; blazing fast.
+  - Espeon, guard (SPD 7 REB 4 PLY 7 FIN 4 SHT 7 DEF 4): Predicts plays before they happen; great passer.
+  - Piplup, guard (SPD 5 REB 3 PLY 5 FIN 3 SHT 5 DEF 4): Feisty and determined; very small.
+  - Mewtwo, wing (SPD 9 REB 7 PLY 8 FIN 10 SHT 10 DEF 8): Telekinesis guides every shot; incredible power and intelligence.
+  - Machamp, big (SPD 5 REB 8 PLY 6 FIN 8 SHT 3 DEF 7): Four arms means four hands for rebounds and blocks.
+ Team B:
+  - Eevee, guard (SPD 6 REB 3 PLY 5 FIN 4 SHT 4 DEF 3): Versatile and quick; tiny and not very strong.
+  - Rowlet, guard (SPD 5 REB 3 PLY 5 FIN 2 SHT 5 DEF 3): Silent flier with surprising accuracy.
+  - Scyther, wing (SPD 9 REB 4 PLY 4 FIN 7 SHT 5 DEF 7): Ninja-like speed and sharp reflexes on defense.
+  - Giratina, big (SPD 8 REB 10 PLY 5 FIN 10 SHT 5 DEF 10): Massive, ghostly big who dominates the paint.
+  - Feraligatr, big (SPD 6 REB 8 PLY 4 FIN 8 SHT 4 DEF 8): Strong jaws and a powerful frame in the paint.
+
+m0130 (movies_tv)
+ Team A:
+  - Judy Hopps, guard (SPD 10 REB 3 PLY 7 FIN 6 SHT 6 DEF 6): Quick, clever, and determined.
+  - Francesco Bernoulli, guard (SPD 9 REB 2 PLY 4 FIN 5 SHT 5 DEF 2): Incredibly fast and very confident.
+  - Boba Fett, wing (SPD 6 REB 5 PLY 4 FIN 6 SHT 8 DEF 7): Jetpack and precision aim make him a deadly shooter.
+  - Scooby-Doo, wing (SPD 7 REB 4 PLY 3 FIN 4 SHT 2 DEF 2): Fast when scared; easily distracted by snacks.
+  - Sully, big (SPD 6 REB 9 PLY 5 FIN 8 SHT 3 DEF 8): Big, furry, intimidating presence.
+ Team B:
+  - Chick Hicks, guard (SPD 7 REB 3 PLY 3 FIN 4 SHT 3 DEF 5): Dirty, aggressive defender.
+  - R2-D2, guard (SPD 3 REB 3 PLY 7 FIN 2 SHT 4 DEF 5): Gadgets and hacking; can't jump.
+  - Genie, wing (SPD 9 REB 8 PLY 10 FIN 9 SHT 9 DEF 7): Phenomenal cosmic power; can become anything mid-play.
+  - Luke Skywalker, wing (SPD 10 REB 5 PLY 7 FIN 9 SHT 8 DEF 9): Force reflexes and a heroic clutch gene.
+  - Hercules, big (SPD 9 REB 10 PLY 6 FIN 10 SHT 5 DEF 10): Godlike strength and athleticism.
+
+m0165 (nba)
+ Team A:
+  - Tracy McGrady, wing (SPD 8 REB 6 PLY 7 FIN 8 SHT 8 DEF 6): Long, smooth scorer who could take over any game.
+  - Julius Erving, wing (SPD 8 REB 6 PLY 6 FIN 9 SHT 5 DEF 6): Legendary leaper who glides to the rim from anywhere.
+  - Carmelo Anthony, wing (SPD 4 REB 5 PLY 3 FIN 6 SHT 5 DEF 3): Pure scorer with a jab step and smooth midrange game.
+  - Hakeem Olajuwon, big (SPD 9 REB 10 PLY 6 FIN 10 SHT 6 DEF 10): Dream Shake post moves plus elite shot blocking and steals.
+  - Chet Holmgren, big (SPD 6 REB 6 PLY 3 FIN 6 SHT 6 DEF 7): Long rim protector who can also hit threes.
+ Team B:
+  - Allen Iverson, guard (SPD 8 REB 3 PLY 6 FIN 7 SHT 6 DEF 5): Blinding quickness, killer crossover, and fearless drives.
+  - Muggsy Bogues, guard (SPD 5 REB 2 PLY 5 FIN 2 SHT 3 DEF 4): Lightning quick and a pesky ball hawk; can't rebound.
+  - Jayson Tatum, wing (SPD 6 REB 6 PLY 5 FIN 7 SHT 7 DEF 6): Smooth three-level scorer with size and solid defense.
+  - Cooper Flagg, wing (SPD 6 REB 6 PLY 5 FIN 6 SHT 5 DEF 6): Long, high-energy two-way forward who does a bit of everything.
+  - Paolo Banchero, wing (SPD 5 REB 5 PLY 4 FIN 6 SHT 4 DEF 4): Big, skilled forward who handles and scores inside.
+
+m0142 (movies_tv)
+ Team A:
+  - Bluey, guard (SPD 7 REB 2 PLY 6 FIN 3 SHT 4 DEF 3): Fast, imaginative, and loves games.
+  - Remy, guard (SPD 6 REB 1 PLY 7 FIN 2 SHT 6 DEF 2): Great vision and creativity; tiny.
+  - Elastigirl, wing (SPD 9 REB 10 PLY 8 FIN 8 SHT 6 DEF 9): Stretchy limbs reach every rebound and pass.
+  - Rey, wing (SPD 8 REB 5 PLY 7 FIN 7 SHT 7 DEF 8): Force-sensitive and quick; strong all-around.
+  - Patrick Star, big (SPD 2 REB 5 PLY 1 FIN 4 SHT 1 DEF 5): Strong for his size; forgets which basket is his.
+ Team B:
+  - Aang, guard (SPD 10 REB 7 PLY 9 FIN 8 SHT 10 DEF 8): Airbending for flight, speed, and perfect shots.
+  - Woody, guard (SPD 6 REB 4 PLY 8 FIN 4 SHT 5 DEF 4): Natural leader and organizer; floppy athlete.
+  - Shaggy Rogers, wing (SPD 5 REB 4 PLY 4 FIN 4 SHT 3 DEF 3): Fast when scared; meme legend for hidden power.
+  - Maui, big (SPD 9 REB 9 PLY 6 FIN 10 SHT 6 DEF 8): Massive strength and can shapeshift into a hawk.
+  - Baymax, big (SPD 3 REB 8 PLY 5 FIN 4 SHT 3 DEF 8): Soft but huge; great at blocking.
+
+m0102s (movies_tv)
+ Team A:
+  - Master Shifu, guard (SPD 9 REB 2 PLY 10 FIN 6 SHT 9 DEF 10): Tiny but a lethal kung fu master.
+  - Mario, guard (SPD 7 REB 5 PLY 7 FIN 7 SHT 6 DEF 5): Famous jumping and power-ups; has played basketball before.
+  - Jerry Mouse, guard (SPD 8 REB 1 PLY 6 FIN 4 SHT 5 DEF 5): Quick, crafty, and always outsmarts defenders.
+  - Olaf, guard (SPD 5 REB 1 PLY 6 FIN 1 SHT 3 DEF 1): Positive attitude; falls apart on contact.
+  - Winnie the Pooh, big (SPD 2 REB 4 PLY 4 FIN 2 SHT 2 DEF 3): Sweet and steady, but slow.
+ Team B:
+  - Sonic the Hedgehog, guard (SPD 10 REB 3 PLY 6 FIN 9 SHT 6 DEF 4): Supersonic speed; gets cocky.
+  - Dash, guard (SPD 9 REB 2 PLY 5 FIN 6 SHT 4 DEF 4): The fastest player on the court by far.
+  - Nick Wilde, guard (SPD 6 REB 3 PLY 8 FIN 4 SHT 5 DEF 4): Smooth hustler and clever passer.
+  - Simba, wing (SPD 9 REB 6 PLY 6 FIN 8 SHT 4 DEF 6): Agile, athletic, and powerful pouncer.
+  - Shaggy Rogers, wing (SPD 5 REB 4 PLY 4 FIN 4 SHT 3 DEF 3): Fast when scared; meme legend for hidden power.
+
+m0182 (nba)
+ Team A:
+  - Luka Doncic, guard (SPD 5 REB 8 PLY 10 FIN 8 SHT 9 DEF 4): Step-back threes, elite passing, and total control of the pace.
+  - Jalen Brunson, guard (SPD 5 REB 3 PLY 5 FIN 5 SHT 5 DEF 3): Crafty footwork and a reliable midrange game.
+  - Larry Bird, wing (SPD 5 REB 8 PLY 8 FIN 7 SHT 10 DEF 7): Deadly shooter and brilliant passer with elite court sense.
+  - David Robinson, big (SPD 8 REB 9 PLY 4 FIN 9 SHT 5 DEF 10): Fast, athletic center who blocks shots and runs the floor.
+  - Steven Adams, big (SPD 2 REB 6 PLY 2 FIN 4 SHT 1 DEF 4): Massive screens and offensive rebounding; slow and no jumper.
+ Team B:
+  - Stephen Curry, guard (SPD 8 REB 3 PLY 7 FIN 5 SHT 8 DEF 4): Unlimited range and constant off-ball movement that bends defenses.
+  - Trae Young, guard (SPD 4 REB 2 PLY 6 FIN 4 SHT 5 DEF 2): Logo-range shooter and elite passer; weak on defense.
+  - Muggsy Bogues, guard (SPD 5 REB 2 PLY 5 FIN 2 SHT 3 DEF 4): Lightning quick and a pesky ball hawk; can't rebound.
+  - Kyle Korver, wing (SPD 3 REB 2 PLY 2 FIN 2 SHT 6 DEF 2): Elite spot-up shooter; not much else.
+  - Kareem Abdul-Jabbar, big (SPD 5 REB 9 PLY 6 FIN 10 SHT 6 DEF 8): Unblockable skyhook and a dominant presence at the rim.
+
+m0317s (pokemon)
+ Team A:
+  - Togekiss, guard (SPD 5 REB 4 PLY 6 FIN 4 SHT 5 DEF 5): Lucky, graceful passer.
+  - Sprigatito, guard (SPD 6 REB 2 PLY 5 FIN 3 SHT 4 DEF 3): Quick and playful; still learning the game.
+  - Absol, wing (SPD 9 REB 4 PLY 5 FIN 8 SHT 6 DEF 7): Quick, sharp attacker that predicts trouble.
+  - Vaporeon, wing (SPD 5 REB 6 PLY 4 FIN 5 SHT 5 DEF 5): Fluid movement and solid all-around game.
+  - Dragonite, big (SPD 7 REB 10 PLY 6 FIN 10 SHT 4 DEF 8): Strong, tough, and a reliable finisher.
+ Team B:
+  - Zoroark, guard (SPD 9 REB 4 PLY 9 FIN 6 SHT 7 DEF 6): Illusions fake out defenders on every possession.
+  - Leafeon, guard (SPD 6 REB 3 PLY 4 FIN 5 SHT 5 DEF 5): Quick and nimble with sharp leaf blades.
+  - Jigglypuff, guard (SPD 3 REB 2 PLY 4 FIN 2 SHT 3 DEF 3): Sings opponents to sleep; that's about it.
+  - Swampert, big (SPD 5 REB 9 PLY 5 FIN 8 SHT 4 DEF 8): Powerful, sturdy big who controls the boards.
+  - Slowpoke, big (SPD 1 REB 5 PLY 2 FIN 3 SHT 2 DEF 4): Takes five seconds to notice the ball.
+
+m0298s (nba)
+ Team A:
+  - Magic Johnson, guard (SPD 8 REB 7 PLY 10 FIN 8 SHT 6 DEF 6): 6'9" point guard with all-time passing and fast-break flair.
+  - Jalen Brunson, guard (SPD 5 REB 3 PLY 5 FIN 5 SHT 5 DEF 3): Crafty footwork and a reliable midrange game.
+  - Ray Allen, guard (SPD 4 REB 3 PLY 3 FIN 4 SHT 6 DEF 4): Textbook jump shot and great movement off screens.
+  - Elgin Baylor, wing (SPD 7 REB 8 PLY 6 FIN 8 SHT 6 DEF 6): Acrobatic scorer and strong rebounder for a forward.
+  - Dennis Rodman, big (SPD 4 REB 6 PLY 2 FIN 3 SHT 1 DEF 6): Relentless rebounder and defender; won't score much.
+ Team B:
+  - Trae Young, guard (SPD 4 REB 2 PLY 6 FIN 4 SHT 5 DEF 2): Logo-range shooter and elite passer; weak on defense.
+  - Alex Caruso, guard (SPD 4 REB 3 PLY 3 FIN 3 SHT 4 DEF 5): Pesky perimeter defender who makes winning hustle plays.
+  - LeBron James, wing (SPD 9 REB 8 PLY 10 FIN 10 SHT 7 DEF 8): Point guard vision in a power forward's body; does everything well.
+  - Cooper Flagg, wing (SPD 6 REB 6 PLY 5 FIN 6 SHT 5 DEF 6): Long, high-energy two-way forward who does a bit of everything.
+  - Dwight Howard, big (SPD 4 REB 6 PLY 2 FIN 6 SHT 1 DEF 6): Physical rebounder and shot blocker; no jump shot.
+
+m0303s (pokemon)
+ Team A:
+  - Sprigatito, guard (SPD 6 REB 2 PLY 5 FIN 3 SHT 4 DEF 3): Quick and playful; still learning the game.
+  - Garchomp, wing (SPD 10 REB 9 PLY 4 FIN 10 SHT 5 DEF 9): Blazing speed with sharp scales that deter defenders.
+  - Scyther, wing (SPD 9 REB 4 PLY 4 FIN 7 SHT 5 DEF 7): Ninja-like speed and sharp reflexes on defense.
+  - Groudon, big (SPD 3 REB 10 PLY 3 FIN 10 SHT 3 DEF 9): Massive strength under the rim; slow up the court.
+  - Slowpoke, big (SPD 1 REB 5 PLY 2 FIN 3 SHT 2 DEF 4): Takes five seconds to notice the ball.
+ Team B:
+  - Leafeon, guard (SPD 6 REB 3 PLY 4 FIN 5 SHT 5 DEF 5): Quick and nimble with sharp leaf blades.
+  - Jigglypuff, guard (SPD 3 REB 2 PLY 4 FIN 2 SHT 3 DEF 3): Sings opponents to sleep; that's about it.
+  - Umbreon, wing (SPD 6 REB 4 PLY 4 FIN 4 SHT 3 DEF 8): Stealthy, durable defender who shuts down opponents.
+  - Psyduck, wing (SPD 3 REB 3 PLY 2 FIN 3 SHT 5 DEF 2): Occasional psychic bursts; usually lost on the court.
+  - Venusaur, big (SPD 3 REB 7 PLY 5 FIN 6 SHT 5 DEF 7): Vine Whip snags rebounds and passes; slow but sturdy.
+
+m0523 (all)
+ Team A:
+  - Miles Morales, guard (SPD 10 REB 7 PLY 8 FIN 10 SHT 8 DEF 9): Spidey agility, venom blasts, and camouflage.
+  - Lightning McQueen, guard (SPD 10 REB 2 PLY 5 FIN 7 SHT 6 DEF 3): Blazing speed on the fast break.
+  - Leafeon, guard (SPD 6 REB 3 PLY 4 FIN 5 SHT 5 DEF 5): Quick and nimble with sharp leaf blades.
+  - Bluey, guard (SPD 7 REB 2 PLY 6 FIN 3 SHT 4 DEF 3): Fast, imaginative, and loves games.
+  - Sprigatito, guard (SPD 6 REB 2 PLY 5 FIN 3 SHT 4 DEF 3): Quick and playful; still learning the game.
+ Team B:
+  - Ja Morant, guard (SPD 8 REB 4 PLY 6 FIN 7 SHT 4 DEF 3): Absurd athleticism and acrobatic finishes for his size.
+  - Kevin Durant, wing (SPD 8 REB 8 PLY 7 FIN 10 SHT 10 DEF 8): Seven-footer who shoots like a guard; nearly impossible to block.
+  - Luke Skywalker, wing (SPD 10 REB 5 PLY 7 FIN 9 SHT 8 DEF 9): Force reflexes and a heroic clutch gene.
+  - Carmelo Anthony, wing (SPD 4 REB 5 PLY 3 FIN 6 SHT 5 DEF 3): Pure scorer with a jab step and smooth midrange game.
+  - Joel Embiid, big (SPD 5 REB 8 PLY 5 FIN 8 SHT 6 DEF 7): Huge, skilled post scorer with a midrange jumper and rim protection.
+
+m0194s (nba)
+ Team A:
+  - Isiah Thomas, guard (SPD 8 REB 4 PLY 9 FIN 6 SHT 6 DEF 5): Quick, tough point guard and creative passer.
+  - Vince Carter, wing (SPD 7 REB 4 PLY 4 FIN 8 SHT 7 DEF 4): Spectacular athlete with a reliable outside shot.
+  - Paul Pierce, wing (SPD 4 REB 4 PLY 4 FIN 6 SHT 6 DEF 5): Crafty scorer with a deadly step-back.
+  - Dwight Howard, big (SPD 4 REB 6 PLY 2 FIN 6 SHT 1 DEF 6): Physical rebounder and shot blocker; no jump shot.
+  - Manute Bol, big (SPD 2 REB 5 PLY 1 FIN 2 SHT 2 DEF 6): Huge shot blocker; very thin and limited on offense.
+ Team B:
+  - Dwyane Wade, guard (SPD 9 REB 5 PLY 7 FIN 10 SHT 5 DEF 8): Explosive slasher and one of the best shot-blocking guards ever.
+  - Devin Booker, guard (SPD 5 REB 3 PLY 5 FIN 5 SHT 6 DEF 3): Smooth shotmaker from every spot on the floor.
+  - Scottie Pippen, wing (SPD 9 REB 7 PLY 9 FIN 7 SHT 6 DEF 10): Long, versatile defender who can run the offense as a forward.
+  - Nikola Jokic, big (SPD 5 REB 10 PLY 10 FIN 10 SHT 9 DEF 7): The best passing big man ever, with soft touch and great rebounding.
+  - Bill Russell, big (SPD 6 REB 8 PLY 5 FIN 5 SHT 2 DEF 8): The ultimate defensive anchor and winner; dominant rebounder.
+
+m0029 (movies_tv)
+ Team A:
+  - Aang, guard (SPD 10 REB 7 PLY 9 FIN 8 SHT 10 DEF 8): Airbending for flight, speed, and perfect shots.
+  - Mickey Mouse, guard (SPD 6 REB 3 PLY 7 FIN 4 SHT 6 DEF 4): Cheerful leader and solid ball handler.
+  - Goofy, wing (SPD 6 REB 6 PLY 5 FIN 6 SHT 6 DEF 4): Gangly and enthusiastic; very unpredictable.
+  - Luisa Madrigal, big (SPD 5 REB 10 PLY 4 FIN 10 SHT 3 DEF 9): Superhuman strength under the basket.
+  - Patrick Star, big (SPD 2 REB 5 PLY 1 FIN 4 SHT 1 DEF 5): Strong for his size; forgets which basket is his.
+ Team B:
+  - R2-D2, guard (SPD 3 REB 3 PLY 7 FIN 2 SHT 4 DEF 5): Gadgets and hacking; can't jump.
+  - Olaf, guard (SPD 5 REB 1 PLY 6 FIN 1 SHT 3 DEF 1): Positive attitude; falls apart on contact.
+  - Tom Cat, wing (SPD 6 REB 3 PLY 3 FIN 4 SHT 3 DEF 3): Persistent but always gets outsmarted.
+  - Sully, big (SPD 6 REB 9 PLY 5 FIN 8 SHT 3 DEF 8): Big, furry, intimidating presence.
+  - Chewbacca, big (SPD 6 REB 10 PLY 4 FIN 9 SHT 3 DEF 7): Tall and incredibly strong rebounder.
+
+m0394s (pokemon)
+ Team A:
+  - Palkia, big (SPD 9 REB 9 PLY 7 FIN 10 SHT 9 DEF 7): Warps space to get open anywhere on the court.
+  - Feraligatr, big (SPD 6 REB 8 PLY 4 FIN 8 SHT 4 DEF 8): Strong jaws and a powerful frame in the paint.
+  - Machamp, big (SPD 5 REB 8 PLY 6 FIN 8 SHT 3 DEF 7): Four arms means four hands for rebounds and blocks.
+  - Snorlax, big (SPD 1 REB 8 PLY 2 FIN 6 SHT 1 DEF 8): Unmovable wall on defense, if it's awake.
+  - Wobbuffet, big (SPD 2 REB 5 PLY 2 FIN 2 SHT 1 DEF 8): Counter and Mirror Coat make it a pure defender.
+ Team B:
+  - Mew, guard (SPD 10 REB 5 PLY 10 FIN 8 SHT 10 DEF 8): Can learn any move; playful and creative passer.
+  - Squirtle, guard (SPD 4 REB 4 PLY 4 FIN 3 SHT 5 DEF 5): Water Gun gives it a shooting touch; shell helps on defense.
+  - Blastoise, big (SPD 4 REB 8 PLY 5 FIN 7 SHT 10 DEF 8): Built-in water cannons make it a natural shooter.
+  - Hydreigon, big (SPD 7 REB 8 PLY 6 FIN 9 SHT 6 DEF 6): Three heads see everything; powerful finisher.
+  - Gyarados, big (SPD 5 REB 8 PLY 3 FIN 8 SHT 4 DEF 5): Huge, intimidating, and strong; bad passer.
+
+m0475 (all)
+ Team A:
+  - Cinderace, guard (SPD 10 REB 4 PLY 7 FIN 8 SHT 9 DEF 4): Striker footwork and a natural instinct for scoring.
+  - Chase, guard (SPD 7 REB 3 PLY 5 FIN 4 SHT 4 DEF 5): Quick, organized, and a natural leader.
+  - R2-D2, guard (SPD 3 REB 3 PLY 7 FIN 2 SHT 4 DEF 5): Gadgets and hacking; can't jump.
+  - Jayson Tatum, wing (SPD 6 REB 6 PLY 5 FIN 7 SHT 7 DEF 6): Smooth three-level scorer with size and solid defense.
+  - Hakeem Olajuwon, big (SPD 9 REB 10 PLY 6 FIN 10 SHT 6 DEF 10): Dream Shake post moves plus elite shot blocking and steals.
+ Team B:
+  - Mulan, guard (SPD 9 REB 6 PLY 9 FIN 8 SHT 9 DEF 9): Disciplined, clever, and trained for combat.
+  - Jerry Mouse, guard (SPD 8 REB 1 PLY 6 FIN 4 SHT 5 DEF 5): Quick, crafty, and always outsmarts defenders.
+  - Peppa Pig, guard (SPD 4 REB 2 PLY 4 FIN 2 SHT 2 DEF 2): Loves jumping in muddy puddles; not much else.
+  - Steven Adams, big (SPD 2 REB 6 PLY 2 FIN 4 SHT 1 DEF 4): Massive screens and offensive rebounding; slow and no jumper.
+  - Manute Bol, big (SPD 2 REB 5 PLY 1 FIN 2 SHT 2 DEF 6): Huge shot blocker; very thin and limited on offense.
+
+m0525 (all)
+ Team A:
+  - Paul George, wing (SPD 6 REB 6 PLY 5 FIN 6 SHT 7 DEF 8): Long, smooth shooter and strong perimeter defender.
+  - Lycanroc, wing (SPD 8 REB 4 PLY 3 FIN 7 SHT 4 DEF 5): Fast, fierce attacker on the break.
+  - Giratina, big (SPD 8 REB 10 PLY 5 FIN 10 SHT 5 DEF 10): Massive, ghostly big who dominates the paint.
+  - Hydreigon, big (SPD 7 REB 8 PLY 6 FIN 9 SHT 6 DEF 6): Three heads see everything; powerful finisher.
+  - Tyranitar, big (SPD 4 REB 10 PLY 3 FIN 10 SHT 3 DEF 9): Bulldozes into the paint with near-impenetrable armor.
+ Team B:
+  - Oscar Robertson, guard (SPD 7 REB 8 PLY 10 FIN 8 SHT 7 DEF 6): The original triple-double machine; big, strong guard who does it all.
+  - Jigglypuff, guard (SPD 3 REB 2 PLY 4 FIN 2 SHT 3 DEF 3): Sings opponents to sleep; that's about it.
+  - Scar, wing (SPD 7 REB 5 PLY 7 FIN 6 SHT 6 DEF 6): Cunning, sneaky, and great at setting traps.
+  - Sally Carrera, wing (SPD 7 REB 3 PLY 7 FIN 5 SHT 6 DEF 5): Smart, smooth, and fast.
+  - Tim Duncan, big (SPD 4 REB 9 PLY 5 FIN 8 SHT 5 DEF 9): Fundamentally perfect big man; elite rebounder and rim protector.
+
+m0398 (pokemon)
+ Team A:
+  - Sceptile, guard (SPD 10 REB 5 PLY 6 FIN 8 SHT 7 DEF 5): Agile and quick with sharp leaf blades.
+  - Gardevoir, guard (SPD 5 REB 4 PLY 9 FIN 4 SHT 7 DEF 5): Graceful, smart playmaker who sees the future.
+  - Moltres, wing (SPD 7 REB 6 PLY 5 FIN 7 SHT 6 DEF 5): Fiery, aggressive attacker in the air.
+  - Feraligatr, big (SPD 6 REB 8 PLY 4 FIN 8 SHT 4 DEF 8): Strong jaws and a powerful frame in the paint.
+  - Gyarados, big (SPD 5 REB 8 PLY 3 FIN 8 SHT 4 DEF 5): Huge, intimidating, and strong; bad passer.
+ Team B:
+  - Jolteon, guard (SPD 8 REB 3 PLY 4 FIN 5 SHT 6 DEF 3): Lightning-fast on the break; light frame.
+  - Togekiss, guard (SPD 5 REB 4 PLY 6 FIN 4 SHT 5 DEF 5): Lucky, graceful passer.
+  - Charizard, wing (SPD 9 REB 8 PLY 5 FIN 10 SHT 8 DEF 7): Flies for dunks and breathes fire; can be hotheaded.
+  - Tyranitar, big (SPD 4 REB 10 PLY 3 FIN 10 SHT 3 DEF 9): Bulldozes into the paint with near-impenetrable armor.
+  - Wobbuffet, big (SPD 2 REB 5 PLY 2 FIN 2 SHT 1 DEF 8): Counter and Mirror Coat make it a pure defender.
+
+m0079 (movies_tv)
+ Team A:
+  - Sonic the Hedgehog, guard (SPD 10 REB 3 PLY 6 FIN 9 SHT 6 DEF 4): Supersonic speed; gets cocky.
+  - Russell, guard (SPD 4 REB 2 PLY 5 FIN 2 SHT 3 DEF 3): Determined Scout; small and slow.
+  - Rey, wing (SPD 8 REB 5 PLY 7 FIN 7 SHT 7 DEF 8): Force-sensitive and quick; strong all-around.
+  - Mufasa, big (SPD 9 REB 9 PLY 8 FIN 9 SHT 4 DEF 9): Strong, commanding leader on both ends.
+  - Sully, big (SPD 6 REB 9 PLY 5 FIN 8 SHT 3 DEF 8): Big, furry, intimidating presence.
+ Team B:
+  - Doc Hudson, guard (SPD 7 REB 4 PLY 9 FIN 6 SHT 6 DEF 6): Veteran smarts and coaching wisdom.
+  - Lightning McQueen, guard (SPD 10 REB 2 PLY 5 FIN 7 SHT 6 DEF 3): Blazing speed on the fast break.
+  - Bluey, guard (SPD 7 REB 2 PLY 6 FIN 3 SHT 4 DEF 3): Fast, imaginative, and loves games.
+  - Olaf, guard (SPD 5 REB 1 PLY 6 FIN 1 SHT 3 DEF 1): Positive attitude; falls apart on contact.
+  - Ursula, big (SPD 5 REB 7 PLY 6 FIN 6 SHT 5 DEF 6): Eight tentacles for rebounds and steals.
+
+m0134 (movies_tv)
+ Team A:
+  - Chase, guard (SPD 7 REB 3 PLY 5 FIN 4 SHT 4 DEF 5): Quick, organized, and a natural leader.
+  - Francesco Bernoulli, guard (SPD 9 REB 2 PLY 4 FIN 5 SHT 5 DEF 2): Incredibly fast and very confident.
+  - Grogu, guard (SPD 2 REB 1 PLY 5 FIN 2 SHT 6 DEF 5): Force powers but very small; loves snacks.
+  - Olaf, guard (SPD 5 REB 1 PLY 6 FIN 1 SHT 3 DEF 1): Positive attitude; falls apart on contact.
+  - Luke Skywalker, wing (SPD 10 REB 5 PLY 7 FIN 9 SHT 8 DEF 9): Force reflexes and a heroic clutch gene.
+ Team B:
+  - Doc Hudson, guard (SPD 7 REB 4 PLY 9 FIN 6 SHT 6 DEF 6): Veteran smarts and coaching wisdom.
+  - Aladdin, guard (SPD 8 REB 3 PLY 7 FIN 6 SHT 6 DEF 5): Quick, agile, and full of tricks.
+  - The Mandalorian, wing (SPD 8 REB 6 PLY 6 FIN 9 SHT 9 DEF 9): Beskar armor, a jetpack, and lots of weapons.
+  - Tarzan, wing (SPD 9 REB 8 PLY 4 FIN 8 SHT 4 DEF 7): Superhuman agility and strength from swinging on vines.
+  - Simba, wing (SPD 9 REB 6 PLY 6 FIN 8 SHT 4 DEF 6): Agile, athletic, and powerful pouncer.
+
+m0145s (movies_tv)
+ Team A:
+  - Mickey Mouse, guard (SPD 6 REB 3 PLY 7 FIN 4 SHT 6 DEF 4): Cheerful leader and solid ball handler.
+  - Zuko, wing (SPD 8 REB 5 PLY 5 FIN 8 SHT 8 DEF 7): Intense, disciplined firebender.
+  - Tarzan, wing (SPD 9 REB 8 PLY 4 FIN 8 SHT 4 DEF 7): Superhuman agility and strength from swinging on vines.
+  - Buzz Lightyear, wing (SPD 8 REB 5 PLY 6 FIN 7 SHT 6 DEF 6): Disciplined leader with gadgets and great hops.
+  - Mufasa, big (SPD 9 REB 9 PLY 8 FIN 9 SHT 4 DEF 9): Strong, commanding leader on both ends.
+ Team B:
+  - Master Shifu, guard (SPD 9 REB 2 PLY 10 FIN 6 SHT 9 DEF 10): Tiny but a lethal kung fu master.
+  - Moana, guard (SPD 7 REB 6 PLY 8 FIN 6 SHT 6 DEF 6): Brave, determined leader who reads the play.
+  - Rey, wing (SPD 8 REB 5 PLY 7 FIN 7 SHT 7 DEF 8): Force-sensitive and quick; strong all-around.
+  - WALL-E, wing (SPD 4 REB 5 PLY 4 FIN 3 SHT 5 DEF 4): Hardworking and durable; compact build.
+  - Mater, big (SPD 4 REB 6 PLY 6 FIN 4 SHT 3 DEF 5): Tow hook grabs rebounds; great teammate.
+
+m0441s (pokemon)
+ Team A:
+  - Sceptile, guard (SPD 10 REB 5 PLY 6 FIN 8 SHT 7 DEF 5): Agile and quick with sharp leaf blades.
+  - Sylveon, guard (SPD 5 REB 3 PLY 6 FIN 4 SHT 5 DEF 5): Ribbon feelers feed passes and calm opponents.
+  - Togepi, guard (SPD 3 REB 1 PLY 7 FIN 1 SHT 3 DEF 3): Lucky but tiny; mostly cheers from the bench.
+  - Charizard, wing (SPD 9 REB 8 PLY 5 FIN 10 SHT 8 DEF 7): Flies for dunks and breathes fire; can be hotheaded.
+  - Ditto, wing (SPD 4 REB 4 PLY 5 FIN 4 SHT 4 DEF 4): Copies whoever it's guarding.
+ Team B:
+  - Mimikyu, guard (SPD 5 REB 3 PLY 6 FIN 4 SHT 5 DEF 6): Its disguise absorbs the first hit; sneaky defender.
+  - Lucario, wing (SPD 9 REB 5 PLY 9 FIN 9 SHT 9 DEF 9): Senses opponents' moves before they happen; great all-around.
+  - Mudkip, wing (SPD 4 REB 4 PLY 4 FIN 3 SHT 4 DEF 4): Steady and sturdy; small.
+  - Ho-Oh, big (SPD 9 REB 10 PLY 6 FIN 10 SHT 6 DEF 9): Big, powerful, and can revive teammates.
+  - Venusaur, big (SPD 3 REB 7 PLY 5 FIN 6 SHT 5 DEF 7): Vine Whip snags rebounds and passes; slow but sturdy.
+
+m0249 (nba)
+ Team A:
+  - Larry Bird, wing (SPD 5 REB 8 PLY 8 FIN 7 SHT 10 DEF 7): Deadly shooter and brilliant passer with elite court sense.
+  - Tracy McGrady, wing (SPD 8 REB 6 PLY 7 FIN 8 SHT 8 DEF 6): Long, smooth scorer who could take over any game.
+  - Jayson Tatum, wing (SPD 6 REB 6 PLY 5 FIN 7 SHT 7 DEF 6): Smooth three-level scorer with size and solid defense.
+  - Dwight Howard, big (SPD 4 REB 6 PLY 2 FIN 6 SHT 1 DEF 6): Physical rebounder and shot blocker; no jump shot.
+  - JaVale McGee, big (SPD 4 REB 5 PLY 1 FIN 5 SHT 1 DEF 4): Long, bouncy shot blocker and lob target; can't shoot.
+ Team B:
+  - Ray Allen, guard (SPD 4 REB 3 PLY 3 FIN 4 SHT 6 DEF 4): Textbook jump shot and great movement off screens.
+  - Julius Erving, wing (SPD 8 REB 6 PLY 6 FIN 9 SHT 5 DEF 6): Legendary leaper who glides to the rim from anywhere.
+  - Kyle Korver, wing (SPD 3 REB 2 PLY 2 FIN 2 SHT 6 DEF 2): Elite spot-up shooter; not much else.
+  - Draymond Green, big (SPD 5 REB 6 PLY 7 FIN 4 SHT 3 DEF 7): Defensive quarterback and great passer; limited scorer.
+  - Moses Malone, big (SPD 4 REB 6 PLY 2 FIN 6 SHT 2 DEF 4): One of the greatest offensive rebounders ever; relentless in the paint.
+
+m0318 (pokemon)
+ Team A:
+  - Leafeon, guard (SPD 6 REB 3 PLY 4 FIN 5 SHT 5 DEF 5): Quick and nimble with sharp leaf blades.
+  - Squirtle, guard (SPD 4 REB 4 PLY 4 FIN 3 SHT 5 DEF 5): Water Gun gives it a shooting touch; shell helps on defense.
+  - Mewtwo, wing (SPD 9 REB 7 PLY 8 FIN 10 SHT 10 DEF 8): Telekinesis guides every shot; incredible power and intelligence.
+  - Blastoise, big (SPD 4 REB 8 PLY 5 FIN 7 SHT 10 DEF 8): Built-in water cannons make it a natural shooter.
+  - Swampert, big (SPD 5 REB 9 PLY 5 FIN 8 SHT 4 DEF 8): Powerful, sturdy big who controls the boards.
+ Team B:
+  - Zoroark, guard (SPD 9 REB 4 PLY 9 FIN 6 SHT 7 DEF 6): Illusions fake out defenders on every possession.
+  - Arcanine, wing (SPD 10 REB 6 PLY 5 FIN 8 SHT 5 DEF 6): One of the fastest Pokémon; loyal and fierce.
+  - Umbreon, wing (SPD 6 REB 4 PLY 4 FIN 4 SHT 3 DEF 8): Stealthy, durable defender who shuts down opponents.
+  - Totodile, wing (SPD 4 REB 4 PLY 3 FIN 4 SHT 3 DEF 4): Energetic biter; small.
+  - Giratina, big (SPD 8 REB 10 PLY 5 FIN 10 SHT 5 DEF 10): Massive, ghostly big who dominates the paint.
+
+m0580s (all)
+ Team A:
+  - Mulan, guard (SPD 9 REB 6 PLY 9 FIN 8 SHT 9 DEF 9): Disciplined, clever, and trained for combat.
+  - Doc Hudson, guard (SPD 7 REB 4 PLY 9 FIN 6 SHT 6 DEF 6): Veteran smarts and coaching wisdom.
+  - Dash, guard (SPD 9 REB 2 PLY 5 FIN 6 SHT 4 DEF 4): The fastest player on the court by far.
+  - Mickey Mouse, guard (SPD 6 REB 3 PLY 7 FIN 4 SHT 6 DEF 4): Cheerful leader and solid ball handler.
+  - Dirk Nowitzki, big (SPD 3 REB 5 PLY 3 FIN 5 SHT 6 DEF 3): Seven-footer with a one-legged fadeaway nobody could guard.
+ Team B:
+  - Bluey, guard (SPD 7 REB 2 PLY 6 FIN 3 SHT 4 DEF 3): Fast, imaginative, and loves games.
+  - Russell, guard (SPD 4 REB 2 PLY 5 FIN 2 SHT 3 DEF 3): Determined Scout; small and slow.
+  - Sully, big (SPD 6 REB 9 PLY 5 FIN 8 SHT 3 DEF 8): Big, furry, intimidating presence.
+  - Shaquille O'Neal, big (SPD 4 REB 7 PLY 3 FIN 7 SHT 2 DEF 6): Unstoppable size and strength in the paint; can't shoot free throws.
+  - Boban Marjanovic, big (SPD 1 REB 6 PLY 2 FIN 5 SHT 2 DEF 2): Gigantic hands and easy layups; very slow.
+
+m0116 (movies_tv)
+ Team A:
+  - Chase, guard (SPD 7 REB 3 PLY 5 FIN 4 SHT 4 DEF 5): Quick, organized, and a natural leader.
+  - Remy, guard (SPD 6 REB 1 PLY 7 FIN 2 SHT 6 DEF 2): Great vision and creativity; tiny.
+  - Boba Fett, wing (SPD 6 REB 5 PLY 4 FIN 6 SHT 8 DEF 7): Jetpack and precision aim make him a deadly shooter.
+  - Po, big (SPD 4 REB 8 PLY 6 FIN 7 SHT 5 DEF 9): Surprisingly agile kung fu master with a big body.
+  - Ursula, big (SPD 5 REB 7 PLY 6 FIN 6 SHT 5 DEF 6): Eight tentacles for rebounds and steals.
+ Team B:
+  - Stitch, wing (SPD 10 REB 6 PLY 5 FIN 9 SHT 6 DEF 7): Super strong, fast, and nearly indestructible.
+  - Zuko, wing (SPD 8 REB 5 PLY 5 FIN 8 SHT 8 DEF 7): Intense, disciplined firebender.
+  - Kylo Ren, wing (SPD 7 REB 6 PLY 4 FIN 8 SHT 5 DEF 8): Powerful, aggressive Force user.
+  - Maui, big (SPD 9 REB 9 PLY 6 FIN 10 SHT 6 DEF 8): Massive strength and can shapeshift into a hawk.
+  - Winnie the Pooh, big (SPD 2 REB 4 PLY 4 FIN 2 SHT 2 DEF 3): Sweet and steady, but slow.
+
+m0213s (nba)
+ Team A:
+  - Jason Kidd, guard (SPD 7 REB 6 PLY 8 FIN 4 SHT 4 DEF 7): Elite passer and rebounder for a guard; great defender.
+  - Ray Allen, guard (SPD 4 REB 3 PLY 3 FIN 4 SHT 6 DEF 4): Textbook jump shot and great movement off screens.
+  - Kawhi Leonard, wing (SPD 7 REB 7 PLY 5 FIN 8 SHT 8 DEF 10): Massive hands, lockdown defense, and a deadly midrange game.
+  - Shaquille O'Neal, big (SPD 4 REB 7 PLY 3 FIN 7 SHT 2 DEF 6): Unstoppable size and strength in the paint; can't shoot free throws.
+  - Rudy Gobert, big (SPD 3 REB 6 PLY 2 FIN 4 SHT 1 DEF 6): Elite rim protector and rebounder; limited offense.
+ Team B:
+  - Ja Morant, guard (SPD 8 REB 4 PLY 6 FIN 7 SHT 4 DEF 3): Absurd athleticism and acrobatic finishes for his size.
+  - Tyrese Haliburton, guard (SPD 5 REB 3 PLY 7 FIN 3 SHT 5 DEF 3): Fast pace, high assists, and very few turnovers.
+  - Julius Erving, wing (SPD 8 REB 6 PLY 6 FIN 9 SHT 5 DEF 6): Legendary leaper who glides to the rim from anywhere.
+  - Giannis Antetokounmpo, big (SPD 10 REB 10 PLY 8 FIN 10 SHT 4 DEF 10): Huge strides, freakish length, and relentless attacks on the rim.
+  - Nikola Jokic, big (SPD 5 REB 10 PLY 10 FIN 10 SHT 9 DEF 7): The best passing big man ever, with soft touch and great rebounding.
+
+m0584 (all)
+ Team A:
+  - Donovan Mitchell, guard (SPD 6 REB 3 PLY 4 FIN 6 SHT 6 DEF 4): Quick first step and big-time scoring bursts.
+  - Eevee, guard (SPD 6 REB 3 PLY 5 FIN 4 SHT 4 DEF 3): Versatile and quick; tiny and not very strong.
+  - Olaf, guard (SPD 5 REB 1 PLY 6 FIN 1 SHT 3 DEF 1): Positive attitude; falls apart on contact.
+  - Ho-Oh, big (SPD 9 REB 10 PLY 6 FIN 10 SHT 6 DEF 9): Big, powerful, and can revive teammates.
+  - Maui, big (SPD 9 REB 9 PLY 6 FIN 10 SHT 6 DEF 8): Massive strength and can shapeshift into a hawk.
+ Team B:
+  - Dwyane Wade, guard (SPD 9 REB 5 PLY 7 FIN 10 SHT 5 DEF 8): Explosive slasher and one of the best shot-blocking guards ever.
+  - Chris Paul, guard (SPD 8 REB 4 PLY 9 FIN 6 SHT 8 DEF 8): Elite passer and ball protector with pesky on-ball defense.
+  - Articuno, wing (SPD 7 REB 6 PLY 6 FIN 6 SHT 7 DEF 8): Ice-cold under pressure; graceful defender.
+  - Flareon, wing (SPD 5 REB 3 PLY 3 FIN 7 SHT 4 DEF 3): Fiery attacker who finishes strong.
+  - Kevin Garnett, big (SPD 8 REB 10 PLY 6 FIN 9 SHT 6 DEF 10): Versatile defender with a reliable jumper and nonstop energy.
+
+m0287 (nba)
+ Team A:
+  - Ray Allen, guard (SPD 4 REB 3 PLY 3 FIN 4 SHT 6 DEF 4): Textbook jump shot and great movement off screens.
+  - Kevin Durant, wing (SPD 8 REB 8 PLY 7 FIN 10 SHT 10 DEF 8): Seven-footer who shoots like a guard; nearly impossible to block.
+  - Carmelo Anthony, wing (SPD 4 REB 5 PLY 3 FIN 6 SHT 5 DEF 3): Pure scorer with a jab step and smooth midrange game.
+  - Hakeem Olajuwon, big (SPD 9 REB 10 PLY 6 FIN 10 SHT 6 DEF 10): Dream Shake post moves plus elite shot blocking and steals.
+  - Dwight Howard, big (SPD 4 REB 6 PLY 2 FIN 6 SHT 1 DEF 6): Physical rebounder and shot blocker; no jump shot.
+ Team B:
+  - Oscar Robertson, guard (SPD 7 REB 8 PLY 10 FIN 8 SHT 7 DEF 6): The original triple-double machine; big, strong guard who does it all.
+  - Dwyane Wade, guard (SPD 9 REB 5 PLY 7 FIN 10 SHT 5 DEF 8): Explosive slasher and one of the best shot-blocking guards ever.
+  - Paolo Banchero, wing (SPD 5 REB 5 PLY 4 FIN 6 SHT 4 DEF 4): Big, skilled forward who handles and scores inside.
+  - Giannis Antetokounmpo, big (SPD 10 REB 10 PLY 8 FIN 10 SHT 4 DEF 10): Huge strides, freakish length, and relentless attacks on the rim.
+  - Kareem Abdul-Jabbar, big (SPD 5 REB 9 PLY 6 FIN 10 SHT 6 DEF 8): Unblockable skyhook and a dominant presence at the rim.
+
+m0029s (movies_tv)
+ Team A:
+  - R2-D2, guard (SPD 3 REB 3 PLY 7 FIN 2 SHT 4 DEF 5): Gadgets and hacking; can't jump.
+  - Olaf, guard (SPD 5 REB 1 PLY 6 FIN 1 SHT 3 DEF 1): Positive attitude; falls apart on contact.
+  - Tom Cat, wing (SPD 6 REB 3 PLY 3 FIN 4 SHT 3 DEF 3): Persistent but always gets outsmarted.
+  - Sully, big (SPD 6 REB 9 PLY 5 FIN 8 SHT 3 DEF 8): Big, furry, intimidating presence.
+  - Chewbacca, big (SPD 6 REB 10 PLY 4 FIN 9 SHT 3 DEF 7): Tall and incredibly strong rebounder.
+ Team B:
+  - Aang, guard (SPD 10 REB 7 PLY 9 FIN 8 SHT 10 DEF 8): Airbending for flight, speed, and perfect shots.
+  - Mickey Mouse, guard (SPD 6 REB 3 PLY 7 FIN 4 SHT 6 DEF 4): Cheerful leader and solid ball handler.
+  - Goofy, wing (SPD 6 REB 6 PLY 5 FIN 6 SHT 6 DEF 4): Gangly and enthusiastic; very unpredictable.
+  - Luisa Madrigal, big (SPD 5 REB 10 PLY 4 FIN 10 SHT 3 DEF 9): Superhuman strength under the basket.
+  - Patrick Star, big (SPD 2 REB 5 PLY 1 FIN 4 SHT 1 DEF 5): Strong for his size; forgets which basket is his.
+
+m0040 (movies_tv)
+ Team A:
+  - Yoda, guard (SPD 10 REB 2 PLY 10 FIN 7 SHT 10 DEF 10): Force mastery means perfect shots and passes; tiny.
+  - Grogu, guard (SPD 2 REB 1 PLY 5 FIN 2 SHT 6 DEF 5): Force powers but very small; loves snacks.
+  - Rapunzel, wing (SPD 6 REB 6 PLY 6 FIN 5 SHT 6 DEF 5): 70 feet of hair for grabbing rebounds and passes.
+  - Gru, wing (SPD 4 REB 4 PLY 7 FIN 4 SHT 5 DEF 4): Clever schemes and gadgets; not athletic.
+  - Maui, big (SPD 9 REB 9 PLY 6 FIN 10 SHT 6 DEF 8): Massive strength and can shapeshift into a hawk.
+ Team B:
+  - Moana, guard (SPD 7 REB 6 PLY 8 FIN 6 SHT 6 DEF 6): Brave, determined leader who reads the play.
+  - Judy Hopps, guard (SPD 10 REB 3 PLY 7 FIN 6 SHT 6 DEF 6): Quick, clever, and determined.
+  - R2-D2, guard (SPD 3 REB 3 PLY 7 FIN 2 SHT 4 DEF 5): Gadgets and hacking; can't jump.
+  - Darth Vader, big (SPD 6 REB 9 PLY 6 FIN 10 SHT 6 DEF 10): Force choke is the ultimate defense.
+  - Sully, big (SPD 6 REB 9 PLY 5 FIN 8 SHT 3 DEF 8): Big, furry, intimidating presence.
+
+m0035 (movies_tv)
+ Team A:
+  - Mulan, guard (SPD 9 REB 6 PLY 9 FIN 8 SHT 9 DEF 9): Disciplined, clever, and trained for combat.
+  - Bluey, guard (SPD 7 REB 2 PLY 6 FIN 3 SHT 4 DEF 3): Fast, imaginative, and loves games.
+  - Luke Skywalker, wing (SPD 10 REB 5 PLY 7 FIN 9 SHT 8 DEF 9): Force reflexes and a heroic clutch gene.
+  - Scooby-Doo, wing (SPD 7 REB 4 PLY 3 FIN 4 SHT 2 DEF 2): Fast when scared; easily distracted by snacks.
+  - Patrick Star, big (SPD 2 REB 5 PLY 1 FIN 4 SHT 1 DEF 5): Strong for his size; forgets which basket is his.
+ Team B:
+  - Doc Hudson, guard (SPD 7 REB 4 PLY 9 FIN 6 SHT 6 DEF 6): Veteran smarts and coaching wisdom.
+  - Princess Leia, guard (SPD 6 REB 3 PLY 8 FIN 4 SHT 8 DEF 6): Born leader and sharp shooter.
+  - The Mandalorian, wing (SPD 8 REB 6 PLY 6 FIN 9 SHT 9 DEF 9): Beskar armor, a jetpack, and lots of weapons.
+  - Gru, wing (SPD 4 REB 4 PLY 7 FIN 4 SHT 5 DEF 4): Clever schemes and gadgets; not athletic.
+  - Winnie the Pooh, big (SPD 2 REB 4 PLY 4 FIN 2 SHT 2 DEF 3): Sweet and steady, but slow.
+
+m0442s (pokemon)
+ Team A:
+  - Sceptile, guard (SPD 10 REB 5 PLY 6 FIN 8 SHT 7 DEF 5): Agile and quick with sharp leaf blades.
+  - Espeon, guard (SPD 7 REB 4 PLY 7 FIN 4 SHT 7 DEF 4): Predicts plays before they happen; great passer.
+  - Cyndaquil, guard (SPD 6 REB 2 PLY 3 FIN 3 SHT 4 DEF 2): Shy but speedy; tiny.
+  - Articuno, wing (SPD 7 REB 6 PLY 6 FIN 6 SHT 7 DEF 8): Ice-cold under pressure; graceful defender.
+  - Bulbasaur, wing (SPD 4 REB 4 PLY 4 FIN 4 SHT 3 DEF 4): Vine Whip and steady effort; small and slow.
+ Team B:
+  - Sprigatito, guard (SPD 6 REB 2 PLY 5 FIN 3 SHT 4 DEF 3): Quick and playful; still learning the game.
+  - Zapdos, wing (SPD 9 REB 6 PLY 5 FIN 8 SHT 8 DEF 5): Fast, high-flying, and electric in transition.
+  - Dialga, big (SPD 6 REB 10 PLY 8 FIN 10 SHT 8 DEF 10): Can slow down time to make the right play.
+  - Rayquaza, big (SPD 10 REB 10 PLY 6 FIN 10 SHT 7 DEF 8): Huge, fast, and powerful; dominates the air.
+  - Lapras, big (SPD 4 REB 6 PLY 7 FIN 4 SHT 5 DEF 6): Smart, kind team player who sees the whole floor.
+
+m0425s (pokemon)
+ Team A:
+  - Sceptile, guard (SPD 10 REB 5 PLY 6 FIN 8 SHT 7 DEF 5): Agile and quick with sharp leaf blades.
+  - Pikachu, guard (SPD 10 REB 3 PLY 7 FIN 6 SHT 8 DEF 5): Quick Attack speed and electric energy; small for the paint.
+  - Meowth, guard (SPD 6 REB 2 PLY 6 FIN 3 SHT 5 DEF 3): Talks a big game and scratches for steals.
+  - Sprigatito, guard (SPD 6 REB 2 PLY 5 FIN 3 SHT 4 DEF 3): Quick and playful; still learning the game.
+  - Hydreigon, big (SPD 7 REB 8 PLY 6 FIN 9 SHT 6 DEF 6): Three heads see everything; powerful finisher.
+ Team B:
+  - Dragapult, guard (SPD 10 REB 5 PLY 8 FIN 9 SHT 10 DEF 5): Launches Dreepy like missiles; blazing fast.
+  - Infernape, guard (SPD 10 REB 4 PLY 7 FIN 8 SHT 6 DEF 5): Acrobatic speed and a fiery competitive streak.
+  - Eevee, guard (SPD 6 REB 3 PLY 5 FIN 4 SHT 4 DEF 3): Versatile and quick; tiny and not very strong.
+  - Squirtle, guard (SPD 4 REB 4 PLY 4 FIN 3 SHT 5 DEF 5): Water Gun gives it a shooting touch; shell helps on defense.
+  - Jigglypuff, guard (SPD 3 REB 2 PLY 4 FIN 2 SHT 3 DEF 3): Sings opponents to sleep; that's about it.
+
+m0068s (movies_tv)
+ Team A:
+  - Elastigirl, wing (SPD 9 REB 10 PLY 8 FIN 8 SHT 6 DEF 9): Stretchy limbs reach every rebound and pass.
+  - Scar, wing (SPD 7 REB 5 PLY 7 FIN 6 SHT 6 DEF 6): Cunning, sneaky, and great at setting traps.
+  - Boba Fett, wing (SPD 6 REB 5 PLY 4 FIN 6 SHT 8 DEF 7): Jetpack and precision aim make him a deadly shooter.
+  - Baymax, big (SPD 3 REB 8 PLY 5 FIN 4 SHT 3 DEF 8): Soft but huge; great at blocking.
+  - Garfield, big (SPD 2 REB 5 PLY 3 FIN 2 SHT 3 DEF 2): Refuses to run; would rather nap.
+ Team B:
+  - Han Solo, guard (SPD 7 REB 4 PLY 7 FIN 6 SHT 9 DEF 5): Confident, quick, and a great shot.
+  - Lightning McQueen, guard (SPD 10 REB 2 PLY 5 FIN 7 SHT 6 DEF 3): Blazing speed on the fast break.
+  - Goofy, wing (SPD 6 REB 6 PLY 5 FIN 6 SHT 6 DEF 4): Gangly and enthusiastic; very unpredictable.
+  - Patrick Star, big (SPD 2 REB 5 PLY 1 FIN 4 SHT 1 DEF 5): Strong for his size; forgets which basket is his.
+  - Winnie the Pooh, big (SPD 2 REB 4 PLY 4 FIN 2 SHT 2 DEF 3): Sweet and steady, but slow.
+
+m0466s (all)
+ Team A:
+  - Genie, wing (SPD 9 REB 8 PLY 10 FIN 9 SHT 9 DEF 7): Phenomenal cosmic power; can become anything mid-play.
+  - Paul Pierce, wing (SPD 4 REB 4 PLY 4 FIN 6 SHT 6 DEF 5): Crafty scorer with a deadly step-back.
+  - Shaggy Rogers, wing (SPD 5 REB 4 PLY 4 FIN 4 SHT 3 DEF 3): Fast when scared; meme legend for hidden power.
+  - Tom Cat, wing (SPD 6 REB 3 PLY 3 FIN 4 SHT 3 DEF 3): Persistent but always gets outsmarted.
+  - Joel Embiid, big (SPD 5 REB 8 PLY 5 FIN 8 SHT 6 DEF 7): Huge, skilled post scorer with a midrange jumper and rim protection.
+ Team B:
+  - Master Shifu, guard (SPD 9 REB 2 PLY 10 FIN 6 SHT 9 DEF 10): Tiny but a lethal kung fu master.
+  - Ja Morant, guard (SPD 8 REB 4 PLY 6 FIN 7 SHT 4 DEF 3): Absurd athleticism and acrobatic finishes for his size.
+  - Obi-Wan Kenobi, wing (SPD 8 REB 4 PLY 9 FIN 7 SHT 8 DEF 10): Calm, defensive Jedi master; has the high ground.
+  - Vince Carter, wing (SPD 7 REB 4 PLY 4 FIN 8 SHT 7 DEF 4): Spectacular athlete with a reliable outside shot.
+  - Totodile, wing (SPD 4 REB 4 PLY 3 FIN 4 SHT 3 DEF 4): Energetic biter; small.
+
+m0334s (pokemon)
+ Team A:
+  - Blaziken, wing (SPD 10 REB 6 PLY 6 FIN 10 SHT 6 DEF 6): Legendary leg strength makes it an elite leaper and finisher.
+  - Kyogre, big (SPD 5 REB 10 PLY 4 FIN 10 SHT 6 DEF 9): Huge presence that floods the paint.
+  - Salamence, big (SPD 9 REB 8 PLY 4 FIN 9 SHT 5 DEF 6): Powerful flyer who attacks the rim.
+  - Venusaur, big (SPD 3 REB 7 PLY 5 FIN 6 SHT 5 DEF 7): Vine Whip snags rebounds and passes; slow but sturdy.
+  - Wobbuffet, big (SPD 2 REB 5 PLY 2 FIN 2 SHT 1 DEF 8): Counter and Mirror Coat make it a pure defender.
+ Team B:
+  - Lycanroc, wing (SPD 8 REB 4 PLY 3 FIN 7 SHT 4 DEF 5): Fast, fierce attacker on the break.
+  - Vaporeon, wing (SPD 5 REB 6 PLY 4 FIN 5 SHT 5 DEF 5): Fluid movement and solid all-around game.
+  - Umbreon, wing (SPD 6 REB 4 PLY 4 FIN 4 SHT 3 DEF 8): Stealthy, durable defender who shuts down opponents.
+  - Hitmonlee, wing (SPD 6 REB 5 PLY 2 FIN 7 SHT 2 DEF 4): Spring-loaded legs for huge jumps and blocks.
+  - Psyduck, wing (SPD 3 REB 3 PLY 2 FIN 3 SHT 5 DEF 2): Occasional psychic bursts; usually lost on the court.

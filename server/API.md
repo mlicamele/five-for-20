@@ -15,8 +15,8 @@ invalid. Other failures return `{ "error": "..." }`; successful mutations return
 
 Public. Body: `{ "username", "password", "email" }`.
 
-- Username: 3–20 chars, letters and digits only.
-- Password: ≥8 chars, at least one letter and one digit.
+- Username: 3 to 20 characters, letters and digits only.
+- Password: at least 8 characters, with at least one letter and one digit.
 - Email: must look like `user@domain.tld`.
 
 Responses: `201` created · `400` missing or invalid fields · `409` username or email taken.
@@ -125,23 +125,40 @@ Removes the game from the caller's history only; the other player keeps it.
 
 ## Socket.IO (live games)
 
-Same origin and port as HTTP. Connect with `withCredentials: true` — the `token` cookie authenticates
+Same origin and port as HTTP. Connect with `withCredentials: true`. The `token` cookie authenticates
 the socket, and an unauthenticated connection is rejected with `Error: Unauthorized`.
 
 ### Client → server
 
-| Event         | Payload                 | Notes                                                             |
-| ------------- | ----------------------- | ----------------------------------------------------------------- |
-| `room:create` | `{ category?: string }` | Creates a room (default category `"all"`); caller becomes host.   |
-| `room:join`   | `{ code: string }`      | Joins a room by its 4-char code (case-insensitive).               |
-| `bid`         | `{ amount: number }`    | Places a bid on the current player during the `bidding` phase.    |
-| `choose`      | `{ keep: boolean }`     | Keep or give the current player during the `choosing` phase.      |
+| Event         | Payload                 | Notes                                                                |
+| ------------- | ----------------------- | -------------------------------------------------------------------- |
+| `room:create` | `{ category?: string }` | Creates a room (default category `"all"`); caller becomes host.      |
+| `room:join`   | `{ code: string }`      | Joins a room by its 4-char code (case-insensitive). The game starts immediately: state jumps from `waiting` to `bidding` on the first player reveal. |
+| `bid`         | `{ amount: number }`    | Places a bid on the current player during the `bidding` phase.       |
+| `choose`      | `{ keep: boolean }`     | Keep or give the current player during the `choosing` phase.         |
 
 ### Server → client
 
-- `room:state` — full `GameState` snapshot. Emitted to every socket in the room on every change.
-- `room:error` — `{ message: string }`. Emitted to the socket whose action failed, or to the whole
+- `room:state`: full `GameState` snapshot. Emitted to every socket in the room on every change.
+- `room:error`: `{ message: string }`. Emitted to the socket whose action failed, or to the whole
     room when the opponent disconnects mid-game.
+
+Common `room:error` messages (useful for the UI):
+
+- `"You are already in a room"`: socket tried `room:create` or `room:join` while already in one.
+- `"Invalid category"`: unknown category on `room:create`.
+- `"Room not found"`: `room:join` with a code that doesn't exist.
+- `"Bidding on this player has closed"`: bid arrived after the deadline.
+- `"Bid must be more than $X"`: bid was not higher than the current high bid.
+- `"You only have $X left"`: bid exceeds remaining budget.
+- `"Bids must be whole dollars, at least $1"`: non-integer or sub-$1 bid.
+- `"You already have the high bid"`: redundant bid on top of your own.
+- `"It is not your turn to choose"`: `choose` sent by the non-chooser during the `choosing` phase.
+- `"Your opponent left, so the game was ended"`: broadcast to the room on mid-game disconnect.
+
+If a player disconnects before the game finishes, the room is closed, the other socket receives the
+"opponent left" `room:error`, and nothing is saved. Disconnects after `phase === 'finished'` are
+ignored, and the finished room stays in memory for 10 minutes so the result stays visible.
 
 `GameState` shape:
 
@@ -161,5 +178,16 @@ the socket, and an unauthenticated connection is rejected with `Error: Unauthori
 }
 ```
 
+`GameResult` shape (inside `result.game` once the game finishes):
+
+```ts
+{
+    winner: "A" | "B";     // A is seats[0], the room creator
+    pAWins: number;        // model's probability that A wins, 0..1
+    quarters: { a: number; b: number }[]; // length 4
+    final: { a: number; b: number };
+}
+```
+
 When both teams reach 5 players the server simulates the game, saves it, and emits a final `room:state`
-with `result` populated. Finished rooms stay in memory for 10 minutes so players can review the result.
+with `result` populated.

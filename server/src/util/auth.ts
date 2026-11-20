@@ -11,23 +11,30 @@ export function generateToken(username: string, role: string): string {
     );
 }
 
+export function verifyToken(
+    token: string,
+): { username: string; role: string } | null {
+    try {
+        return jwt.verify(token, process.env.JWT_TOKEN_SECRET as string) as {
+            username: string;
+            role: string;
+        };
+    } catch {
+        return null;
+    }
+}
+
 export function authenticateToken(
     req: Request,
     res: Response,
     next: NextFunction,
 ) {
     const token: string | undefined = req.cookies?.token;
-    if (!token) {
+    const user = token ? verifyToken(token) : null;
+    if (!user) {
         res.status(401).json({ error: 'Unauthorized' });
         return;
     }
-    try {
-        req.user = jwt.verify(
-            token,
-            process.env.JWT_TOKEN_SECRET as string,
-        ) as { username: string; role: string };
-        next();
-    } catch {
-        res.status(401).json({ error: 'Unauthorized' });
-    }
+    req.user = user;
+    next();
 }

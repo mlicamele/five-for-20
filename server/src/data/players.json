@@ -1,0 +1,4562 @@
+[
+    {
+        "id": "nba_01",
+        "category": "nba",
+        "name": "Michael Jordan",
+        "role": "guard",
+        "franchise": "Chicago Bulls",
+        "color": "#CE1141",
+        "stats": {
+            "speed": 10,
+            "rebounding": 6,
+            "playmaking": 8,
+            "finishing": 10,
+            "shooting": 9,
+            "defense": 10
+        },
+        "overall": 8.8,
+        "description": "Six-time champion and six-time Finals MVP with the Bulls.",
+        "basketball_traits": "Elite scorer, lockdown defender, and the most competitive player ever."
+    },
+    {
+        "id": "nba_02",
+        "category": "nba",
+        "name": "LeBron James",
+        "role": "wing",
+        "franchise": "Miami Heat",
+        "color": "#98002E",
+        "stats": {
+            "speed": 9,
+            "rebounding": 8,
+            "playmaking": 10,
+            "finishing": 10,
+            "shooting": 7,
+            "defense": 8
+        },
+        "overall": 8.7,
+        "description": "Four-time champion and the NBA's all-time leading scorer.",
+        "basketball_traits": "Point guard vision in a power forward's body; does everything well."
+    },
+    {
+        "id": "nba_03",
+        "category": "nba",
+        "name": "Kareem Abdul-Jabbar",
+        "role": "big",
+        "franchise": "Milwaukee Bucks",
+        "color": "#00471B",
+        "stats": {
+            "speed": 5,
+            "rebounding": 9,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 6,
+            "defense": 8
+        },
+        "overall": 7.3,
+        "description": "Six-time champion and six-time MVP.",
+        "basketball_traits": "Unblockable skyhook and a dominant presence at the rim."
+    },
+    {
+        "id": "nba_04",
+        "category": "nba",
+        "name": "Magic Johnson",
+        "role": "guard",
+        "franchise": "Los Angeles Lakers",
+        "color": "#552583",
+        "stats": {
+            "speed": 8,
+            "rebounding": 7,
+            "playmaking": 10,
+            "finishing": 8,
+            "shooting": 6,
+            "defense": 6
+        },
+        "overall": 7.5,
+        "description": "Five-time champion who led the Showtime Lakers.",
+        "basketball_traits": "6'9\" point guard with all-time passing and fast-break flair."
+    },
+    {
+        "id": "nba_05",
+        "category": "nba",
+        "name": "Larry Bird",
+        "role": "wing",
+        "franchise": "Boston Celtics",
+        "color": "#007A33",
+        "stats": {
+            "speed": 5,
+            "rebounding": 8,
+            "playmaking": 8,
+            "finishing": 7,
+            "shooting": 10,
+            "defense": 7
+        },
+        "overall": 7.5,
+        "description": "Three-time MVP and Celtics legend.",
+        "basketball_traits": "Deadly shooter and brilliant passer with elite court sense."
+    },
+    {
+        "id": "nba_06",
+        "category": "nba",
+        "name": "Stephen Curry",
+        "role": "guard",
+        "franchise": "Golden State Warriors",
+        "color": "#1D428A",
+        "stats": {
+            "speed": 8,
+            "rebounding": 3,
+            "playmaking": 7,
+            "finishing": 5,
+            "shooting": 8,
+            "defense": 4
+        },
+        "overall": 5.8,
+        "description": "Four-time champion and the greatest shooter in NBA history.",
+        "basketball_traits": "Unlimited range and constant off-ball movement that bends defenses."
+    },
+    {
+        "id": "nba_07",
+        "category": "nba",
+        "name": "Kobe Bryant",
+        "role": "guard",
+        "franchise": "Los Angeles Lakers",
+        "color": "#552583",
+        "stats": {
+            "speed": 9,
+            "rebounding": 5,
+            "playmaking": 7,
+            "finishing": 10,
+            "shooting": 10,
+            "defense": 10
+        },
+        "overall": 8.5,
+        "description": "Five-time champion and Lakers icon.",
+        "basketball_traits": "Fearless scorer with flawless footwork and tough defense."
+    },
+    {
+        "id": "nba_08",
+        "category": "nba",
+        "name": "Shaquille O'Neal",
+        "role": "big",
+        "franchise": "Los Angeles Lakers",
+        "color": "#552583",
+        "stats": {
+            "speed": 4,
+            "rebounding": 7,
+            "playmaking": 3,
+            "finishing": 7,
+            "shooting": 2,
+            "defense": 6
+        },
+        "overall": 4.8,
+        "description": "Four-time champion and one of the most dominant centers ever.",
+        "basketball_traits": "Unstoppable size and strength in the paint; can't shoot free throws."
+    },
+    {
+        "id": "nba_09",
+        "category": "nba",
+        "name": "Tim Duncan",
+        "role": "big",
+        "franchise": "San Antonio Spurs",
+        "color": "#8A8D8F",
+        "stats": {
+            "speed": 4,
+            "rebounding": 9,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 5,
+            "defense": 9
+        },
+        "overall": 6.7,
+        "description": "Five-time champion and Spurs cornerstone.",
+        "basketball_traits": "Fundamentally perfect big man; elite rebounder and rim protector."
+    },
+    {
+        "id": "nba_10",
+        "category": "nba",
+        "name": "Hakeem Olajuwon",
+        "role": "big",
+        "franchise": "Houston Rockets",
+        "color": "#CE1141",
+        "stats": {
+            "speed": 9,
+            "rebounding": 10,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 6,
+            "defense": 10
+        },
+        "overall": 8.5,
+        "description": "Two-time champion known as The Dream.",
+        "basketball_traits": "Dream Shake post moves plus elite shot blocking and steals."
+    },
+    {
+        "id": "nba_11",
+        "category": "nba",
+        "name": "Nikola Jokic",
+        "role": "big",
+        "franchise": "Denver Nuggets",
+        "color": "#0E2240",
+        "stats": {
+            "speed": 5,
+            "rebounding": 10,
+            "playmaking": 10,
+            "finishing": 10,
+            "shooting": 9,
+            "defense": 7
+        },
+        "overall": 8.5,
+        "description": "Multiple-time MVP and an NBA champion with the Nuggets.",
+        "basketball_traits": "The best passing big man ever, with soft touch and great rebounding."
+    },
+    {
+        "id": "nba_12",
+        "category": "nba",
+        "name": "Giannis Antetokounmpo",
+        "role": "big",
+        "franchise": "Milwaukee Bucks",
+        "color": "#00471B",
+        "stats": {
+            "speed": 10,
+            "rebounding": 10,
+            "playmaking": 8,
+            "finishing": 10,
+            "shooting": 4,
+            "defense": 10
+        },
+        "overall": 8.7,
+        "description": "Two-time MVP and an NBA champion with the Bucks.",
+        "basketball_traits": "Huge strides, freakish length, and relentless attacks on the rim."
+    },
+    {
+        "id": "nba_13",
+        "category": "nba",
+        "name": "Kevin Durant",
+        "role": "wing",
+        "franchise": "Oklahoma City Thunder",
+        "color": "#007AC1",
+        "stats": {
+            "speed": 8,
+            "rebounding": 8,
+            "playmaking": 7,
+            "finishing": 10,
+            "shooting": 10,
+            "defense": 8
+        },
+        "overall": 8.5,
+        "description": "Two-time champion and one of the best scorers ever.",
+        "basketball_traits": "Seven-footer who shoots like a guard; nearly impossible to block."
+    },
+    {
+        "id": "nba_14",
+        "category": "nba",
+        "name": "Shai Gilgeous-Alexander",
+        "role": "guard",
+        "franchise": "Oklahoma City Thunder",
+        "color": "#007AC1",
+        "stats": {
+            "speed": 10,
+            "rebounding": 5,
+            "playmaking": 7,
+            "finishing": 10,
+            "shooting": 9,
+            "defense": 9
+        },
+        "overall": 8.3,
+        "description": "MVP and Finals MVP who led the Thunder to a title.",
+        "basketball_traits": "Crafty driver with a smooth midrange game who draws tons of fouls."
+    },
+    {
+        "id": "nba_15",
+        "category": "nba",
+        "name": "Victor Wembanyama",
+        "role": "big",
+        "franchise": "San Antonio Spurs",
+        "color": "#8A8D8F",
+        "stats": {
+            "speed": 8,
+            "rebounding": 10,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 8,
+            "defense": 10
+        },
+        "overall": 8.7,
+        "description": "Generational French big man and Rookie of the Year.",
+        "basketball_traits": "Over 7'4\" with guard skills; blocks everything and can shoot threes."
+    },
+    {
+        "id": "nba_16",
+        "category": "nba",
+        "name": "Luka Doncic",
+        "role": "guard",
+        "franchise": "Dallas Mavericks",
+        "color": "#00538C",
+        "stats": {
+            "speed": 5,
+            "rebounding": 8,
+            "playmaking": 10,
+            "finishing": 8,
+            "shooting": 9,
+            "defense": 4
+        },
+        "overall": 7.3,
+        "description": "Slovenian superstar and perennial MVP candidate.",
+        "basketball_traits": "Step-back threes, elite passing, and total control of the pace."
+    },
+    {
+        "id": "nba_17",
+        "category": "nba",
+        "name": "Wilt Chamberlain",
+        "role": "big",
+        "franchise": "Philadelphia 76ers",
+        "color": "#006BB6",
+        "stats": {
+            "speed": 7,
+            "rebounding": 10,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 3,
+            "defense": 9
+        },
+        "overall": 7.5,
+        "description": "Two-time champion who once scored 100 points in a game.",
+        "basketball_traits": "Overwhelming size and athleticism; holds the career rebounding record."
+    },
+    {
+        "id": "nba_18",
+        "category": "nba",
+        "name": "Bill Russell",
+        "role": "big",
+        "franchise": "Boston Celtics",
+        "color": "#007A33",
+        "stats": {
+            "speed": 6,
+            "rebounding": 8,
+            "playmaking": 5,
+            "finishing": 5,
+            "shooting": 2,
+            "defense": 8
+        },
+        "overall": 5.7,
+        "description": "Eleven-time champion with the Celtics.",
+        "basketball_traits": "The ultimate defensive anchor and winner; dominant rebounder."
+    },
+    {
+        "id": "nba_19",
+        "category": "nba",
+        "name": "Kevin Garnett",
+        "role": "big",
+        "franchise": "Minnesota Timberwolves",
+        "color": "#0C2340",
+        "stats": {
+            "speed": 8,
+            "rebounding": 10,
+            "playmaking": 6,
+            "finishing": 9,
+            "shooting": 6,
+            "defense": 10
+        },
+        "overall": 8.2,
+        "description": "Champion and former MVP with relentless intensity.",
+        "basketball_traits": "Versatile defender with a reliable jumper and nonstop energy."
+    },
+    {
+        "id": "nba_20",
+        "category": "nba",
+        "name": "Dirk Nowitzki",
+        "role": "big",
+        "franchise": "Dallas Mavericks",
+        "color": "#00538C",
+        "stats": {
+            "speed": 3,
+            "rebounding": 5,
+            "playmaking": 3,
+            "finishing": 5,
+            "shooting": 6,
+            "defense": 3
+        },
+        "overall": 4.2,
+        "description": "Champion and Finals MVP, Mavericks legend.",
+        "basketball_traits": "Seven-footer with a one-legged fadeaway nobody could guard."
+    },
+    {
+        "id": "nba_21",
+        "category": "nba",
+        "name": "Allen Iverson",
+        "role": "guard",
+        "franchise": "Philadelphia 76ers",
+        "color": "#006BB6",
+        "stats": {
+            "speed": 8,
+            "rebounding": 3,
+            "playmaking": 6,
+            "finishing": 7,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 5.8,
+        "description": "MVP and four-time scoring champion despite his small size.",
+        "basketball_traits": "Blinding quickness, killer crossover, and fearless drives."
+    },
+    {
+        "id": "nba_22",
+        "category": "nba",
+        "name": "Dwyane Wade",
+        "role": "guard",
+        "franchise": "Miami Heat",
+        "color": "#98002E",
+        "stats": {
+            "speed": 9,
+            "rebounding": 5,
+            "playmaking": 7,
+            "finishing": 10,
+            "shooting": 5,
+            "defense": 8
+        },
+        "overall": 7.3,
+        "description": "Three-time champion and Heat legend.",
+        "basketball_traits": "Explosive slasher and one of the best shot-blocking guards ever."
+    },
+    {
+        "id": "nba_23",
+        "category": "nba",
+        "name": "Chris Paul",
+        "role": "guard",
+        "franchise": "New Orleans Hornets",
+        "color": "#00788C",
+        "stats": {
+            "speed": 8,
+            "rebounding": 4,
+            "playmaking": 9,
+            "finishing": 6,
+            "shooting": 8,
+            "defense": 8
+        },
+        "overall": 7.2,
+        "description": "Twelve-time All-Star known as the Point God.",
+        "basketball_traits": "Elite passer and ball protector with pesky on-ball defense."
+    },
+    {
+        "id": "nba_24",
+        "category": "nba",
+        "name": "Jayson Tatum",
+        "role": "wing",
+        "franchise": "Boston Celtics",
+        "color": "#007A33",
+        "stats": {
+            "speed": 6,
+            "rebounding": 6,
+            "playmaking": 5,
+            "finishing": 7,
+            "shooting": 7,
+            "defense": 6
+        },
+        "overall": 6.2,
+        "description": "Champion and the Celtics' star forward.",
+        "basketball_traits": "Smooth three-level scorer with size and solid defense."
+    },
+    {
+        "id": "nba_25",
+        "category": "nba",
+        "name": "Anthony Edwards",
+        "role": "guard",
+        "franchise": "Minnesota Timberwolves",
+        "color": "#0C2340",
+        "stats": {
+            "speed": 9,
+            "rebounding": 6,
+            "playmaking": 6,
+            "finishing": 9,
+            "shooting": 8,
+            "defense": 7
+        },
+        "overall": 7.5,
+        "description": "Explosive young star known as Ant-Man.",
+        "basketball_traits": "Powerful athlete who attacks the rim and can get hot from deep."
+    },
+    {
+        "id": "nba_26",
+        "category": "nba",
+        "name": "Joel Embiid",
+        "role": "big",
+        "franchise": "Philadelphia 76ers",
+        "color": "#006BB6",
+        "stats": {
+            "speed": 5,
+            "rebounding": 8,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 6,
+            "defense": 7
+        },
+        "overall": 6.5,
+        "description": "Former MVP and dominant two-way center.",
+        "basketball_traits": "Huge, skilled post scorer with a midrange jumper and rim protection."
+    },
+    {
+        "id": "nba_27",
+        "category": "nba",
+        "name": "Kawhi Leonard",
+        "role": "wing",
+        "franchise": "Toronto Raptors",
+        "color": "#CE1141",
+        "stats": {
+            "speed": 7,
+            "rebounding": 7,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 8,
+            "defense": 10
+        },
+        "overall": 7.5,
+        "description": "Two-time champion and two-time Finals MVP.",
+        "basketball_traits": "Massive hands, lockdown defense, and a deadly midrange game."
+    },
+    {
+        "id": "nba_28",
+        "category": "nba",
+        "name": "Anthony Davis",
+        "role": "big",
+        "franchise": "Los Angeles Lakers",
+        "color": "#552583",
+        "stats": {
+            "speed": 6,
+            "rebounding": 8,
+            "playmaking": 4,
+            "finishing": 8,
+            "shooting": 4,
+            "defense": 8
+        },
+        "overall": 6.3,
+        "description": "Champion and one of the best defensive bigs of his era.",
+        "basketball_traits": "Long shot blocker who finishes everything around the rim."
+    },
+    {
+        "id": "nba_29",
+        "category": "nba",
+        "name": "Jimmy Butler",
+        "role": "wing",
+        "franchise": "Miami Heat",
+        "color": "#98002E",
+        "stats": {
+            "speed": 6,
+            "rebounding": 5,
+            "playmaking": 5,
+            "finishing": 6,
+            "shooting": 5,
+            "defense": 6
+        },
+        "overall": 5.5,
+        "description": "Six-time All-Star known for playoff toughness.",
+        "basketball_traits": "Physical two-way wing who gets to the line and guards anyone."
+    },
+    {
+        "id": "nba_30",
+        "category": "nba",
+        "name": "Ja Morant",
+        "role": "guard",
+        "franchise": "Memphis Grizzlies",
+        "color": "#5D76A9",
+        "stats": {
+            "speed": 8,
+            "rebounding": 4,
+            "playmaking": 6,
+            "finishing": 7,
+            "shooting": 4,
+            "defense": 3
+        },
+        "overall": 5.3,
+        "description": "High-flying guard and former Most Improved Player.",
+        "basketball_traits": "Absurd athleticism and acrobatic finishes for his size."
+    },
+    {
+        "id": "nba_31",
+        "category": "nba",
+        "name": "Steve Nash",
+        "role": "guard",
+        "franchise": "Phoenix Suns",
+        "color": "#E56020",
+        "stats": {
+            "speed": 6,
+            "rebounding": 2,
+            "playmaking": 7,
+            "finishing": 4,
+            "shooting": 7,
+            "defense": 2
+        },
+        "overall": 4.7,
+        "description": "Two-time MVP and an elite point guard.",
+        "basketball_traits": "Pinpoint passer and one of the most efficient shooters ever."
+    },
+    {
+        "id": "nba_32",
+        "category": "nba",
+        "name": "James Harden",
+        "role": "guard",
+        "franchise": "Houston Rockets",
+        "color": "#CE1141",
+        "stats": {
+            "speed": 5,
+            "rebounding": 5,
+            "playmaking": 9,
+            "finishing": 7,
+            "shooting": 8,
+            "defense": 4
+        },
+        "overall": 6.3,
+        "description": "Former MVP and three-time scoring champion.",
+        "basketball_traits": "Step-back threes, elite passing, and great at drawing fouls."
+    },
+    {
+        "id": "nba_33",
+        "category": "nba",
+        "name": "Dennis Rodman",
+        "role": "big",
+        "franchise": "Detroit Pistons",
+        "color": "#C8102E",
+        "stats": {
+            "speed": 4,
+            "rebounding": 6,
+            "playmaking": 2,
+            "finishing": 3,
+            "shooting": 1,
+            "defense": 6
+        },
+        "overall": 3.7,
+        "description": "Five-time champion and seven-time rebounding champion.",
+        "basketball_traits": "Relentless rebounder and defender; won't score much."
+    },
+    {
+        "id": "nba_34",
+        "category": "nba",
+        "name": "Draymond Green",
+        "role": "big",
+        "franchise": "Golden State Warriors",
+        "color": "#1D428A",
+        "stats": {
+            "speed": 5,
+            "rebounding": 6,
+            "playmaking": 7,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 7
+        },
+        "overall": 5.3,
+        "description": "Four-time champion and Defensive Player of the Year.",
+        "basketball_traits": "Defensive quarterback and great passer; limited scorer."
+    },
+    {
+        "id": "nba_35",
+        "category": "nba",
+        "name": "Scottie Pippen",
+        "role": "wing",
+        "franchise": "Chicago Bulls",
+        "color": "#CE1141",
+        "stats": {
+            "speed": 9,
+            "rebounding": 7,
+            "playmaking": 9,
+            "finishing": 7,
+            "shooting": 6,
+            "defense": 10
+        },
+        "overall": 8.0,
+        "description": "Six-time champion alongside Jordan.",
+        "basketball_traits": "Long, versatile defender who can run the offense as a forward."
+    },
+    {
+        "id": "nba_36",
+        "category": "nba",
+        "name": "Charles Barkley",
+        "role": "big",
+        "franchise": "Phoenix Suns",
+        "color": "#E56020",
+        "stats": {
+            "speed": 5,
+            "rebounding": 7,
+            "playmaking": 5,
+            "finishing": 7,
+            "shooting": 3,
+            "defense": 4
+        },
+        "overall": 5.2,
+        "description": "Former MVP nicknamed the Round Mound of Rebound.",
+        "basketball_traits": "Undersized but powerful rebounder and bully-ball scorer."
+    },
+    {
+        "id": "nba_37",
+        "category": "nba",
+        "name": "Karl Malone",
+        "role": "big",
+        "franchise": "Utah Jazz",
+        "color": "#002B5C",
+        "stats": {
+            "speed": 5,
+            "rebounding": 7,
+            "playmaking": 4,
+            "finishing": 8,
+            "shooting": 4,
+            "defense": 6
+        },
+        "overall": 5.7,
+        "description": "Two-time MVP known as The Mailman.",
+        "basketball_traits": "Strong, durable finisher on the pick and roll; always delivers."
+    },
+    {
+        "id": "nba_38",
+        "category": "nba",
+        "name": "John Stockton",
+        "role": "guard",
+        "franchise": "Utah Jazz",
+        "color": "#002B5C",
+        "stats": {
+            "speed": 5,
+            "rebounding": 2,
+            "playmaking": 7,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 6
+        },
+        "overall": 4.8,
+        "description": "NBA all-time leader in assists and steals.",
+        "basketball_traits": "Elite passer and pick-and-roll maestro; tough defender."
+    },
+    {
+        "id": "nba_39",
+        "category": "nba",
+        "name": "Ray Allen",
+        "role": "guard",
+        "franchise": "Boston Celtics",
+        "color": "#007A33",
+        "stats": {
+            "speed": 4,
+            "rebounding": 3,
+            "playmaking": 3,
+            "finishing": 4,
+            "shooting": 6,
+            "defense": 4
+        },
+        "overall": 4.0,
+        "description": "Two-time champion with one of the most famous clutch threes.",
+        "basketball_traits": "Textbook jump shot and great movement off screens."
+    },
+    {
+        "id": "nba_40",
+        "category": "nba",
+        "name": "Reggie Miller",
+        "role": "guard",
+        "franchise": "Indiana Pacers",
+        "color": "#FDBB30",
+        "stats": {
+            "speed": 4,
+            "rebounding": 2,
+            "playmaking": 3,
+            "finishing": 3,
+            "shooting": 6,
+            "defense": 3
+        },
+        "overall": 3.5,
+        "description": "Pacers legend and famous clutch shooter.",
+        "basketball_traits": "Long-range sniper who thrives in big moments."
+    },
+    {
+        "id": "nba_41",
+        "category": "nba",
+        "name": "Damian Lillard",
+        "role": "guard",
+        "franchise": "Portland Trail Blazers",
+        "color": "#E03A3E",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 6,
+            "finishing": 5,
+            "shooting": 7,
+            "defense": 3
+        },
+        "overall": 5.0,
+        "description": "Nine-time All-Star known for logo threes.",
+        "basketball_traits": "Range from anywhere and ice-cold in clutch moments."
+    },
+    {
+        "id": "nba_42",
+        "category": "nba",
+        "name": "Kyrie Irving",
+        "role": "guard",
+        "franchise": "Cleveland Cavaliers",
+        "color": "#860038",
+        "stats": {
+            "speed": 9,
+            "rebounding": 4,
+            "playmaking": 8,
+            "finishing": 10,
+            "shooting": 9,
+            "defense": 5
+        },
+        "overall": 7.5,
+        "description": "Champion with some of the best handles ever.",
+        "basketball_traits": "Wizard ball handler and creative finisher at the rim."
+    },
+    {
+        "id": "nba_43",
+        "category": "nba",
+        "name": "Tracy McGrady",
+        "role": "wing",
+        "franchise": "Orlando Magic",
+        "color": "#0077C0",
+        "stats": {
+            "speed": 8,
+            "rebounding": 6,
+            "playmaking": 7,
+            "finishing": 8,
+            "shooting": 8,
+            "defense": 6
+        },
+        "overall": 7.2,
+        "description": "Two-time scoring champion and Hall of Famer.",
+        "basketball_traits": "Long, smooth scorer who could take over any game."
+    },
+    {
+        "id": "nba_44",
+        "category": "nba",
+        "name": "Vince Carter",
+        "role": "wing",
+        "franchise": "Toronto Raptors",
+        "color": "#CE1141",
+        "stats": {
+            "speed": 7,
+            "rebounding": 4,
+            "playmaking": 4,
+            "finishing": 8,
+            "shooting": 7,
+            "defense": 4
+        },
+        "overall": 5.7,
+        "description": "Eight-time All-Star and legendary dunker.",
+        "basketball_traits": "Spectacular athlete with a reliable outside shot."
+    },
+    {
+        "id": "nba_45",
+        "category": "nba",
+        "name": "Dwight Howard",
+        "role": "big",
+        "franchise": "Orlando Magic",
+        "color": "#0077C0",
+        "stats": {
+            "speed": 4,
+            "rebounding": 6,
+            "playmaking": 2,
+            "finishing": 6,
+            "shooting": 1,
+            "defense": 6
+        },
+        "overall": 4.2,
+        "description": "Champion and three-time Defensive Player of the Year.",
+        "basketball_traits": "Physical rebounder and shot blocker; no jump shot."
+    },
+    {
+        "id": "nba_46",
+        "category": "nba",
+        "name": "Klay Thompson",
+        "role": "guard",
+        "franchise": "Golden State Warriors",
+        "color": "#1D428A",
+        "stats": {
+            "speed": 4,
+            "rebounding": 3,
+            "playmaking": 2,
+            "finishing": 3,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 3.8,
+        "description": "Four-time champion and one half of the Splash Brothers.",
+        "basketball_traits": "Pure catch-and-shoot sniper and strong perimeter defender."
+    },
+    {
+        "id": "nba_47",
+        "category": "nba",
+        "name": "Jalen Brunson",
+        "role": "guard",
+        "franchise": "New York Knicks",
+        "color": "#F58426",
+        "stats": {
+            "speed": 5,
+            "rebounding": 3,
+            "playmaking": 5,
+            "finishing": 5,
+            "shooting": 5,
+            "defense": 3
+        },
+        "overall": 4.3,
+        "description": "Knicks star guard and clutch scorer.",
+        "basketball_traits": "Crafty footwork and a reliable midrange game."
+    },
+    {
+        "id": "nba_48",
+        "category": "nba",
+        "name": "Tyrese Haliburton",
+        "role": "guard",
+        "franchise": "Indiana Pacers",
+        "color": "#FDBB30",
+        "stats": {
+            "speed": 5,
+            "rebounding": 3,
+            "playmaking": 7,
+            "finishing": 3,
+            "shooting": 5,
+            "defense": 3
+        },
+        "overall": 4.3,
+        "description": "All-Star point guard and elite passer.",
+        "basketball_traits": "Fast pace, high assists, and very few turnovers."
+    },
+    {
+        "id": "nba_49",
+        "category": "nba",
+        "name": "Devin Booker",
+        "role": "guard",
+        "franchise": "Phoenix Suns",
+        "color": "#E56020",
+        "stats": {
+            "speed": 5,
+            "rebounding": 3,
+            "playmaking": 5,
+            "finishing": 5,
+            "shooting": 6,
+            "defense": 3
+        },
+        "overall": 4.5,
+        "description": "Four-time All-Star who once scored 70 points.",
+        "basketball_traits": "Smooth shotmaker from every spot on the floor."
+    },
+    {
+        "id": "nba_50",
+        "category": "nba",
+        "name": "Bam Adebayo",
+        "role": "big",
+        "franchise": "Miami Heat",
+        "color": "#98002E",
+        "stats": {
+            "speed": 5,
+            "rebounding": 6,
+            "playmaking": 4,
+            "finishing": 5,
+            "shooting": 2,
+            "defense": 6
+        },
+        "overall": 4.7,
+        "description": "Versatile big man and multiple-time All-Defensive pick.",
+        "basketball_traits": "Can guard all five positions and pass out of the post."
+    },
+    {
+        "id": "nba_51",
+        "category": "nba",
+        "name": "Rudy Gobert",
+        "role": "big",
+        "franchise": "Utah Jazz",
+        "color": "#002B5C",
+        "stats": {
+            "speed": 3,
+            "rebounding": 6,
+            "playmaking": 2,
+            "finishing": 4,
+            "shooting": 1,
+            "defense": 6
+        },
+        "overall": 3.7,
+        "description": "Four-time Defensive Player of the Year.",
+        "basketball_traits": "Elite rim protector and rebounder; limited offense."
+    },
+    {
+        "id": "nba_52",
+        "category": "nba",
+        "name": "Cooper Flagg",
+        "role": "wing",
+        "franchise": "Dallas Mavericks",
+        "color": "#00538C",
+        "stats": {
+            "speed": 6,
+            "rebounding": 6,
+            "playmaking": 5,
+            "finishing": 6,
+            "shooting": 5,
+            "defense": 6
+        },
+        "overall": 5.7,
+        "description": "Former Duke star and the No. 1 pick in the 2025 draft.",
+        "basketball_traits": "Long, high-energy two-way forward who does a bit of everything."
+    },
+    {
+        "id": "nba_53",
+        "category": "nba",
+        "name": "Alex Caruso",
+        "role": "guard",
+        "franchise": "Los Angeles Lakers",
+        "color": "#552583",
+        "stats": {
+            "speed": 4,
+            "rebounding": 3,
+            "playmaking": 3,
+            "finishing": 3,
+            "shooting": 4,
+            "defense": 5
+        },
+        "overall": 3.7,
+        "description": "Champion and fan-favorite defensive guard.",
+        "basketball_traits": "Pesky perimeter defender who makes winning hustle plays."
+    },
+    {
+        "id": "nba_54",
+        "category": "nba",
+        "name": "Marcus Smart",
+        "role": "guard",
+        "franchise": "Boston Celtics",
+        "color": "#007A33",
+        "stats": {
+            "speed": 4,
+            "rebounding": 3,
+            "playmaking": 4,
+            "finishing": 3,
+            "shooting": 3,
+            "defense": 5
+        },
+        "overall": 3.7,
+        "description": "Former Defensive Player of the Year.",
+        "basketball_traits": "Tough, physical defender and emotional leader."
+    },
+    {
+        "id": "nba_55",
+        "category": "nba",
+        "name": "Steven Adams",
+        "role": "big",
+        "franchise": "Oklahoma City Thunder",
+        "color": "#007AC1",
+        "stats": {
+            "speed": 2,
+            "rebounding": 6,
+            "playmaking": 2,
+            "finishing": 4,
+            "shooting": 1,
+            "defense": 4
+        },
+        "overall": 3.2,
+        "description": "Strong New Zealand center known for screens.",
+        "basketball_traits": "Massive screens and offensive rebounding; slow and no jumper."
+    },
+    {
+        "id": "nba_56",
+        "category": "nba",
+        "name": "Kyle Korver",
+        "role": "wing",
+        "franchise": "Atlanta Hawks",
+        "color": "#E03A3E",
+        "stats": {
+            "speed": 3,
+            "rebounding": 2,
+            "playmaking": 2,
+            "finishing": 2,
+            "shooting": 6,
+            "defense": 2
+        },
+        "overall": 2.8,
+        "description": "One of the best three-point shooters ever.",
+        "basketball_traits": "Elite spot-up shooter; not much else."
+    },
+    {
+        "id": "nba_57",
+        "category": "nba",
+        "name": "JaVale McGee",
+        "role": "big",
+        "franchise": "Golden State Warriors",
+        "color": "#1D428A",
+        "stats": {
+            "speed": 4,
+            "rebounding": 5,
+            "playmaking": 1,
+            "finishing": 5,
+            "shooting": 1,
+            "defense": 4
+        },
+        "overall": 3.3,
+        "description": "Three-time champion and frequent highlight-reel blooper.",
+        "basketball_traits": "Long, bouncy shot blocker and lob target; can't shoot."
+    },
+    {
+        "id": "nba_58",
+        "category": "nba",
+        "name": "Boban Marjanovic",
+        "role": "big",
+        "franchise": "Dallas Mavericks",
+        "color": "#00538C",
+        "stats": {
+            "speed": 1,
+            "rebounding": 6,
+            "playmaking": 2,
+            "finishing": 5,
+            "shooting": 2,
+            "defense": 2
+        },
+        "overall": 3.0,
+        "description": "Fan-favorite 7'4\" Serbian center.",
+        "basketball_traits": "Gigantic hands and easy layups; very slow."
+    },
+    {
+        "id": "nba_59",
+        "category": "nba",
+        "name": "Brian Scalabrine",
+        "role": "big",
+        "franchise": "Boston Celtics",
+        "color": "#007A33",
+        "stats": {
+            "speed": 3,
+            "rebounding": 3,
+            "playmaking": 3,
+            "finishing": 3,
+            "shooting": 4,
+            "defense": 3
+        },
+        "overall": 3.2,
+        "description": "Champion and cult hero known as the White Mamba.",
+        "basketball_traits": "Great teammate and bench cheerleader; limited athleticism."
+    },
+    {
+        "id": "nba_60",
+        "category": "nba",
+        "name": "Tacko Fall",
+        "role": "big",
+        "franchise": "Boston Celtics",
+        "color": "#007A33",
+        "stats": {
+            "speed": 1,
+            "rebounding": 5,
+            "playmaking": 1,
+            "finishing": 5,
+            "shooting": 1,
+            "defense": 4
+        },
+        "overall": 2.8,
+        "description": "7'6\" fan favorite from UCF.",
+        "basketball_traits": "Can nearly dunk without jumping; struggles with speed."
+    },
+    {
+        "id": "nba_61",
+        "category": "nba",
+        "name": "Oscar Robertson",
+        "role": "guard",
+        "franchise": "Cincinnati Royals",
+        "color": "#0046AD",
+        "stats": {
+            "speed": 7,
+            "rebounding": 8,
+            "playmaking": 10,
+            "finishing": 8,
+            "shooting": 7,
+            "defense": 6
+        },
+        "overall": 7.7,
+        "description": "Hall of Famer who averaged a triple-double for the 1961-62 season.",
+        "basketball_traits": "The original triple-double machine; big, strong guard who does it all."
+    },
+    {
+        "id": "nba_62",
+        "category": "nba",
+        "name": "Jerry West",
+        "role": "guard",
+        "franchise": "Los Angeles Lakers",
+        "color": "#552583",
+        "stats": {
+            "speed": 8,
+            "rebounding": 5,
+            "playmaking": 8,
+            "finishing": 8,
+            "shooting": 9,
+            "defense": 8
+        },
+        "overall": 7.7,
+        "description": "Lakers legend whose silhouette is the NBA logo.",
+        "basketball_traits": "Clutch shooter and tough defender; nicknamed Mr. Clutch."
+    },
+    {
+        "id": "nba_63",
+        "category": "nba",
+        "name": "Elgin Baylor",
+        "role": "wing",
+        "franchise": "Los Angeles Lakers",
+        "color": "#552583",
+        "stats": {
+            "speed": 7,
+            "rebounding": 8,
+            "playmaking": 6,
+            "finishing": 8,
+            "shooting": 6,
+            "defense": 6
+        },
+        "overall": 6.8,
+        "description": "Lakers Hall of Famer who pioneered hang-time scoring.",
+        "basketball_traits": "Acrobatic scorer and strong rebounder for a forward."
+    },
+    {
+        "id": "nba_64",
+        "category": "nba",
+        "name": "Julius Erving",
+        "role": "wing",
+        "franchise": "Philadelphia 76ers",
+        "color": "#006BB6",
+        "stats": {
+            "speed": 8,
+            "rebounding": 6,
+            "playmaking": 6,
+            "finishing": 9,
+            "shooting": 5,
+            "defense": 6
+        },
+        "overall": 6.7,
+        "description": "Dr. J, the 1981 MVP and a 1983 champion with the 76ers.",
+        "basketball_traits": "Legendary leaper who glides to the rim from anywhere."
+    },
+    {
+        "id": "nba_65",
+        "category": "nba",
+        "name": "Moses Malone",
+        "role": "big",
+        "franchise": "Philadelphia 76ers",
+        "color": "#006BB6",
+        "stats": {
+            "speed": 4,
+            "rebounding": 6,
+            "playmaking": 2,
+            "finishing": 6,
+            "shooting": 2,
+            "defense": 4
+        },
+        "overall": 4.0,
+        "description": "Three-time MVP who led the 1983 76ers to a title.",
+        "basketball_traits": "One of the greatest offensive rebounders ever; relentless in the paint."
+    },
+    {
+        "id": "nba_66",
+        "category": "nba",
+        "name": "David Robinson",
+        "role": "big",
+        "franchise": "San Antonio Spurs",
+        "color": "#8A8D8F",
+        "stats": {
+            "speed": 8,
+            "rebounding": 9,
+            "playmaking": 4,
+            "finishing": 9,
+            "shooting": 5,
+            "defense": 10
+        },
+        "overall": 7.5,
+        "description": "The Admiral, the 1995 MVP and a two-time champion.",
+        "basketball_traits": "Fast, athletic center who blocks shots and runs the floor."
+    },
+    {
+        "id": "nba_67",
+        "category": "nba",
+        "name": "Patrick Ewing",
+        "role": "big",
+        "franchise": "New York Knicks",
+        "color": "#F58426",
+        "stats": {
+            "speed": 5,
+            "rebounding": 7,
+            "playmaking": 3,
+            "finishing": 7,
+            "shooting": 5,
+            "defense": 7
+        },
+        "overall": 5.7,
+        "description": "Knicks legend and 11-time All-Star.",
+        "basketball_traits": "Physical rim protector with a smooth baseline jumper."
+    },
+    {
+        "id": "nba_68",
+        "category": "nba",
+        "name": "Isiah Thomas",
+        "role": "guard",
+        "franchise": "Detroit Pistons",
+        "color": "#C8102E",
+        "stats": {
+            "speed": 8,
+            "rebounding": 4,
+            "playmaking": 9,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 6.3,
+        "description": "Led the Bad Boy Pistons to two titles.",
+        "basketball_traits": "Quick, tough point guard and creative passer."
+    },
+    {
+        "id": "nba_69",
+        "category": "nba",
+        "name": "Gary Payton",
+        "role": "guard",
+        "franchise": "Seattle SuperSonics",
+        "color": "#00653A",
+        "stats": {
+            "speed": 7,
+            "rebounding": 4,
+            "playmaking": 7,
+            "finishing": 5,
+            "shooting": 5,
+            "defense": 9
+        },
+        "overall": 6.2,
+        "description": "The Glove, the 1996 Defensive Player of the Year.",
+        "basketball_traits": "Smothering on-ball defender and constant trash talker."
+    },
+    {
+        "id": "nba_70",
+        "category": "nba",
+        "name": "Jason Kidd",
+        "role": "guard",
+        "franchise": "New Jersey Nets",
+        "color": "#002A60",
+        "stats": {
+            "speed": 7,
+            "rebounding": 6,
+            "playmaking": 8,
+            "finishing": 4,
+            "shooting": 4,
+            "defense": 7
+        },
+        "overall": 6.0,
+        "description": "Hall of Fame point guard and triple-double machine.",
+        "basketball_traits": "Elite passer and rebounder for a guard; great defender."
+    },
+    {
+        "id": "nba_71",
+        "category": "nba",
+        "name": "Paul Pierce",
+        "role": "wing",
+        "franchise": "Boston Celtics",
+        "color": "#007A33",
+        "stats": {
+            "speed": 4,
+            "rebounding": 4,
+            "playmaking": 4,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 4.8,
+        "description": "The Truth, the 2008 Finals MVP with the Celtics.",
+        "basketball_traits": "Crafty scorer with a deadly step-back."
+    },
+    {
+        "id": "nba_72",
+        "category": "nba",
+        "name": "Carmelo Anthony",
+        "role": "wing",
+        "franchise": "New York Knicks",
+        "color": "#F58426",
+        "stats": {
+            "speed": 4,
+            "rebounding": 5,
+            "playmaking": 3,
+            "finishing": 6,
+            "shooting": 5,
+            "defense": 3
+        },
+        "overall": 4.3,
+        "description": "Ten-time All-Star and the 2013 scoring champion.",
+        "basketball_traits": "Pure scorer with a jab step and smooth midrange game."
+    },
+    {
+        "id": "nba_73",
+        "category": "nba",
+        "name": "Russell Westbrook",
+        "role": "guard",
+        "franchise": "Oklahoma City Thunder",
+        "color": "#007AC1",
+        "stats": {
+            "speed": 10,
+            "rebounding": 9,
+            "playmaking": 9,
+            "finishing": 8,
+            "shooting": 4,
+            "defense": 6
+        },
+        "overall": 7.7,
+        "description": "2017 MVP who averaged a triple-double for the season.",
+        "basketball_traits": "Relentless athlete who attacks the rim and crashes the boards."
+    },
+    {
+        "id": "nba_74",
+        "category": "nba",
+        "name": "Paul George",
+        "role": "wing",
+        "franchise": "Oklahoma City Thunder",
+        "color": "#007AC1",
+        "stats": {
+            "speed": 6,
+            "rebounding": 6,
+            "playmaking": 5,
+            "finishing": 6,
+            "shooting": 7,
+            "defense": 8
+        },
+        "overall": 6.3,
+        "description": "Multiple-time All-Star and two-way wing.",
+        "basketball_traits": "Long, smooth shooter and strong perimeter defender."
+    },
+    {
+        "id": "nba_75",
+        "category": "nba",
+        "name": "Donovan Mitchell",
+        "role": "guard",
+        "franchise": "Cleveland Cavaliers",
+        "color": "#860038",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 4,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 4
+        },
+        "overall": 4.8,
+        "description": "Explosive All-Star scoring guard.",
+        "basketball_traits": "Quick first step and big-time scoring bursts."
+    },
+    {
+        "id": "nba_76",
+        "category": "nba",
+        "name": "Trae Young",
+        "role": "guard",
+        "franchise": "Atlanta Hawks",
+        "color": "#E03A3E",
+        "stats": {
+            "speed": 4,
+            "rebounding": 2,
+            "playmaking": 6,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 2
+        },
+        "overall": 3.8,
+        "description": "All-Star point guard with deep range.",
+        "basketball_traits": "Logo-range shooter and elite passer; weak on defense."
+    },
+    {
+        "id": "nba_77",
+        "category": "nba",
+        "name": "Paolo Banchero",
+        "role": "wing",
+        "franchise": "Orlando Magic",
+        "color": "#0077C0",
+        "stats": {
+            "speed": 5,
+            "rebounding": 5,
+            "playmaking": 4,
+            "finishing": 6,
+            "shooting": 4,
+            "defense": 4
+        },
+        "overall": 4.7,
+        "description": "2023 Rookie of the Year and the Magic's star forward.",
+        "basketball_traits": "Big, skilled forward who handles and scores inside."
+    },
+    {
+        "id": "nba_78",
+        "category": "nba",
+        "name": "Chet Holmgren",
+        "role": "big",
+        "franchise": "Oklahoma City Thunder",
+        "color": "#007AC1",
+        "stats": {
+            "speed": 6,
+            "rebounding": 6,
+            "playmaking": 3,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 7
+        },
+        "overall": 5.7,
+        "description": "7-foot-1 shot blocker who won a title with the Thunder.",
+        "basketball_traits": "Long rim protector who can also hit threes."
+    },
+    {
+        "id": "nba_79",
+        "category": "nba",
+        "name": "Manute Bol",
+        "role": "big",
+        "franchise": "Washington Bullets",
+        "color": "#E31837",
+        "stats": {
+            "speed": 2,
+            "rebounding": 5,
+            "playmaking": 1,
+            "finishing": 2,
+            "shooting": 2,
+            "defense": 6
+        },
+        "overall": 3.0,
+        "description": "7'7\" center, one of the tallest players ever.",
+        "basketball_traits": "Huge shot blocker; very thin and limited on offense."
+    },
+    {
+        "id": "nba_80",
+        "category": "nba",
+        "name": "Muggsy Bogues",
+        "role": "guard",
+        "franchise": "Charlotte Hornets",
+        "color": "#00788C",
+        "stats": {
+            "speed": 5,
+            "rebounding": 2,
+            "playmaking": 5,
+            "finishing": 2,
+            "shooting": 3,
+            "defense": 4
+        },
+        "overall": 3.5,
+        "description": "At 5'3\", the shortest player in NBA history.",
+        "basketball_traits": "Lightning quick and a pesky ball hawk; can't rebound."
+    },
+    {
+        "id": "pkmn_01",
+        "category": "pokemon",
+        "name": "Mewtwo",
+        "role": "wing",
+        "franchise": "Psychic",
+        "color": "#F95587",
+        "stats": {
+            "speed": 9,
+            "rebounding": 7,
+            "playmaking": 8,
+            "finishing": 10,
+            "shooting": 10,
+            "defense": 8
+        },
+        "overall": 8.7,
+        "description": "Genetically engineered Psychic legendary created from Mew.",
+        "basketball_traits": "Telekinesis guides every shot; incredible power and intelligence."
+    },
+    {
+        "id": "pkmn_02",
+        "category": "pokemon",
+        "name": "Arceus",
+        "role": "big",
+        "franchise": "Normal",
+        "color": "#A8A77A",
+        "stats": {
+            "speed": 8,
+            "rebounding": 9,
+            "playmaking": 8,
+            "finishing": 10,
+            "shooting": 8,
+            "defense": 9
+        },
+        "overall": 8.7,
+        "description": "Legendary said to have created the Pokémon universe.",
+        "basketball_traits": "Can change its type to counter any opponent."
+    },
+    {
+        "id": "pkmn_03",
+        "category": "pokemon",
+        "name": "Rayquaza",
+        "role": "big",
+        "franchise": "Dragon",
+        "color": "#6F35FC",
+        "stats": {
+            "speed": 10,
+            "rebounding": 10,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 7,
+            "defense": 8
+        },
+        "overall": 8.5,
+        "description": "Dragon and Flying legendary that lives in the ozone layer.",
+        "basketball_traits": "Huge, fast, and powerful; dominates the air."
+    },
+    {
+        "id": "pkmn_04",
+        "category": "pokemon",
+        "name": "Charizard",
+        "role": "wing",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 9,
+            "rebounding": 8,
+            "playmaking": 5,
+            "finishing": 10,
+            "shooting": 8,
+            "defense": 7
+        },
+        "overall": 7.8,
+        "description": "Fire and Flying starter evolution, beloved since Gen 1.",
+        "basketball_traits": "Flies for dunks and breathes fire; can be hotheaded."
+    },
+    {
+        "id": "pkmn_05",
+        "category": "pokemon",
+        "name": "Pikachu",
+        "role": "guard",
+        "franchise": "Electric",
+        "color": "#F7D02C",
+        "stats": {
+            "speed": 10,
+            "rebounding": 3,
+            "playmaking": 7,
+            "finishing": 6,
+            "shooting": 8,
+            "defense": 5
+        },
+        "overall": 6.5,
+        "description": "Electric mouse and Ash's partner.",
+        "basketball_traits": "Quick Attack speed and electric energy; small for the paint."
+    },
+    {
+        "id": "pkmn_06",
+        "category": "pokemon",
+        "name": "Lucario",
+        "role": "wing",
+        "franchise": "Fighting",
+        "color": "#C22E28",
+        "stats": {
+            "speed": 9,
+            "rebounding": 5,
+            "playmaking": 9,
+            "finishing": 9,
+            "shooting": 9,
+            "defense": 9
+        },
+        "overall": 8.3,
+        "description": "Fighting and Steel Pokémon that reads aura.",
+        "basketball_traits": "Senses opponents' moves before they happen; great all-around."
+    },
+    {
+        "id": "pkmn_07",
+        "category": "pokemon",
+        "name": "Gengar",
+        "role": "guard",
+        "franchise": "Ghost",
+        "color": "#735797",
+        "stats": {
+            "speed": 10,
+            "rebounding": 4,
+            "playmaking": 10,
+            "finishing": 6,
+            "shooting": 9,
+            "defense": 6
+        },
+        "overall": 7.5,
+        "description": "Mischievous Ghost and Poison Pokémon.",
+        "basketball_traits": "Phases through defenders and loves tricking opponents."
+    },
+    {
+        "id": "pkmn_08",
+        "category": "pokemon",
+        "name": "Dragonite",
+        "role": "big",
+        "franchise": "Dragon",
+        "color": "#6F35FC",
+        "stats": {
+            "speed": 7,
+            "rebounding": 10,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 4,
+            "defense": 8
+        },
+        "overall": 7.5,
+        "description": "Kind-hearted Dragon that can circle the globe quickly.",
+        "basketball_traits": "Strong, tough, and a reliable finisher."
+    },
+    {
+        "id": "pkmn_09",
+        "category": "pokemon",
+        "name": "Tyranitar",
+        "role": "big",
+        "franchise": "Rock",
+        "color": "#B6A136",
+        "stats": {
+            "speed": 4,
+            "rebounding": 10,
+            "playmaking": 3,
+            "finishing": 10,
+            "shooting": 3,
+            "defense": 9
+        },
+        "overall": 6.5,
+        "description": "Armored Rock and Dark pseudo-legendary.",
+        "basketball_traits": "Bulldozes into the paint with near-impenetrable armor."
+    },
+    {
+        "id": "pkmn_10",
+        "category": "pokemon",
+        "name": "Garchomp",
+        "role": "wing",
+        "franchise": "Dragon",
+        "color": "#6F35FC",
+        "stats": {
+            "speed": 10,
+            "rebounding": 9,
+            "playmaking": 4,
+            "finishing": 10,
+            "shooting": 5,
+            "defense": 9
+        },
+        "overall": 7.8,
+        "description": "Dragon and Ground pseudo-legendary that flies like a jet.",
+        "basketball_traits": "Blazing speed with sharp scales that deter defenders."
+    },
+    {
+        "id": "pkmn_11",
+        "category": "pokemon",
+        "name": "Mew",
+        "role": "guard",
+        "franchise": "Psychic",
+        "color": "#F95587",
+        "stats": {
+            "speed": 10,
+            "rebounding": 5,
+            "playmaking": 10,
+            "finishing": 8,
+            "shooting": 10,
+            "defense": 8
+        },
+        "overall": 8.5,
+        "description": "Mythical Pokémon said to contain the DNA of all Pokémon.",
+        "basketball_traits": "Can learn any move; playful and creative passer."
+    },
+    {
+        "id": "pkmn_12",
+        "category": "pokemon",
+        "name": "Lugia",
+        "role": "big",
+        "franchise": "Psychic",
+        "color": "#F95587",
+        "stats": {
+            "speed": 9,
+            "rebounding": 10,
+            "playmaking": 7,
+            "finishing": 9,
+            "shooting": 7,
+            "defense": 10
+        },
+        "overall": 8.7,
+        "description": "Legendary guardian of the seas.",
+        "basketball_traits": "Enormous wingspan blocks shots and grabs every rebound."
+    },
+    {
+        "id": "pkmn_13",
+        "category": "pokemon",
+        "name": "Ho-Oh",
+        "role": "big",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 9,
+            "rebounding": 10,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 6,
+            "defense": 9
+        },
+        "overall": 8.3,
+        "description": "Rainbow legendary bird from Johto.",
+        "basketball_traits": "Big, powerful, and can revive teammates."
+    },
+    {
+        "id": "pkmn_14",
+        "category": "pokemon",
+        "name": "Groudon",
+        "role": "big",
+        "franchise": "Ground",
+        "color": "#E2BF65",
+        "stats": {
+            "speed": 3,
+            "rebounding": 10,
+            "playmaking": 3,
+            "finishing": 10,
+            "shooting": 3,
+            "defense": 9
+        },
+        "overall": 6.3,
+        "description": "Legendary that expanded the continents.",
+        "basketball_traits": "Massive strength under the rim; slow up the court."
+    },
+    {
+        "id": "pkmn_15",
+        "category": "pokemon",
+        "name": "Kyogre",
+        "role": "big",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 5,
+            "rebounding": 10,
+            "playmaking": 4,
+            "finishing": 10,
+            "shooting": 6,
+            "defense": 9
+        },
+        "overall": 7.3,
+        "description": "Legendary that expanded the seas.",
+        "basketball_traits": "Huge presence that floods the paint."
+    },
+    {
+        "id": "pkmn_16",
+        "category": "pokemon",
+        "name": "Snorlax",
+        "role": "big",
+        "franchise": "Normal",
+        "color": "#A8A77A",
+        "stats": {
+            "speed": 1,
+            "rebounding": 8,
+            "playmaking": 2,
+            "finishing": 6,
+            "shooting": 1,
+            "defense": 8
+        },
+        "overall": 4.3,
+        "description": "Giant sleepy Pokémon that blocks roads.",
+        "basketball_traits": "Unmovable wall on defense, if it's awake."
+    },
+    {
+        "id": "pkmn_17",
+        "category": "pokemon",
+        "name": "Blastoise",
+        "role": "big",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 4,
+            "rebounding": 8,
+            "playmaking": 5,
+            "finishing": 7,
+            "shooting": 10,
+            "defense": 8
+        },
+        "overall": 7.0,
+        "description": "Water starter evolution with cannons on its shell.",
+        "basketball_traits": "Built-in water cannons make it a natural shooter."
+    },
+    {
+        "id": "pkmn_18",
+        "category": "pokemon",
+        "name": "Venusaur",
+        "role": "big",
+        "franchise": "Grass",
+        "color": "#7AC74C",
+        "stats": {
+            "speed": 3,
+            "rebounding": 7,
+            "playmaking": 5,
+            "finishing": 6,
+            "shooting": 5,
+            "defense": 7
+        },
+        "overall": 5.5,
+        "description": "Grass starter evolution with a flower on its back.",
+        "basketball_traits": "Vine Whip snags rebounds and passes; slow but sturdy."
+    },
+    {
+        "id": "pkmn_19",
+        "category": "pokemon",
+        "name": "Greninja",
+        "role": "guard",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 10,
+            "rebounding": 5,
+            "playmaking": 9,
+            "finishing": 9,
+            "shooting": 10,
+            "defense": 7
+        },
+        "overall": 8.3,
+        "description": "Ninja frog and Ash's star Pokémon in Kalos.",
+        "basketball_traits": "Ninja speed and water shuriken; crafty and elusive."
+    },
+    {
+        "id": "pkmn_20",
+        "category": "pokemon",
+        "name": "Gyarados",
+        "role": "big",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 5,
+            "rebounding": 8,
+            "playmaking": 3,
+            "finishing": 8,
+            "shooting": 4,
+            "defense": 5
+        },
+        "overall": 5.5,
+        "description": "Fearsome sea serpent that evolves from Magikarp.",
+        "basketball_traits": "Huge, intimidating, and strong; bad passer."
+    },
+    {
+        "id": "pkmn_21",
+        "category": "pokemon",
+        "name": "Machamp",
+        "role": "big",
+        "franchise": "Fighting",
+        "color": "#C22E28",
+        "stats": {
+            "speed": 5,
+            "rebounding": 8,
+            "playmaking": 6,
+            "finishing": 8,
+            "shooting": 3,
+            "defense": 7
+        },
+        "overall": 6.2,
+        "description": "Fighting Pokémon with four arms.",
+        "basketball_traits": "Four arms means four hands for rebounds and blocks."
+    },
+    {
+        "id": "pkmn_22",
+        "category": "pokemon",
+        "name": "Alakazam",
+        "role": "guard",
+        "franchise": "Psychic",
+        "color": "#F95587",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 8,
+            "finishing": 3,
+            "shooting": 8,
+            "defense": 3
+        },
+        "overall": 5.2,
+        "description": "Psychic with an IQ around 5,000.",
+        "basketball_traits": "Brilliant playmaker and accurate shooter; physically frail."
+    },
+    {
+        "id": "pkmn_23",
+        "category": "pokemon",
+        "name": "Metagross",
+        "role": "big",
+        "franchise": "Steel",
+        "color": "#B7B7CE",
+        "stats": {
+            "speed": 5,
+            "rebounding": 10,
+            "playmaking": 8,
+            "finishing": 9,
+            "shooting": 7,
+            "defense": 10
+        },
+        "overall": 8.2,
+        "description": "Steel and Psychic pseudo-legendary with four brains.",
+        "basketball_traits": "Supercomputer brain plus steel body; elite defender."
+    },
+    {
+        "id": "pkmn_24",
+        "category": "pokemon",
+        "name": "Lapras",
+        "role": "big",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 4,
+            "rebounding": 6,
+            "playmaking": 7,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 6
+        },
+        "overall": 5.3,
+        "description": "Gentle Water and Ice Pokémon that ferries people.",
+        "basketball_traits": "Smart, kind team player who sees the whole floor."
+    },
+    {
+        "id": "pkmn_25",
+        "category": "pokemon",
+        "name": "Eevee",
+        "role": "guard",
+        "franchise": "Normal",
+        "color": "#A8A77A",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 5,
+            "finishing": 4,
+            "shooting": 4,
+            "defense": 3
+        },
+        "overall": 4.2,
+        "description": "Adaptable Normal Pokémon with many evolutions.",
+        "basketball_traits": "Versatile and quick; tiny and not very strong."
+    },
+    {
+        "id": "pkmn_26",
+        "category": "pokemon",
+        "name": "Umbreon",
+        "role": "wing",
+        "franchise": "Dark",
+        "color": "#705746",
+        "stats": {
+            "speed": 6,
+            "rebounding": 4,
+            "playmaking": 4,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 8
+        },
+        "overall": 4.8,
+        "description": "Dark Eeveelution that glows under the moon.",
+        "basketball_traits": "Stealthy, durable defender who shuts down opponents."
+    },
+    {
+        "id": "pkmn_27",
+        "category": "pokemon",
+        "name": "Espeon",
+        "role": "guard",
+        "franchise": "Psychic",
+        "color": "#F95587",
+        "stats": {
+            "speed": 7,
+            "rebounding": 4,
+            "playmaking": 7,
+            "finishing": 4,
+            "shooting": 7,
+            "defense": 4
+        },
+        "overall": 5.5,
+        "description": "Psychic Eeveelution that senses the future.",
+        "basketball_traits": "Predicts plays before they happen; great passer."
+    },
+    {
+        "id": "pkmn_28",
+        "category": "pokemon",
+        "name": "Vaporeon",
+        "role": "wing",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 5,
+            "rebounding": 6,
+            "playmaking": 4,
+            "finishing": 5,
+            "shooting": 5,
+            "defense": 5
+        },
+        "overall": 5.0,
+        "description": "Water Eeveelution that can melt into water.",
+        "basketball_traits": "Fluid movement and solid all-around game."
+    },
+    {
+        "id": "pkmn_29",
+        "category": "pokemon",
+        "name": "Jolteon",
+        "role": "guard",
+        "franchise": "Electric",
+        "color": "#F7D02C",
+        "stats": {
+            "speed": 8,
+            "rebounding": 3,
+            "playmaking": 4,
+            "finishing": 5,
+            "shooting": 6,
+            "defense": 3
+        },
+        "overall": 4.8,
+        "description": "Electric Eeveelution with needle-sharp fur.",
+        "basketball_traits": "Lightning-fast on the break; light frame."
+    },
+    {
+        "id": "pkmn_30",
+        "category": "pokemon",
+        "name": "Flareon",
+        "role": "wing",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 5,
+            "rebounding": 3,
+            "playmaking": 3,
+            "finishing": 7,
+            "shooting": 4,
+            "defense": 3
+        },
+        "overall": 4.2,
+        "description": "Fire Eeveelution with a fluffy mane.",
+        "basketball_traits": "Fiery attacker who finishes strong."
+    },
+    {
+        "id": "pkmn_31",
+        "category": "pokemon",
+        "name": "Sylveon",
+        "role": "guard",
+        "franchise": "Fairy",
+        "color": "#D685AD",
+        "stats": {
+            "speed": 5,
+            "rebounding": 3,
+            "playmaking": 6,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 5
+        },
+        "overall": 4.7,
+        "description": "Fairy Eeveelution with ribbon-like feelers.",
+        "basketball_traits": "Ribbon feelers feed passes and calm opponents."
+    },
+    {
+        "id": "pkmn_32",
+        "category": "pokemon",
+        "name": "Jigglypuff",
+        "role": "guard",
+        "franchise": "Normal",
+        "color": "#A8A77A",
+        "stats": {
+            "speed": 3,
+            "rebounding": 2,
+            "playmaking": 4,
+            "finishing": 2,
+            "shooting": 3,
+            "defense": 3
+        },
+        "overall": 2.8,
+        "description": "Singing balloon Pokémon.",
+        "basketball_traits": "Sings opponents to sleep; that's about it."
+    },
+    {
+        "id": "pkmn_33",
+        "category": "pokemon",
+        "name": "Bulbasaur",
+        "role": "wing",
+        "franchise": "Grass",
+        "color": "#7AC74C",
+        "stats": {
+            "speed": 4,
+            "rebounding": 4,
+            "playmaking": 4,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 4
+        },
+        "overall": 3.8,
+        "description": "Grass starter, the first Pokémon in the Pokédex.",
+        "basketball_traits": "Vine Whip and steady effort; small and slow."
+    },
+    {
+        "id": "pkmn_34",
+        "category": "pokemon",
+        "name": "Charmander",
+        "role": "guard",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 3,
+            "finishing": 5,
+            "shooting": 4,
+            "defense": 3
+        },
+        "overall": 4.0,
+        "description": "Fire starter with a flame on its tail.",
+        "basketball_traits": "Spirited and quick; small and inexperienced."
+    },
+    {
+        "id": "pkmn_35",
+        "category": "pokemon",
+        "name": "Squirtle",
+        "role": "guard",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 4,
+            "rebounding": 4,
+            "playmaking": 4,
+            "finishing": 3,
+            "shooting": 5,
+            "defense": 5
+        },
+        "overall": 4.2,
+        "description": "Water starter and leader of the Squirtle Squad.",
+        "basketball_traits": "Water Gun gives it a shooting touch; shell helps on defense."
+    },
+    {
+        "id": "pkmn_36",
+        "category": "pokemon",
+        "name": "Psyduck",
+        "role": "wing",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 3,
+            "rebounding": 3,
+            "playmaking": 2,
+            "finishing": 3,
+            "shooting": 5,
+            "defense": 2
+        },
+        "overall": 3.0,
+        "description": "Confused duck with constant headaches.",
+        "basketball_traits": "Occasional psychic bursts; usually lost on the court."
+    },
+    {
+        "id": "pkmn_37",
+        "category": "pokemon",
+        "name": "Slowpoke",
+        "role": "big",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 1,
+            "rebounding": 5,
+            "playmaking": 2,
+            "finishing": 3,
+            "shooting": 2,
+            "defense": 4
+        },
+        "overall": 2.8,
+        "description": "Extremely slow Pokémon that fishes with its tail.",
+        "basketball_traits": "Takes five seconds to notice the ball."
+    },
+    {
+        "id": "pkmn_38",
+        "category": "pokemon",
+        "name": "Magikarp",
+        "role": "guard",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 9,
+            "rebounding": 1,
+            "playmaking": 1,
+            "finishing": 1,
+            "shooting": 1,
+            "defense": 1
+        },
+        "overall": 2.3,
+        "description": "Famously useless fish Pokémon.",
+        "basketball_traits": "Splash. Does nothing."
+    },
+    {
+        "id": "pkmn_39",
+        "category": "pokemon",
+        "name": "Ditto",
+        "role": "wing",
+        "franchise": "Normal",
+        "color": "#A8A77A",
+        "stats": {
+            "speed": 4,
+            "rebounding": 4,
+            "playmaking": 5,
+            "finishing": 4,
+            "shooting": 4,
+            "defense": 4
+        },
+        "overall": 4.2,
+        "description": "Purple blob that transforms into anything.",
+        "basketball_traits": "Copies whoever it's guarding."
+    },
+    {
+        "id": "pkmn_40",
+        "category": "pokemon",
+        "name": "Onix",
+        "role": "big",
+        "franchise": "Rock",
+        "color": "#B6A136",
+        "stats": {
+            "speed": 3,
+            "rebounding": 8,
+            "playmaking": 1,
+            "finishing": 5,
+            "shooting": 1,
+            "defense": 6
+        },
+        "overall": 4.0,
+        "description": "Giant rock snake from Brock's team.",
+        "basketball_traits": "Enormous height for rebounds; clumsy and stiff."
+    },
+    {
+        "id": "pkmn_41",
+        "category": "pokemon",
+        "name": "Scyther",
+        "role": "wing",
+        "franchise": "Bug",
+        "color": "#A6B91A",
+        "stats": {
+            "speed": 9,
+            "rebounding": 4,
+            "playmaking": 4,
+            "finishing": 7,
+            "shooting": 5,
+            "defense": 7
+        },
+        "overall": 6.0,
+        "description": "Bug and Flying Pokémon with scythe arms.",
+        "basketball_traits": "Ninja-like speed and sharp reflexes on defense."
+    },
+    {
+        "id": "pkmn_42",
+        "category": "pokemon",
+        "name": "Zapdos",
+        "role": "wing",
+        "franchise": "Electric",
+        "color": "#F7D02C",
+        "stats": {
+            "speed": 9,
+            "rebounding": 6,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 8,
+            "defense": 5
+        },
+        "overall": 6.8,
+        "description": "Legendary Electric bird of the Kanto trio.",
+        "basketball_traits": "Fast, high-flying, and electric in transition."
+    },
+    {
+        "id": "pkmn_43",
+        "category": "pokemon",
+        "name": "Articuno",
+        "role": "wing",
+        "franchise": "Ice",
+        "color": "#96D9D6",
+        "stats": {
+            "speed": 7,
+            "rebounding": 6,
+            "playmaking": 6,
+            "finishing": 6,
+            "shooting": 7,
+            "defense": 8
+        },
+        "overall": 6.7,
+        "description": "Legendary Ice bird of the Kanto trio.",
+        "basketball_traits": "Ice-cold under pressure; graceful defender."
+    },
+    {
+        "id": "pkmn_44",
+        "category": "pokemon",
+        "name": "Moltres",
+        "role": "wing",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 7,
+            "rebounding": 6,
+            "playmaking": 5,
+            "finishing": 7,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 6.0,
+        "description": "Legendary Fire bird of the Kanto trio.",
+        "basketball_traits": "Fiery, aggressive attacker in the air."
+    },
+    {
+        "id": "pkmn_45",
+        "category": "pokemon",
+        "name": "Blaziken",
+        "role": "wing",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 10,
+            "rebounding": 6,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 6,
+            "defense": 6
+        },
+        "overall": 7.3,
+        "description": "Fire and Fighting Hoenn starter evolution.",
+        "basketball_traits": "Legendary leg strength makes it an elite leaper and finisher."
+    },
+    {
+        "id": "pkmn_46",
+        "category": "pokemon",
+        "name": "Sceptile",
+        "role": "guard",
+        "franchise": "Grass",
+        "color": "#7AC74C",
+        "stats": {
+            "speed": 10,
+            "rebounding": 5,
+            "playmaking": 6,
+            "finishing": 8,
+            "shooting": 7,
+            "defense": 5
+        },
+        "overall": 6.8,
+        "description": "Grass Hoenn starter evolution.",
+        "basketball_traits": "Agile and quick with sharp leaf blades."
+    },
+    {
+        "id": "pkmn_47",
+        "category": "pokemon",
+        "name": "Swampert",
+        "role": "big",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 5,
+            "rebounding": 9,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 4,
+            "defense": 8
+        },
+        "overall": 6.5,
+        "description": "Water and Ground Hoenn starter evolution.",
+        "basketball_traits": "Powerful, sturdy big who controls the boards."
+    },
+    {
+        "id": "pkmn_48",
+        "category": "pokemon",
+        "name": "Infernape",
+        "role": "guard",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 10,
+            "rebounding": 4,
+            "playmaking": 7,
+            "finishing": 8,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 6.7,
+        "description": "Fire and Fighting Sinnoh starter evolution.",
+        "basketball_traits": "Acrobatic speed and a fiery competitive streak."
+    },
+    {
+        "id": "pkmn_49",
+        "category": "pokemon",
+        "name": "Incineroar",
+        "role": "big",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 5,
+            "rebounding": 7,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 3,
+            "defense": 7
+        },
+        "overall": 5.8,
+        "description": "Fire and Dark wrestler Pokémon from Alola.",
+        "basketball_traits": "Physical heel who bullies opponents in the paint."
+    },
+    {
+        "id": "pkmn_50",
+        "category": "pokemon",
+        "name": "Cinderace",
+        "role": "guard",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 10,
+            "rebounding": 4,
+            "playmaking": 7,
+            "finishing": 8,
+            "shooting": 9,
+            "defense": 4
+        },
+        "overall": 7.0,
+        "description": "Fire Galar starter evolution that plays soccer.",
+        "basketball_traits": "Striker footwork and a natural instinct for scoring."
+    },
+    {
+        "id": "pkmn_51",
+        "category": "pokemon",
+        "name": "Mimikyu",
+        "role": "guard",
+        "franchise": "Ghost",
+        "color": "#735797",
+        "stats": {
+            "speed": 5,
+            "rebounding": 3,
+            "playmaking": 6,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 6
+        },
+        "overall": 4.8,
+        "description": "Ghost and Fairy Pokémon disguised as Pikachu.",
+        "basketball_traits": "Its disguise absorbs the first hit; sneaky defender."
+    },
+    {
+        "id": "pkmn_52",
+        "category": "pokemon",
+        "name": "Meowth",
+        "role": "guard",
+        "franchise": "Normal",
+        "color": "#A8A77A",
+        "stats": {
+            "speed": 6,
+            "rebounding": 2,
+            "playmaking": 6,
+            "finishing": 3,
+            "shooting": 5,
+            "defense": 3
+        },
+        "overall": 4.2,
+        "description": "Team Rocket's talking cat.",
+        "basketball_traits": "Talks a big game and scratches for steals."
+    },
+    {
+        "id": "pkmn_53",
+        "category": "pokemon",
+        "name": "Arcanine",
+        "role": "wing",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 10,
+            "rebounding": 6,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 5,
+            "defense": 6
+        },
+        "overall": 6.7,
+        "description": "Legendary-looking Fire dog known for incredible speed.",
+        "basketball_traits": "One of the fastest Pokémon; loyal and fierce."
+    },
+    {
+        "id": "pkmn_54",
+        "category": "pokemon",
+        "name": "Gardevoir",
+        "role": "guard",
+        "franchise": "Psychic",
+        "color": "#F95587",
+        "stats": {
+            "speed": 5,
+            "rebounding": 4,
+            "playmaking": 9,
+            "finishing": 4,
+            "shooting": 7,
+            "defense": 5
+        },
+        "overall": 5.7,
+        "description": "Psychic and Fairy Pokémon that protects its trainer.",
+        "basketball_traits": "Graceful, smart playmaker who sees the future."
+    },
+    {
+        "id": "pkmn_55",
+        "category": "pokemon",
+        "name": "Salamence",
+        "role": "big",
+        "franchise": "Dragon",
+        "color": "#6F35FC",
+        "stats": {
+            "speed": 9,
+            "rebounding": 8,
+            "playmaking": 4,
+            "finishing": 9,
+            "shooting": 5,
+            "defense": 6
+        },
+        "overall": 6.8,
+        "description": "Dragon and Flying pseudo-legendary.",
+        "basketball_traits": "Powerful flyer who attacks the rim."
+    },
+    {
+        "id": "pkmn_56",
+        "category": "pokemon",
+        "name": "Togepi",
+        "role": "guard",
+        "franchise": "Fairy",
+        "color": "#D685AD",
+        "stats": {
+            "speed": 3,
+            "rebounding": 1,
+            "playmaking": 7,
+            "finishing": 1,
+            "shooting": 3,
+            "defense": 3
+        },
+        "overall": 3.0,
+        "description": "Baby Pokémon that hatches from an egg.",
+        "basketball_traits": "Lucky but tiny; mostly cheers from the bench."
+    },
+    {
+        "id": "pkmn_57",
+        "category": "pokemon",
+        "name": "Piplup",
+        "role": "guard",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 5,
+            "rebounding": 3,
+            "playmaking": 5,
+            "finishing": 3,
+            "shooting": 5,
+            "defense": 4
+        },
+        "overall": 4.2,
+        "description": "Proud Water starter from Sinnoh.",
+        "basketball_traits": "Feisty and determined; very small."
+    },
+    {
+        "id": "pkmn_58",
+        "category": "pokemon",
+        "name": "Hitmonlee",
+        "role": "wing",
+        "franchise": "Fighting",
+        "color": "#C22E28",
+        "stats": {
+            "speed": 6,
+            "rebounding": 5,
+            "playmaking": 2,
+            "finishing": 7,
+            "shooting": 2,
+            "defense": 4
+        },
+        "overall": 4.3,
+        "description": "Fighting Pokémon with stretchy kicking legs.",
+        "basketball_traits": "Spring-loaded legs for huge jumps and blocks."
+    },
+    {
+        "id": "pkmn_59",
+        "category": "pokemon",
+        "name": "Wobbuffet",
+        "role": "big",
+        "franchise": "Psychic",
+        "color": "#F95587",
+        "stats": {
+            "speed": 2,
+            "rebounding": 5,
+            "playmaking": 2,
+            "finishing": 2,
+            "shooting": 1,
+            "defense": 8
+        },
+        "overall": 3.3,
+        "description": "Patient Psychic Pokémon that only counterattacks.",
+        "basketball_traits": "Counter and Mirror Coat make it a pure defender."
+    },
+    {
+        "id": "pkmn_60",
+        "category": "pokemon",
+        "name": "Sprigatito",
+        "role": "guard",
+        "franchise": "Grass",
+        "color": "#7AC74C",
+        "stats": {
+            "speed": 6,
+            "rebounding": 2,
+            "playmaking": 5,
+            "finishing": 3,
+            "shooting": 4,
+            "defense": 3
+        },
+        "overall": 3.8,
+        "description": "Grass starter cat from Paldea.",
+        "basketball_traits": "Quick and playful; still learning the game."
+    },
+    {
+        "id": "pkmn_61",
+        "category": "pokemon",
+        "name": "Darkrai",
+        "role": "wing",
+        "franchise": "Dark",
+        "color": "#705746",
+        "stats": {
+            "speed": 9,
+            "rebounding": 5,
+            "playmaking": 9,
+            "finishing": 7,
+            "shooting": 9,
+            "defense": 9
+        },
+        "overall": 8.0,
+        "description": "Mythical Pokémon that causes nightmares.",
+        "basketball_traits": "Puts defenders to sleep and strikes from the shadows."
+    },
+    {
+        "id": "pkmn_62",
+        "category": "pokemon",
+        "name": "Giratina",
+        "role": "big",
+        "franchise": "Ghost",
+        "color": "#735797",
+        "stats": {
+            "speed": 8,
+            "rebounding": 10,
+            "playmaking": 5,
+            "finishing": 10,
+            "shooting": 5,
+            "defense": 10
+        },
+        "overall": 8.0,
+        "description": "Legendary ruler of the Distortion World.",
+        "basketball_traits": "Massive, ghostly big who dominates the paint."
+    },
+    {
+        "id": "pkmn_63",
+        "category": "pokemon",
+        "name": "Dialga",
+        "role": "big",
+        "franchise": "Steel",
+        "color": "#B7B7CE",
+        "stats": {
+            "speed": 6,
+            "rebounding": 10,
+            "playmaking": 8,
+            "finishing": 10,
+            "shooting": 8,
+            "defense": 10
+        },
+        "overall": 8.7,
+        "description": "Legendary that controls time.",
+        "basketball_traits": "Can slow down time to make the right play."
+    },
+    {
+        "id": "pkmn_64",
+        "category": "pokemon",
+        "name": "Palkia",
+        "role": "big",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 9,
+            "rebounding": 9,
+            "playmaking": 7,
+            "finishing": 10,
+            "shooting": 9,
+            "defense": 7
+        },
+        "overall": 8.5,
+        "description": "Legendary that controls space.",
+        "basketball_traits": "Warps space to get open anywhere on the court."
+    },
+    {
+        "id": "pkmn_65",
+        "category": "pokemon",
+        "name": "Zoroark",
+        "role": "guard",
+        "franchise": "Dark",
+        "color": "#705746",
+        "stats": {
+            "speed": 9,
+            "rebounding": 4,
+            "playmaking": 9,
+            "finishing": 6,
+            "shooting": 7,
+            "defense": 6
+        },
+        "overall": 6.8,
+        "description": "Illusion fox Pokémon from Unova.",
+        "basketball_traits": "Illusions fake out defenders on every possession."
+    },
+    {
+        "id": "pkmn_66",
+        "category": "pokemon",
+        "name": "Absol",
+        "role": "wing",
+        "franchise": "Dark",
+        "color": "#705746",
+        "stats": {
+            "speed": 9,
+            "rebounding": 4,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 6,
+            "defense": 7
+        },
+        "overall": 6.5,
+        "description": "Dark Pokémon that senses disasters.",
+        "basketball_traits": "Quick, sharp attacker that predicts trouble."
+    },
+    {
+        "id": "pkmn_67",
+        "category": "pokemon",
+        "name": "Mudkip",
+        "role": "wing",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 4,
+            "rebounding": 4,
+            "playmaking": 4,
+            "finishing": 3,
+            "shooting": 4,
+            "defense": 4
+        },
+        "overall": 3.8,
+        "description": "Water starter from Hoenn and a meme favorite.",
+        "basketball_traits": "Steady and sturdy; small."
+    },
+    {
+        "id": "pkmn_68",
+        "category": "pokemon",
+        "name": "Torchic",
+        "role": "guard",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 5,
+            "rebounding": 2,
+            "playmaking": 3,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 2
+        },
+        "overall": 3.2,
+        "description": "Fire starter from Hoenn.",
+        "basketball_traits": "Spunky little chick with a lot of heart."
+    },
+    {
+        "id": "pkmn_69",
+        "category": "pokemon",
+        "name": "Rowlet",
+        "role": "guard",
+        "franchise": "Grass",
+        "color": "#7AC74C",
+        "stats": {
+            "speed": 5,
+            "rebounding": 3,
+            "playmaking": 5,
+            "finishing": 2,
+            "shooting": 5,
+            "defense": 3
+        },
+        "overall": 3.8,
+        "description": "Grass and Flying owl starter from Alola.",
+        "basketball_traits": "Silent flier with surprising accuracy."
+    },
+    {
+        "id": "pkmn_70",
+        "category": "pokemon",
+        "name": "Decidueye",
+        "role": "wing",
+        "franchise": "Grass",
+        "color": "#7AC74C",
+        "stats": {
+            "speed": 7,
+            "rebounding": 5,
+            "playmaking": 6,
+            "finishing": 5,
+            "shooting": 10,
+            "defense": 6
+        },
+        "overall": 6.5,
+        "description": "Archer owl Pokémon from Alola.",
+        "basketball_traits": "Arrow-quill archer makes it an elite shooter."
+    },
+    {
+        "id": "pkmn_71",
+        "category": "pokemon",
+        "name": "Lycanroc",
+        "role": "wing",
+        "franchise": "Rock",
+        "color": "#B6A136",
+        "stats": {
+            "speed": 8,
+            "rebounding": 4,
+            "playmaking": 3,
+            "finishing": 7,
+            "shooting": 4,
+            "defense": 5
+        },
+        "overall": 5.2,
+        "description": "Rock wolf Pokémon from Alola.",
+        "basketball_traits": "Fast, fierce attacker on the break."
+    },
+    {
+        "id": "pkmn_72",
+        "category": "pokemon",
+        "name": "Hydreigon",
+        "role": "big",
+        "franchise": "Dark",
+        "color": "#705746",
+        "stats": {
+            "speed": 7,
+            "rebounding": 8,
+            "playmaking": 6,
+            "finishing": 9,
+            "shooting": 6,
+            "defense": 6
+        },
+        "overall": 7.0,
+        "description": "Three-headed Dragon pseudo-legendary.",
+        "basketball_traits": "Three heads see everything; powerful finisher."
+    },
+    {
+        "id": "pkmn_73",
+        "category": "pokemon",
+        "name": "Leafeon",
+        "role": "guard",
+        "franchise": "Grass",
+        "color": "#7AC74C",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 4,
+            "finishing": 5,
+            "shooting": 5,
+            "defense": 5
+        },
+        "overall": 4.7,
+        "description": "Grass Eeveelution.",
+        "basketball_traits": "Quick and nimble with sharp leaf blades."
+    },
+    {
+        "id": "pkmn_74",
+        "category": "pokemon",
+        "name": "Glaceon",
+        "role": "wing",
+        "franchise": "Ice",
+        "color": "#96D9D6",
+        "stats": {
+            "speed": 5,
+            "rebounding": 4,
+            "playmaking": 5,
+            "finishing": 4,
+            "shooting": 7,
+            "defense": 6
+        },
+        "overall": 5.2,
+        "description": "Ice Eeveelution.",
+        "basketball_traits": "Ice-cold shooter and steady defender."
+    },
+    {
+        "id": "pkmn_75",
+        "category": "pokemon",
+        "name": "Dragapult",
+        "role": "guard",
+        "franchise": "Dragon",
+        "color": "#6F35FC",
+        "stats": {
+            "speed": 10,
+            "rebounding": 5,
+            "playmaking": 8,
+            "finishing": 9,
+            "shooting": 10,
+            "defense": 5
+        },
+        "overall": 7.8,
+        "description": "Dragon and Ghost Pokémon that launches Dreepy.",
+        "basketball_traits": "Launches Dreepy like missiles; blazing fast."
+    },
+    {
+        "id": "pkmn_76",
+        "category": "pokemon",
+        "name": "Togekiss",
+        "role": "guard",
+        "franchise": "Fairy",
+        "color": "#D685AD",
+        "stats": {
+            "speed": 5,
+            "rebounding": 4,
+            "playmaking": 6,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 5
+        },
+        "overall": 4.8,
+        "description": "Fairy and Flying Pokémon that spreads joy.",
+        "basketball_traits": "Lucky, graceful passer."
+    },
+    {
+        "id": "pkmn_77",
+        "category": "pokemon",
+        "name": "Typhlosion",
+        "role": "wing",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 6,
+            "rebounding": 5,
+            "playmaking": 4,
+            "finishing": 8,
+            "shooting": 5,
+            "defense": 4
+        },
+        "overall": 5.3,
+        "description": "Fire starter evolution from Johto.",
+        "basketball_traits": "Explosive flames power strong drives."
+    },
+    {
+        "id": "pkmn_78",
+        "category": "pokemon",
+        "name": "Feraligatr",
+        "role": "big",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 6,
+            "rebounding": 8,
+            "playmaking": 4,
+            "finishing": 8,
+            "shooting": 4,
+            "defense": 8
+        },
+        "overall": 6.3,
+        "description": "Water starter evolution from Johto.",
+        "basketball_traits": "Strong jaws and a powerful frame in the paint."
+    },
+    {
+        "id": "pkmn_79",
+        "category": "pokemon",
+        "name": "Totodile",
+        "role": "wing",
+        "franchise": "Water",
+        "color": "#6390F0",
+        "stats": {
+            "speed": 4,
+            "rebounding": 4,
+            "playmaking": 3,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 4
+        },
+        "overall": 3.7,
+        "description": "Water starter from Johto.",
+        "basketball_traits": "Energetic biter; small."
+    },
+    {
+        "id": "pkmn_80",
+        "category": "pokemon",
+        "name": "Cyndaquil",
+        "role": "guard",
+        "franchise": "Fire",
+        "color": "#EE8130",
+        "stats": {
+            "speed": 6,
+            "rebounding": 2,
+            "playmaking": 3,
+            "finishing": 3,
+            "shooting": 4,
+            "defense": 2
+        },
+        "overall": 3.3,
+        "description": "Fire starter from Johto.",
+        "basketball_traits": "Shy but speedy; tiny."
+    },
+    {
+        "id": "mtv_01",
+        "category": "movies_tv",
+        "name": "Shrek",
+        "role": "big",
+        "franchise": "Shrek",
+        "color": "#6B8E23",
+        "stats": {
+            "speed": 4,
+            "rebounding": 9,
+            "playmaking": 4,
+            "finishing": 8,
+            "shooting": 3,
+            "defense": 8
+        },
+        "overall": 6.0,
+        "description": "Grumpy ogre from Far Far Away.",
+        "basketball_traits": "Huge, strong, and tough to move in the paint."
+    },
+    {
+        "id": "mtv_02",
+        "category": "movies_tv",
+        "name": "Donkey",
+        "role": "guard",
+        "franchise": "Shrek",
+        "color": "#8C8C8C",
+        "stats": {
+            "speed": 6,
+            "rebounding": 2,
+            "playmaking": 6,
+            "finishing": 3,
+            "shooting": 3,
+            "defense": 2
+        },
+        "overall": 3.7,
+        "description": "Shrek's talkative best friend.",
+        "basketball_traits": "Endless energy and trash talk; not much of a player."
+    },
+    {
+        "id": "mtv_03",
+        "category": "movies_tv",
+        "name": "Puss in Boots",
+        "role": "guard",
+        "franchise": "Shrek",
+        "color": "#E39B2C",
+        "stats": {
+            "speed": 10,
+            "rebounding": 2,
+            "playmaking": 8,
+            "finishing": 8,
+            "shooting": 9,
+            "defense": 7
+        },
+        "overall": 7.3,
+        "description": "Swashbuckling feline hero.",
+        "basketball_traits": "Quick, nimble swordsman with flashy moves and confidence."
+    },
+    {
+        "id": "mtv_04",
+        "category": "movies_tv",
+        "name": "Elsa",
+        "role": "wing",
+        "franchise": "Frozen",
+        "color": "#8FD3F4",
+        "stats": {
+            "speed": 7,
+            "rebounding": 7,
+            "playmaking": 8,
+            "finishing": 8,
+            "shooting": 10,
+            "defense": 10
+        },
+        "overall": 8.3,
+        "description": "Snow Queen of Arendelle from Frozen.",
+        "basketball_traits": "Ice powers for perfect shots and freezing opponents."
+    },
+    {
+        "id": "mtv_05",
+        "category": "movies_tv",
+        "name": "Olaf",
+        "role": "guard",
+        "franchise": "Frozen",
+        "color": "#CFE8F3",
+        "stats": {
+            "speed": 5,
+            "rebounding": 1,
+            "playmaking": 6,
+            "finishing": 1,
+            "shooting": 3,
+            "defense": 1
+        },
+        "overall": 2.8,
+        "description": "Lovable snowman from Frozen.",
+        "basketball_traits": "Positive attitude; falls apart on contact."
+    },
+    {
+        "id": "mtv_06",
+        "category": "movies_tv",
+        "name": "Buzz Lightyear",
+        "role": "wing",
+        "franchise": "Toy Story",
+        "color": "#6CC24A",
+        "stats": {
+            "speed": 8,
+            "rebounding": 5,
+            "playmaking": 6,
+            "finishing": 7,
+            "shooting": 6,
+            "defense": 6
+        },
+        "overall": 6.3,
+        "description": "Space Ranger toy from Toy Story.",
+        "basketball_traits": "Disciplined leader with gadgets and great hops."
+    },
+    {
+        "id": "mtv_07",
+        "category": "movies_tv",
+        "name": "Woody",
+        "role": "guard",
+        "franchise": "Toy Story",
+        "color": "#C68E3F",
+        "stats": {
+            "speed": 6,
+            "rebounding": 4,
+            "playmaking": 8,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 4
+        },
+        "overall": 5.2,
+        "description": "Sheriff toy and leader of Andy's toys.",
+        "basketball_traits": "Natural leader and organizer; floppy athlete."
+    },
+    {
+        "id": "mtv_08",
+        "category": "movies_tv",
+        "name": "Simba",
+        "role": "wing",
+        "franchise": "The Lion King",
+        "color": "#D9A441",
+        "stats": {
+            "speed": 9,
+            "rebounding": 6,
+            "playmaking": 6,
+            "finishing": 8,
+            "shooting": 4,
+            "defense": 6
+        },
+        "overall": 6.5,
+        "description": "Lion King of the Pride Lands.",
+        "basketball_traits": "Agile, athletic, and powerful pouncer."
+    },
+    {
+        "id": "mtv_09",
+        "category": "movies_tv",
+        "name": "Mufasa",
+        "role": "big",
+        "franchise": "The Lion King",
+        "color": "#B5651D",
+        "stats": {
+            "speed": 9,
+            "rebounding": 9,
+            "playmaking": 8,
+            "finishing": 9,
+            "shooting": 4,
+            "defense": 9
+        },
+        "overall": 8.0,
+        "description": "Simba's father and the wise Lion King.",
+        "basketball_traits": "Strong, commanding leader on both ends."
+    },
+    {
+        "id": "mtv_10",
+        "category": "movies_tv",
+        "name": "Genie",
+        "role": "wing",
+        "franchise": "Aladdin",
+        "color": "#3A7BD5",
+        "stats": {
+            "speed": 9,
+            "rebounding": 8,
+            "playmaking": 10,
+            "finishing": 9,
+            "shooting": 9,
+            "defense": 7
+        },
+        "overall": 8.7,
+        "description": "All-powerful genie from Aladdin.",
+        "basketball_traits": "Phenomenal cosmic power; can become anything mid-play."
+    },
+    {
+        "id": "mtv_11",
+        "category": "movies_tv",
+        "name": "Mulan",
+        "role": "guard",
+        "franchise": "Mulan",
+        "color": "#C8102E",
+        "stats": {
+            "speed": 9,
+            "rebounding": 6,
+            "playmaking": 9,
+            "finishing": 8,
+            "shooting": 9,
+            "defense": 9
+        },
+        "overall": 8.3,
+        "description": "Warrior who saved China.",
+        "basketball_traits": "Disciplined, clever, and trained for combat."
+    },
+    {
+        "id": "mtv_12",
+        "category": "movies_tv",
+        "name": "Hercules",
+        "role": "big",
+        "franchise": "Hercules",
+        "color": "#C9A227",
+        "stats": {
+            "speed": 9,
+            "rebounding": 10,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 5,
+            "defense": 10
+        },
+        "overall": 8.3,
+        "description": "Son of Zeus and a true hero.",
+        "basketball_traits": "Godlike strength and athleticism."
+    },
+    {
+        "id": "mtv_13",
+        "category": "movies_tv",
+        "name": "Moana",
+        "role": "guard",
+        "franchise": "Moana",
+        "color": "#D2462E",
+        "stats": {
+            "speed": 7,
+            "rebounding": 6,
+            "playmaking": 8,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 6
+        },
+        "overall": 6.5,
+        "description": "Wayfinder and voyager of Motunui.",
+        "basketball_traits": "Brave, determined leader who reads the play."
+    },
+    {
+        "id": "mtv_14",
+        "category": "movies_tv",
+        "name": "Maui",
+        "role": "big",
+        "franchise": "Moana",
+        "color": "#8B4513",
+        "stats": {
+            "speed": 9,
+            "rebounding": 9,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 6,
+            "defense": 8
+        },
+        "overall": 8.0,
+        "description": "Shapeshifting demigod from Moana.",
+        "basketball_traits": "Massive strength and can shapeshift into a hawk."
+    },
+    {
+        "id": "mtv_15",
+        "category": "movies_tv",
+        "name": "Mr. Incredible",
+        "role": "big",
+        "franchise": "The Incredibles",
+        "color": "#D7261E",
+        "stats": {
+            "speed": 7,
+            "rebounding": 10,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 3,
+            "defense": 10
+        },
+        "overall": 7.7,
+        "description": "Super-strong hero of The Incredibles.",
+        "basketball_traits": "Super strength dominates the paint."
+    },
+    {
+        "id": "mtv_16",
+        "category": "movies_tv",
+        "name": "Elastigirl",
+        "role": "wing",
+        "franchise": "The Incredibles",
+        "color": "#C0392B",
+        "stats": {
+            "speed": 9,
+            "rebounding": 10,
+            "playmaking": 8,
+            "finishing": 8,
+            "shooting": 6,
+            "defense": 9
+        },
+        "overall": 8.3,
+        "description": "Stretchy hero and mom of the Incredibles.",
+        "basketball_traits": "Stretchy limbs reach every rebound and pass."
+    },
+    {
+        "id": "mtv_17",
+        "category": "movies_tv",
+        "name": "Dash",
+        "role": "guard",
+        "franchise": "The Incredibles",
+        "color": "#F25C2A",
+        "stats": {
+            "speed": 9,
+            "rebounding": 2,
+            "playmaking": 5,
+            "finishing": 6,
+            "shooting": 4,
+            "defense": 4
+        },
+        "overall": 5.0,
+        "description": "Super-speed kid from The Incredibles.",
+        "basketball_traits": "The fastest player on the court by far."
+    },
+    {
+        "id": "mtv_18",
+        "category": "movies_tv",
+        "name": "Lightning McQueen",
+        "role": "guard",
+        "franchise": "Cars",
+        "color": "#E10600",
+        "stats": {
+            "speed": 10,
+            "rebounding": 2,
+            "playmaking": 5,
+            "finishing": 7,
+            "shooting": 6,
+            "defense": 3
+        },
+        "overall": 5.5,
+        "description": "Champion race car from Cars.",
+        "basketball_traits": "Blazing speed on the fast break."
+    },
+    {
+        "id": "mtv_19",
+        "category": "movies_tv",
+        "name": "Mater",
+        "role": "big",
+        "franchise": "Cars",
+        "color": "#8B5A2B",
+        "stats": {
+            "speed": 4,
+            "rebounding": 6,
+            "playmaking": 6,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 5
+        },
+        "overall": 4.7,
+        "description": "Rusty, loyal tow truck from Cars.",
+        "basketball_traits": "Tow hook grabs rebounds; great teammate."
+    },
+    {
+        "id": "mtv_20",
+        "category": "movies_tv",
+        "name": "Doc Hudson",
+        "role": "guard",
+        "franchise": "Cars",
+        "color": "#1F4E9C",
+        "stats": {
+            "speed": 7,
+            "rebounding": 4,
+            "playmaking": 9,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 6
+        },
+        "overall": 6.3,
+        "description": "Retired racing legend and coach from Cars.",
+        "basketball_traits": "Veteran smarts and coaching wisdom."
+    },
+    {
+        "id": "mtv_21",
+        "category": "movies_tv",
+        "name": "Sally Carrera",
+        "role": "wing",
+        "franchise": "Cars",
+        "color": "#4FA3D9",
+        "stats": {
+            "speed": 7,
+            "rebounding": 3,
+            "playmaking": 7,
+            "finishing": 5,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 5.5,
+        "description": "Porsche and town attorney in Radiator Springs.",
+        "basketball_traits": "Smart, smooth, and fast."
+    },
+    {
+        "id": "mtv_22",
+        "category": "movies_tv",
+        "name": "Po",
+        "role": "big",
+        "franchise": "Kung Fu Panda",
+        "color": "#4B4B4B",
+        "stats": {
+            "speed": 4,
+            "rebounding": 8,
+            "playmaking": 6,
+            "finishing": 7,
+            "shooting": 5,
+            "defense": 9
+        },
+        "overall": 6.5,
+        "description": "Dragon Warrior of Kung Fu Panda.",
+        "basketball_traits": "Surprisingly agile kung fu master with a big body."
+    },
+    {
+        "id": "mtv_23",
+        "category": "movies_tv",
+        "name": "Tigress",
+        "role": "wing",
+        "franchise": "Kung Fu Panda",
+        "color": "#F28C28",
+        "stats": {
+            "speed": 10,
+            "rebounding": 5,
+            "playmaking": 7,
+            "finishing": 9,
+            "shooting": 7,
+            "defense": 10
+        },
+        "overall": 8.0,
+        "description": "Fierce leader of the Furious Five.",
+        "basketball_traits": "Disciplined, explosive, and tough on defense."
+    },
+    {
+        "id": "mtv_24",
+        "category": "movies_tv",
+        "name": "Toothless",
+        "role": "wing",
+        "franchise": "How to Train Your Dragon",
+        "color": "#1C1C1C",
+        "stats": {
+            "speed": 10,
+            "rebounding": 8,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 8,
+            "defense": 7
+        },
+        "overall": 8.2,
+        "description": "Night Fury dragon from How to Train Your Dragon.",
+        "basketball_traits": "Flight, speed, and plasma blasts."
+    },
+    {
+        "id": "mtv_25",
+        "category": "movies_tv",
+        "name": "SpongeBob SquarePants",
+        "role": "guard",
+        "franchise": "SpongeBob SquarePants",
+        "color": "#FFF56D",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 5,
+            "finishing": 3,
+            "shooting": 4,
+            "defense": 4
+        },
+        "overall": 4.2,
+        "description": "Optimistic fry cook from Bikini Bottom.",
+        "basketball_traits": "Enthusiasm and endless energy; not athletic."
+    },
+    {
+        "id": "mtv_26",
+        "category": "movies_tv",
+        "name": "Patrick Star",
+        "role": "big",
+        "franchise": "SpongeBob SquarePants",
+        "color": "#F59FB3",
+        "stats": {
+            "speed": 2,
+            "rebounding": 5,
+            "playmaking": 1,
+            "finishing": 4,
+            "shooting": 1,
+            "defense": 5
+        },
+        "overall": 3.0,
+        "description": "SpongeBob's lovable starfish best friend.",
+        "basketball_traits": "Strong for his size; forgets which basket is his."
+    },
+    {
+        "id": "mtv_27",
+        "category": "movies_tv",
+        "name": "Sully",
+        "role": "big",
+        "franchise": "Monsters, Inc.",
+        "color": "#3FB5D4",
+        "stats": {
+            "speed": 6,
+            "rebounding": 9,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 3,
+            "defense": 8
+        },
+        "overall": 6.5,
+        "description": "Top scarer from Monsters, Inc.",
+        "basketball_traits": "Big, furry, intimidating presence."
+    },
+    {
+        "id": "mtv_28",
+        "category": "movies_tv",
+        "name": "Mike Wazowski",
+        "role": "guard",
+        "franchise": "Monsters, Inc.",
+        "color": "#7BC043",
+        "stats": {
+            "speed": 5,
+            "rebounding": 2,
+            "playmaking": 6,
+            "finishing": 2,
+            "shooting": 5,
+            "defense": 3
+        },
+        "overall": 3.8,
+        "description": "One-eyed monster and Sully's partner.",
+        "basketball_traits": "Big personality and good vision; tiny."
+    },
+    {
+        "id": "mtv_29",
+        "category": "movies_tv",
+        "name": "Stitch",
+        "role": "wing",
+        "franchise": "Lilo & Stitch",
+        "color": "#2E5FAC",
+        "stats": {
+            "speed": 10,
+            "rebounding": 6,
+            "playmaking": 5,
+            "finishing": 9,
+            "shooting": 6,
+            "defense": 7
+        },
+        "overall": 7.2,
+        "description": "Experiment 626 from Lilo & Stitch.",
+        "basketball_traits": "Super strong, fast, and nearly indestructible."
+    },
+    {
+        "id": "mtv_30",
+        "category": "movies_tv",
+        "name": "Baymax",
+        "role": "big",
+        "franchise": "Big Hero 6",
+        "color": "#D0D0D0",
+        "stats": {
+            "speed": 3,
+            "rebounding": 8,
+            "playmaking": 5,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 8
+        },
+        "overall": 5.2,
+        "description": "Inflatable healthcare robot from Big Hero 6.",
+        "basketball_traits": "Soft but huge; great at blocking."
+    },
+    {
+        "id": "mtv_31",
+        "category": "movies_tv",
+        "name": "Miles Morales",
+        "role": "guard",
+        "franchise": "Spider-Verse",
+        "color": "#B11226",
+        "stats": {
+            "speed": 10,
+            "rebounding": 7,
+            "playmaking": 8,
+            "finishing": 10,
+            "shooting": 8,
+            "defense": 9
+        },
+        "overall": 8.7,
+        "description": "Spider-Man from Into the Spider-Verse.",
+        "basketball_traits": "Spidey agility, venom blasts, and camouflage."
+    },
+    {
+        "id": "mtv_32",
+        "category": "movies_tv",
+        "name": "Gru",
+        "role": "wing",
+        "franchise": "Despicable Me",
+        "color": "#3B3B3B",
+        "stats": {
+            "speed": 4,
+            "rebounding": 4,
+            "playmaking": 7,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 4
+        },
+        "overall": 4.7,
+        "description": "Supervillain-turned-dad from Despicable Me.",
+        "basketball_traits": "Clever schemes and gadgets; not athletic."
+    },
+    {
+        "id": "mtv_33",
+        "category": "movies_tv",
+        "name": "Kevin the Minion",
+        "role": "guard",
+        "franchise": "Despicable Me",
+        "color": "#FDD835",
+        "stats": {
+            "speed": 6,
+            "rebounding": 2,
+            "playmaking": 3,
+            "finishing": 2,
+            "shooting": 3,
+            "defense": 2
+        },
+        "overall": 3.0,
+        "description": "Tall, brave Minion from Despicable Me.",
+        "basketball_traits": "Funny and loyal; tiny and chaotic."
+    },
+    {
+        "id": "mtv_34",
+        "category": "movies_tv",
+        "name": "Winnie the Pooh",
+        "role": "big",
+        "franchise": "Winnie the Pooh",
+        "color": "#F2B134",
+        "stats": {
+            "speed": 2,
+            "rebounding": 4,
+            "playmaking": 4,
+            "finishing": 2,
+            "shooting": 2,
+            "defense": 3
+        },
+        "overall": 2.8,
+        "description": "Honey-loving bear from the Hundred Acre Wood.",
+        "basketball_traits": "Sweet and steady, but slow."
+    },
+    {
+        "id": "mtv_35",
+        "category": "movies_tv",
+        "name": "WALL-E",
+        "role": "wing",
+        "franchise": "WALL-E",
+        "color": "#C68B2A",
+        "stats": {
+            "speed": 4,
+            "rebounding": 5,
+            "playmaking": 4,
+            "finishing": 3,
+            "shooting": 5,
+            "defense": 4
+        },
+        "overall": 4.2,
+        "description": "Trash-compacting robot from WALL-E.",
+        "basketball_traits": "Hardworking and durable; compact build."
+    },
+    {
+        "id": "mtv_36",
+        "category": "movies_tv",
+        "name": "Remy",
+        "role": "guard",
+        "franchise": "Ratatouille",
+        "color": "#6C7A89",
+        "stats": {
+            "speed": 6,
+            "rebounding": 1,
+            "playmaking": 7,
+            "finishing": 2,
+            "shooting": 6,
+            "defense": 2
+        },
+        "overall": 4.0,
+        "description": "Rat chef from Ratatouille.",
+        "basketball_traits": "Great vision and creativity; tiny."
+    },
+    {
+        "id": "mtv_37",
+        "category": "movies_tv",
+        "name": "Bluey",
+        "role": "guard",
+        "franchise": "Bluey",
+        "color": "#4A90D9",
+        "stats": {
+            "speed": 7,
+            "rebounding": 2,
+            "playmaking": 6,
+            "finishing": 3,
+            "shooting": 4,
+            "defense": 3
+        },
+        "overall": 4.2,
+        "description": "Energetic Blue Heeler pup.",
+        "basketball_traits": "Fast, imaginative, and loves games."
+    },
+    {
+        "id": "mtv_38",
+        "category": "movies_tv",
+        "name": "Peppa Pig",
+        "role": "guard",
+        "franchise": "Peppa Pig",
+        "color": "#F7A1B8",
+        "stats": {
+            "speed": 4,
+            "rebounding": 2,
+            "playmaking": 4,
+            "finishing": 2,
+            "shooting": 2,
+            "defense": 2
+        },
+        "overall": 2.7,
+        "description": "Cheerful pig from Peppa Pig.",
+        "basketball_traits": "Loves jumping in muddy puddles; not much else."
+    },
+    {
+        "id": "mtv_39",
+        "category": "movies_tv",
+        "name": "Scooby-Doo",
+        "role": "wing",
+        "franchise": "Scooby-Doo",
+        "color": "#A0522D",
+        "stats": {
+            "speed": 7,
+            "rebounding": 4,
+            "playmaking": 3,
+            "finishing": 4,
+            "shooting": 2,
+            "defense": 2
+        },
+        "overall": 3.7,
+        "description": "Mystery-solving Great Dane.",
+        "basketball_traits": "Fast when scared; easily distracted by snacks."
+    },
+    {
+        "id": "mtv_40",
+        "category": "movies_tv",
+        "name": "Perry the Platypus",
+        "role": "guard",
+        "franchise": "Phineas and Ferb",
+        "color": "#0FA3A3",
+        "stats": {
+            "speed": 8,
+            "rebounding": 4,
+            "playmaking": 7,
+            "finishing": 6,
+            "shooting": 7,
+            "defense": 8
+        },
+        "overall": 6.7,
+        "description": "Secret agent platypus from Phineas and Ferb.",
+        "basketball_traits": "Elite secret agent training and gadgets."
+    },
+    {
+        "id": "mtv_41",
+        "category": "movies_tv",
+        "name": "Aang",
+        "role": "guard",
+        "franchise": "Avatar: The Last Airbender",
+        "color": "#F39C12",
+        "stats": {
+            "speed": 10,
+            "rebounding": 7,
+            "playmaking": 9,
+            "finishing": 8,
+            "shooting": 10,
+            "defense": 8
+        },
+        "overall": 8.7,
+        "description": "Last Airbender and the Avatar.",
+        "basketball_traits": "Airbending for flight, speed, and perfect shots."
+    },
+    {
+        "id": "mtv_42",
+        "category": "movies_tv",
+        "name": "Zuko",
+        "role": "wing",
+        "franchise": "Avatar: The Last Airbender",
+        "color": "#B22222",
+        "stats": {
+            "speed": 8,
+            "rebounding": 5,
+            "playmaking": 5,
+            "finishing": 8,
+            "shooting": 8,
+            "defense": 7
+        },
+        "overall": 6.8,
+        "description": "Firebending prince of the Fire Nation.",
+        "basketball_traits": "Intense, disciplined firebender."
+    },
+    {
+        "id": "mtv_43",
+        "category": "movies_tv",
+        "name": "Bugs Bunny",
+        "role": "guard",
+        "franchise": "Looney Tunes",
+        "color": "#A9A9A9",
+        "stats": {
+            "speed": 10,
+            "rebounding": 5,
+            "playmaking": 10,
+            "finishing": 9,
+            "shooting": 10,
+            "defense": 7
+        },
+        "overall": 8.5,
+        "description": "Looney Tunes star and Space Jam veteran.",
+        "basketball_traits": "Trickster with Space Jam championship experience."
+    },
+    {
+        "id": "mtv_44",
+        "category": "movies_tv",
+        "name": "Mickey Mouse",
+        "role": "guard",
+        "franchise": "Mickey Mouse & Friends",
+        "color": "#D32F2F",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 7,
+            "finishing": 4,
+            "shooting": 6,
+            "defense": 4
+        },
+        "overall": 5.0,
+        "description": "Disney's iconic mascot.",
+        "basketball_traits": "Cheerful leader and solid ball handler."
+    },
+    {
+        "id": "mtv_45",
+        "category": "movies_tv",
+        "name": "Goofy",
+        "role": "wing",
+        "franchise": "Mickey Mouse & Friends",
+        "color": "#2E7D32",
+        "stats": {
+            "speed": 6,
+            "rebounding": 6,
+            "playmaking": 5,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 4
+        },
+        "overall": 5.5,
+        "description": "Mickey's clumsy, lovable friend.",
+        "basketball_traits": "Gangly and enthusiastic; very unpredictable."
+    },
+    {
+        "id": "mtv_46",
+        "category": "movies_tv",
+        "name": "Luke Skywalker",
+        "role": "wing",
+        "franchise": "Star Wars",
+        "color": "#43A047",
+        "stats": {
+            "speed": 10,
+            "rebounding": 5,
+            "playmaking": 7,
+            "finishing": 9,
+            "shooting": 8,
+            "defense": 9
+        },
+        "overall": 8.0,
+        "description": "Jedi Knight who saved the galaxy.",
+        "basketball_traits": "Force reflexes and a heroic clutch gene."
+    },
+    {
+        "id": "mtv_47",
+        "category": "movies_tv",
+        "name": "Darth Vader",
+        "role": "big",
+        "franchise": "Star Wars",
+        "color": "#B71C1C",
+        "stats": {
+            "speed": 6,
+            "rebounding": 9,
+            "playmaking": 6,
+            "finishing": 10,
+            "shooting": 6,
+            "defense": 10
+        },
+        "overall": 7.8,
+        "description": "Sith Lord and Luke's father.",
+        "basketball_traits": "Force choke is the ultimate defense."
+    },
+    {
+        "id": "mtv_48",
+        "category": "movies_tv",
+        "name": "Yoda",
+        "role": "guard",
+        "franchise": "Star Wars",
+        "color": "#7CB342",
+        "stats": {
+            "speed": 10,
+            "rebounding": 2,
+            "playmaking": 10,
+            "finishing": 7,
+            "shooting": 10,
+            "defense": 10
+        },
+        "overall": 8.2,
+        "description": "Wise Jedi Master.",
+        "basketball_traits": "Force mastery means perfect shots and passes; tiny."
+    },
+    {
+        "id": "mtv_49",
+        "category": "movies_tv",
+        "name": "Chewbacca",
+        "role": "big",
+        "franchise": "Star Wars",
+        "color": "#8B5A2B",
+        "stats": {
+            "speed": 6,
+            "rebounding": 10,
+            "playmaking": 4,
+            "finishing": 9,
+            "shooting": 3,
+            "defense": 7
+        },
+        "overall": 6.5,
+        "description": "Wookiee co-pilot of the Millennium Falcon.",
+        "basketball_traits": "Tall and incredibly strong rebounder."
+    },
+    {
+        "id": "mtv_50",
+        "category": "movies_tv",
+        "name": "Han Solo",
+        "role": "guard",
+        "franchise": "Star Wars",
+        "color": "#2C3E50",
+        "stats": {
+            "speed": 7,
+            "rebounding": 4,
+            "playmaking": 7,
+            "finishing": 6,
+            "shooting": 9,
+            "defense": 5
+        },
+        "overall": 6.3,
+        "description": "Smuggler and captain of the Millennium Falcon.",
+        "basketball_traits": "Confident, quick, and a great shot."
+    },
+    {
+        "id": "mtv_51",
+        "category": "movies_tv",
+        "name": "Princess Leia",
+        "role": "guard",
+        "franchise": "Star Wars",
+        "color": "#E0E0E0",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 8,
+            "finishing": 4,
+            "shooting": 8,
+            "defense": 6
+        },
+        "overall": 5.8,
+        "description": "Rebel leader and senator.",
+        "basketball_traits": "Born leader and sharp shooter."
+    },
+    {
+        "id": "mtv_52",
+        "category": "movies_tv",
+        "name": "R2-D2",
+        "role": "guard",
+        "franchise": "Star Wars",
+        "color": "#1565C0",
+        "stats": {
+            "speed": 3,
+            "rebounding": 3,
+            "playmaking": 7,
+            "finishing": 2,
+            "shooting": 4,
+            "defense": 5
+        },
+        "overall": 4.0,
+        "description": "Brave astromech droid.",
+        "basketball_traits": "Gadgets and hacking; can't jump."
+    },
+    {
+        "id": "mtv_53",
+        "category": "movies_tv",
+        "name": "Grogu",
+        "role": "guard",
+        "franchise": "Star Wars",
+        "color": "#8BC34A",
+        "stats": {
+            "speed": 2,
+            "rebounding": 1,
+            "playmaking": 5,
+            "finishing": 2,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 3.5,
+        "description": "Force-sensitive child from The Mandalorian.",
+        "basketball_traits": "Force powers but very small; loves snacks."
+    },
+    {
+        "id": "mtv_54",
+        "category": "movies_tv",
+        "name": "Obi-Wan Kenobi",
+        "role": "wing",
+        "franchise": "Star Wars",
+        "color": "#1E88E5",
+        "stats": {
+            "speed": 8,
+            "rebounding": 4,
+            "playmaking": 9,
+            "finishing": 7,
+            "shooting": 8,
+            "defense": 10
+        },
+        "overall": 7.7,
+        "description": "Jedi Master who trained Anakin and Luke.",
+        "basketball_traits": "Calm, defensive Jedi master; has the high ground."
+    },
+    {
+        "id": "mtv_55",
+        "category": "movies_tv",
+        "name": "The Mandalorian",
+        "role": "wing",
+        "franchise": "Star Wars",
+        "color": "#9E9E9E",
+        "stats": {
+            "speed": 8,
+            "rebounding": 6,
+            "playmaking": 6,
+            "finishing": 9,
+            "shooting": 9,
+            "defense": 9
+        },
+        "overall": 7.8,
+        "description": "Bounty hunter Din Djarin.",
+        "basketball_traits": "Beskar armor, a jetpack, and lots of weapons."
+    },
+    {
+        "id": "mtv_56",
+        "category": "movies_tv",
+        "name": "Luisa Madrigal",
+        "role": "big",
+        "franchise": "Encanto",
+        "color": "#5C6BC0",
+        "stats": {
+            "speed": 5,
+            "rebounding": 10,
+            "playmaking": 4,
+            "finishing": 10,
+            "shooting": 3,
+            "defense": 9
+        },
+        "overall": 6.8,
+        "description": "Super-strong sister from Encanto.",
+        "basketball_traits": "Superhuman strength under the basket."
+    },
+    {
+        "id": "mtv_57",
+        "category": "movies_tv",
+        "name": "Judy Hopps",
+        "role": "guard",
+        "franchise": "Zootopia",
+        "color": "#7E8FB3",
+        "stats": {
+            "speed": 10,
+            "rebounding": 3,
+            "playmaking": 7,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 6
+        },
+        "overall": 6.3,
+        "description": "Bunny police officer from Zootopia.",
+        "basketball_traits": "Quick, clever, and determined."
+    },
+    {
+        "id": "mtv_58",
+        "category": "movies_tv",
+        "name": "Sonic the Hedgehog",
+        "role": "guard",
+        "franchise": "Sonic the Hedgehog",
+        "color": "#1E5EFF",
+        "stats": {
+            "speed": 10,
+            "rebounding": 3,
+            "playmaking": 6,
+            "finishing": 9,
+            "shooting": 6,
+            "defense": 4
+        },
+        "overall": 6.3,
+        "description": "Super-fast blue hedgehog.",
+        "basketball_traits": "Supersonic speed; gets cocky."
+    },
+    {
+        "id": "mtv_59",
+        "category": "movies_tv",
+        "name": "Mario",
+        "role": "guard",
+        "franchise": "Super Mario Bros.",
+        "color": "#E52521",
+        "stats": {
+            "speed": 7,
+            "rebounding": 5,
+            "playmaking": 7,
+            "finishing": 7,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 6.2,
+        "description": "Plumber hero of the Mushroom Kingdom.",
+        "basketball_traits": "Famous jumping and power-ups; has played basketball before."
+    },
+    {
+        "id": "mtv_60",
+        "category": "movies_tv",
+        "name": "Ursula",
+        "role": "big",
+        "franchise": "The Little Mermaid",
+        "color": "#6A1B9A",
+        "stats": {
+            "speed": 5,
+            "rebounding": 7,
+            "playmaking": 6,
+            "finishing": 6,
+            "shooting": 5,
+            "defense": 6
+        },
+        "overall": 5.8,
+        "description": "Sea witch from The Little Mermaid.",
+        "basketball_traits": "Eight tentacles for rebounds and steals."
+    },
+    {
+        "id": "mtv_61",
+        "category": "movies_tv",
+        "name": "Scar",
+        "role": "wing",
+        "franchise": "The Lion King",
+        "color": "#5D4037",
+        "stats": {
+            "speed": 7,
+            "rebounding": 5,
+            "playmaking": 7,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 6
+        },
+        "overall": 6.2,
+        "description": "Simba's scheming uncle from The Lion King.",
+        "basketball_traits": "Cunning, sneaky, and great at setting traps."
+    },
+    {
+        "id": "mtv_62",
+        "category": "movies_tv",
+        "name": "Aladdin",
+        "role": "guard",
+        "franchise": "Aladdin",
+        "color": "#7B3F99",
+        "stats": {
+            "speed": 8,
+            "rebounding": 3,
+            "playmaking": 7,
+            "finishing": 6,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 5.8,
+        "description": "Street-smart hero from Aladdin.",
+        "basketball_traits": "Quick, agile, and full of tricks."
+    },
+    {
+        "id": "mtv_63",
+        "category": "movies_tv",
+        "name": "Rapunzel",
+        "role": "wing",
+        "franchise": "Tangled",
+        "color": "#9C6ADE",
+        "stats": {
+            "speed": 6,
+            "rebounding": 6,
+            "playmaking": 6,
+            "finishing": 5,
+            "shooting": 6,
+            "defense": 5
+        },
+        "overall": 5.7,
+        "description": "Princess with magical long hair from Tangled.",
+        "basketball_traits": "70 feet of hair for grabbing rebounds and passes."
+    },
+    {
+        "id": "mtv_64",
+        "category": "movies_tv",
+        "name": "Tarzan",
+        "role": "wing",
+        "franchise": "Tarzan",
+        "color": "#8D6E63",
+        "stats": {
+            "speed": 9,
+            "rebounding": 8,
+            "playmaking": 4,
+            "finishing": 8,
+            "shooting": 4,
+            "defense": 7
+        },
+        "overall": 6.7,
+        "description": "Raised by gorillas in the jungle.",
+        "basketball_traits": "Superhuman agility and strength from swinging on vines."
+    },
+    {
+        "id": "mtv_65",
+        "category": "movies_tv",
+        "name": "Joy",
+        "role": "guard",
+        "franchise": "Inside Out",
+        "color": "#FFD54F",
+        "stats": {
+            "speed": 7,
+            "rebounding": 2,
+            "playmaking": 7,
+            "finishing": 3,
+            "shooting": 4,
+            "defense": 3
+        },
+        "overall": 4.3,
+        "description": "Leader of the emotions in Inside Out.",
+        "basketball_traits": "Endless energy and positivity; small."
+    },
+    {
+        "id": "mtv_66",
+        "category": "movies_tv",
+        "name": "Dug",
+        "role": "guard",
+        "franchise": "Up",
+        "color": "#C49A6C",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 3,
+            "finishing": 3,
+            "shooting": 2,
+            "defense": 2
+        },
+        "overall": 3.2,
+        "description": "Talking golden retriever from Up.",
+        "basketball_traits": "Loyal and friendly; distracted by squirrels."
+    },
+    {
+        "id": "mtv_67",
+        "category": "movies_tv",
+        "name": "Russell",
+        "role": "guard",
+        "franchise": "Up",
+        "color": "#FFB300",
+        "stats": {
+            "speed": 4,
+            "rebounding": 2,
+            "playmaking": 5,
+            "finishing": 2,
+            "shooting": 3,
+            "defense": 3
+        },
+        "overall": 3.2,
+        "description": "Wilderness Explorer from Up.",
+        "basketball_traits": "Determined Scout; small and slow."
+    },
+    {
+        "id": "mtv_68",
+        "category": "movies_tv",
+        "name": "Nick Wilde",
+        "role": "guard",
+        "franchise": "Zootopia",
+        "color": "#E67E22",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 8,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 4
+        },
+        "overall": 5.0,
+        "description": "Sly fox from Zootopia.",
+        "basketball_traits": "Smooth hustler and clever passer."
+    },
+    {
+        "id": "mtv_69",
+        "category": "movies_tv",
+        "name": "Master Shifu",
+        "role": "guard",
+        "franchise": "Kung Fu Panda",
+        "color": "#A1887F",
+        "stats": {
+            "speed": 9,
+            "rebounding": 2,
+            "playmaking": 10,
+            "finishing": 6,
+            "shooting": 9,
+            "defense": 10
+        },
+        "overall": 7.7,
+        "description": "Kung fu master and teacher in Kung Fu Panda.",
+        "basketball_traits": "Tiny but a lethal kung fu master."
+    },
+    {
+        "id": "mtv_70",
+        "category": "movies_tv",
+        "name": "The Iron Giant",
+        "role": "big",
+        "franchise": "The Iron Giant",
+        "color": "#546E7A",
+        "stats": {
+            "speed": 3,
+            "rebounding": 9,
+            "playmaking": 3,
+            "finishing": 8,
+            "shooting": 2,
+            "defense": 8
+        },
+        "overall": 5.5,
+        "description": "Giant robot from The Iron Giant.",
+        "basketball_traits": "Massive metal body; controls the paint."
+    },
+    {
+        "id": "mtv_71",
+        "category": "movies_tv",
+        "name": "Garfield",
+        "role": "big",
+        "franchise": "Garfield",
+        "color": "#FB8C00",
+        "stats": {
+            "speed": 2,
+            "rebounding": 5,
+            "playmaking": 3,
+            "finishing": 2,
+            "shooting": 3,
+            "defense": 2
+        },
+        "overall": 2.8,
+        "description": "Lasagna-loving cat who hates Mondays.",
+        "basketball_traits": "Refuses to run; would rather nap."
+    },
+    {
+        "id": "mtv_72",
+        "category": "movies_tv",
+        "name": "Jerry Mouse",
+        "role": "guard",
+        "franchise": "Tom and Jerry",
+        "color": "#B5794A",
+        "stats": {
+            "speed": 8,
+            "rebounding": 1,
+            "playmaking": 6,
+            "finishing": 4,
+            "shooting": 5,
+            "defense": 5
+        },
+        "overall": 4.8,
+        "description": "Clever mouse from Tom and Jerry.",
+        "basketball_traits": "Quick, crafty, and always outsmarts defenders."
+    },
+    {
+        "id": "mtv_73",
+        "category": "movies_tv",
+        "name": "Tom Cat",
+        "role": "wing",
+        "franchise": "Tom and Jerry",
+        "color": "#607D8B",
+        "stats": {
+            "speed": 6,
+            "rebounding": 3,
+            "playmaking": 3,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 3
+        },
+        "overall": 3.7,
+        "description": "Cat who always chases Jerry.",
+        "basketball_traits": "Persistent but always gets outsmarted."
+    },
+    {
+        "id": "mtv_74",
+        "category": "movies_tv",
+        "name": "Shaggy Rogers",
+        "role": "wing",
+        "franchise": "Scooby-Doo",
+        "color": "#7CB342",
+        "stats": {
+            "speed": 5,
+            "rebounding": 4,
+            "playmaking": 4,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 3
+        },
+        "overall": 3.8,
+        "description": "Scooby-Doo's best friend.",
+        "basketball_traits": "Fast when scared; meme legend for hidden power."
+    },
+    {
+        "id": "mtv_75",
+        "category": "movies_tv",
+        "name": "Chase",
+        "role": "guard",
+        "franchise": "PAW Patrol",
+        "color": "#1E3A8A",
+        "stats": {
+            "speed": 7,
+            "rebounding": 3,
+            "playmaking": 5,
+            "finishing": 4,
+            "shooting": 4,
+            "defense": 5
+        },
+        "overall": 4.7,
+        "description": "Police pup from PAW Patrol.",
+        "basketball_traits": "Quick, organized, and a natural leader."
+    },
+    {
+        "id": "mtv_76",
+        "category": "movies_tv",
+        "name": "Francesco Bernoulli",
+        "role": "guard",
+        "franchise": "Cars",
+        "color": "#009246",
+        "stats": {
+            "speed": 9,
+            "rebounding": 2,
+            "playmaking": 4,
+            "finishing": 5,
+            "shooting": 5,
+            "defense": 2
+        },
+        "overall": 4.5,
+        "description": "Italian Formula racer from Cars 2.",
+        "basketball_traits": "Incredibly fast and very confident."
+    },
+    {
+        "id": "mtv_77",
+        "category": "movies_tv",
+        "name": "Chick Hicks",
+        "role": "guard",
+        "franchise": "Cars",
+        "color": "#2E7D32",
+        "stats": {
+            "speed": 7,
+            "rebounding": 3,
+            "playmaking": 3,
+            "finishing": 4,
+            "shooting": 3,
+            "defense": 5
+        },
+        "overall": 4.2,
+        "description": "Rival racer from Cars.",
+        "basketball_traits": "Dirty, aggressive defender."
+    },
+    {
+        "id": "mtv_78",
+        "category": "movies_tv",
+        "name": "Rey",
+        "role": "wing",
+        "franchise": "Star Wars",
+        "color": "#D7C4A3",
+        "stats": {
+            "speed": 8,
+            "rebounding": 5,
+            "playmaking": 7,
+            "finishing": 7,
+            "shooting": 7,
+            "defense": 8
+        },
+        "overall": 7.0,
+        "description": "Jedi scavenger from the Star Wars sequels.",
+        "basketball_traits": "Force-sensitive and quick; strong all-around."
+    },
+    {
+        "id": "mtv_79",
+        "category": "movies_tv",
+        "name": "Kylo Ren",
+        "role": "wing",
+        "franchise": "Star Wars",
+        "color": "#C62828",
+        "stats": {
+            "speed": 7,
+            "rebounding": 6,
+            "playmaking": 4,
+            "finishing": 8,
+            "shooting": 5,
+            "defense": 8
+        },
+        "overall": 6.3,
+        "description": "Sith-aligned son of Han and Leia.",
+        "basketball_traits": "Powerful, aggressive Force user."
+    },
+    {
+        "id": "mtv_80",
+        "category": "movies_tv",
+        "name": "Boba Fett",
+        "role": "wing",
+        "franchise": "Star Wars",
+        "color": "#4E6E58",
+        "stats": {
+            "speed": 6,
+            "rebounding": 5,
+            "playmaking": 4,
+            "finishing": 6,
+            "shooting": 8,
+            "defense": 7
+        },
+        "overall": 6.0,
+        "description": "Famous bounty hunter from Star Wars.",
+        "basketball_traits": "Jetpack and precision aim make him a deadly shooter."
+    }
+]

@@ -1,0 +1,60 @@
+{
+    "model": "matchup",
+    "stats": [
+        "speed",
+        "rebounding",
+        "playmaking",
+        "finishing",
+        "shooting",
+        "defense"
+    ],
+    "roles": ["guard", "wing", "big"],
+    "sort_rule": "guard, wing, big; then higher stat total; then id",
+    "cv_results": {
+        "avg": {
+            "log_loss": 0.6652,
+            "accuracy": 0.8217,
+            "brier": 0.0065,
+            "by_category": {
+                "all": 0.7933,
+                "movies_tv": 0.86,
+                "nba": 0.8,
+                "pokemon": 0.8333
+            }
+        },
+        "team": {
+            "log_loss": 0.6657,
+            "accuracy": 0.81,
+            "brier": 0.0068,
+            "by_category": {
+                "all": 0.7867,
+                "movies_tv": 0.8267,
+                "nba": 0.7933,
+                "pokemon": 0.8333
+            }
+        },
+        "matchup": {
+            "log_loss": 0.6652,
+            "accuracy": 0.8217,
+            "brier": 0.0066,
+            "by_category": {
+                "all": 0.7867,
+                "movies_tv": 0.8467,
+                "nba": 0.82,
+                "pokemon": 0.8333
+            }
+        }
+    },
+    "coin_flip_log_loss": 0.6931,
+    "baseline_weights": {
+        "avg_speed": 0.755,
+        "avg_rebounding": 0.84,
+        "avg_playmaking": 0.72,
+        "avg_finishing": 0.662,
+        "avg_shooting": 0.669,
+        "avg_defense": 0.849,
+        "share_of_guards": 0.136,
+        "share_of_bigs": 0.058
+    },
+    "n_games": 600
+}

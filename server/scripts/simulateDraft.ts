@@ -60,6 +60,44 @@ function nextState(socket: Socket): Promise<GameState> {
     });
 }
 
+type Bot = { name: string; socket: Socket };
+
+function randomInt(min: number, max: number): number {
+    return min + Math.floor(Math.random() * (max - min + 1));
+}
+
+function play(bot: Bot, state: GameState): void {
+    const seat = state.seats.find((s) => s.username === bot.name);
+    if (!seat) {
+        return;
+    }
+
+    if (state.phase === 'choosing' && state.chooser === bot.name) {
+        bot.socket.emit('choose', { keep: Math.random() < 0.5 });
+        return;
+    }
+
+    if (state.phase !== 'bidding') {
+        return;
+    }
+    if (seat.team.length >= 5 || state.highBid?.username === bot.name) {
+        return;
+    }
+    if (Math.random() < 0.3) {
+        return;
+    }
+
+    const high = state.highBid?.amount ?? 0;
+    const amount = Math.min(high + randomInt(1, 3), seat.budget);
+    if (amount <= high) {
+        return;
+    }
+
+    bot.socket.emit('bid', { amount });
+}
+
+// Full Draft
+
 const cookieA = await login('testplayer1');
 const cookieB = await login('testplayer2');
 console.log('Logged in both players');
@@ -67,6 +105,49 @@ console.log('Logged in both players');
 const socketA = await connect(cookieA);
 const socketB = await connect(cookieB);
 console.log('Both players connected');
+
+const bots: Bot[] = [
+    { name: 'testplayer1', socket: socketA },
+    { name: 'testplayer2', socket: socketB },
+];
+
+for (const bot of bots) {
+    bot.socket.on('room:state', (state: GameState) => {
+        setTimeout(() => play(bot, state), randomInt(50, 300));
+    });
+}
+
+socketA.on('room:state', (state: GameState) => {
+    if (state.highBid) {
+        console.log(`\t${state.current}: ${state.highBid.username} bids $${state.highBid.amount}`);
+    }
+});
+
+socketA.on('room:state', async (state: GameState) => {
+    if (!state.result) {
+        return;
+    }
+
+    const { gameId, game } = state.result;
+    console.log('\nGame over');
+
+    state.seats.forEach((seat, i) => {
+        const side = i === 0 ? 'A' : 'B';
+        console.log(`${side} ${seat.username} ($${seat.budget} left): ${seat.team.join(', ')}`);
+    });
+
+    console.log(`P(A wins): ${game.pAWins.toFixed(3)}`);
+    game.quarters.forEach((quarter, i) => {
+        console.log(`\tQ${i + 1}: ${quarter.a} - ${quarter.b}`);
+    });
+    console.log(`Final: ${game.final.a} - ${game.final.b}, winner: ${game.winner}`);
+
+    const res = await fetch(`${API}/games`, { headers: { cookie: cookieA } });
+    const games = (await res.json()) as { id: string }[];
+    console.log(`GET /games: ${res.status}, ${games.length} saved, newest is this game: ${games[0]?.id === gameId}`);
+
+    process.exit(0);
+});
 
 socketA.on('room:error', (e: { message: string }) =>
     console.log(`\ttestplayer1: ${e.message}`),
@@ -86,4 +167,7 @@ socketB.emit('room:join', { code: created.code });
 const game = await started;
 console.log(`Game started, phase: ${game.phase}, first player up: ${game.current}`);
 
-process.exit(0);
+setTimeout(() => {
+    console.log('Timed out waiting for the game to finish');
+    process.exit(1);
+}, 180000);

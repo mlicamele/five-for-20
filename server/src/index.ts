@@ -9,6 +9,7 @@ import gameRoutes from './routes/gameRoutes.ts';
 import { createServer } from 'node:http';
 import { Server } from 'socket.io';
 import { setupSocket } from './socket/index.ts';
+import { loadMatchupModel } from './ml/matchupModel.ts';
 // import redisClient from "./config/redis.ts";
 dotenv.config();
 
@@ -24,14 +25,13 @@ app.use(cookieParser());
 
 const PORT = process.env.PORT || 3000;
 
-app.get('/', (req, res) => {
-    res.send('Hello, World!');
-});
-
 app.use(authRoutes);
 app.use(profileRoutes);
 app.use(playerRoutes);
 app.use(gameRoutes);
+
+await loadMatchupModel();
+console.log('Matchup model loaded');
 
 const server = createServer(app);
 

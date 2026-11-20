@@ -74,7 +74,11 @@ test('Invalid bids rejected', () => {
 test('Full team cannot bid', () => {
     const game = gameWith({
         seats: [
-            { username: 'Lebron', budget: 20, team: ['x1', 'x2', 'x3', 'x4', 'x5'] },
+            {
+                username: 'Lebron',
+                budget: 20,
+                team: ['x1', 'x2', 'x3', 'x4', 'x5'],
+            },
             { username: 'MJ', budget: 20, team: [] },
         ],
     });

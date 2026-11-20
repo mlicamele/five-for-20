@@ -198,8 +198,12 @@ function advance(state: GameState, now: number): GameState {
 
     const fewer =
         first.team.length === second.team.length
-            ? Math.random() < 0.5 ? first : second
-            : first.team.length < second.team.length ? first : second;
+            ? Math.random() < 0.5
+                ? first
+                : second
+            : first.team.length < second.team.length
+              ? first
+              : second;
 
     // Nobody has bid for a full lap -> hand out the next player to seat with fewer players
     if (state.skippedInARow > 0 && state.skippedInARow >= state.queue.length) {

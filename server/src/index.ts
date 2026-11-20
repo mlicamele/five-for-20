@@ -5,6 +5,7 @@ import authRoutes from './routes/authRoutes.ts';
 import profileRoutes from './routes/profileRoutes.ts';
 import cookieParser from 'cookie-parser';
 import playerRoutes from './routes/playerRoutes.ts';
+import gameRoutes from './routes/gameRoutes.ts';
 import { createServer } from 'node:http';
 import { Server } from 'socket.io';
 import { setupSocket } from './socket/index.ts';
@@ -30,6 +31,7 @@ app.get('/', (req, res) => {
 app.use(authRoutes);
 app.use(profileRoutes);
 app.use(playerRoutes);
+app.use(gameRoutes);
 
 const server = createServer(app);
 

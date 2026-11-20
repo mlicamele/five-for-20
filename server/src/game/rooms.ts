@@ -3,6 +3,7 @@ import { createGame, choose, closeLot, joinGame, placeBid } from './engine.ts';
 import { getPlayerIdsByCategory } from '../services/playerService.ts';
 import { createId } from '@paralleldrive/cuid2';
 import { predictWinProbability, simulateGame } from '../ml/matchupModel.ts';
+import { saveGame } from '../services/gameService.ts';
 
 type Room = {
     state: GameState;
@@ -138,7 +139,22 @@ async function finishGame(code: string): Promise<void> {
         const game = simulateGame(pAWins);
         const gameId = createId();
 
-        // Placeholder for saving finished game to Redis
+        await saveGame({
+            id: gameId,
+            category: room.state.category,
+            createdAt: new Date().toISOString(),
+            playerA: seatA.username,
+            playerB: seatB.username,
+            teamA: seatA.team,
+            teamB: seatB.team,
+            moneyLeftA: seatA.budget,
+            moneyLeftB: seatB.budget,
+            pAWins,
+            winner: game.winner,
+            scoreA: game.final.a,
+            scoreB: game.final.b,
+            quarters: game.quarters,
+        });
 
         room.state = { ...room.state, result: { gameId, game } };
         broadcast(room.state);

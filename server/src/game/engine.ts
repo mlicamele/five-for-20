@@ -1,0 +1,265 @@
+import type { GameState, Seat } from './type.ts';
+
+export const STARTING_BUDGET = 20;
+export const TEAM_SIZE = 5;
+
+// How long players have to bid, in ms (making them env vars lets the test script speed things up)
+export const FIRST_BID_MS = Number(process.env.FIRST_BID_MS) || 10000;
+export const BID_MS = Number(process.env.BID_MS) || 6000;
+
+function shuffle(ids: string[]): string[] {
+    return ids
+        .map((id) => ({ id, key: Math.random() }))
+        .sort((a, b) => a.key - b.key)
+        .map((item) => item.id);
+}
+
+function newSeat(username: string): Seat {
+    return { username, budget: STARTING_BUDGET, team: [] };
+}
+
+export function createGame(
+    code: string,
+    category: string,
+    host: string,
+    playerIds: string[],
+): GameState {
+    return {
+        code,
+        category,
+        phase: 'waiting',
+        seats: [newSeat(host)],
+        queue: shuffle(playerIds),
+        current: null,
+        highBid: null,
+        deadline: null,
+        skippedInARow: 0,
+        chooser: null,
+        result: null,
+    };
+}
+
+export function revealNext(state: GameState, now: number): GameState {
+    const [next, ...rest] = state.queue;
+    if (!next) {
+        throw new Error('No players left in the queue');
+    }
+    return {
+        ...state,
+        phase: 'bidding',
+        current: next,
+        queue: rest,
+        highBid: null,
+        deadline: now + FIRST_BID_MS,
+        chooser: null,
+    };
+}
+
+export function joinGame(
+    state: GameState,
+    username: string,
+    now: number,
+): GameState {
+    if (state.phase !== 'waiting') {
+        throw new Error('This game has already started');
+    }
+    if (state.seats.some((seat) => seat.username === username)) {
+        throw new Error('You are already in this game');
+    }
+
+    const joined = { ...state, seats: [...state.seats, newSeat(username)] };
+    return revealNext(joined, now);
+}
+
+function findSeat(state: GameState, username: string): Seat | undefined {
+    return state.seats.find((seat) => seat.username === username);
+}
+
+export function placeBid(
+    state: GameState,
+    username: string,
+    amount: number,
+    now: number,
+): GameState {
+    if (state.phase !== 'bidding') {
+        throw new Error('There is no player up for bid');
+    }
+    const seat = findSeat(state, username);
+    if (!seat) {
+        throw new Error('You are not in this game');
+    }
+    if (state.deadline !== null && now >= state.deadline) {
+        throw new Error('Bidding on this player has closed');
+    }
+    if (!Number.isInteger(amount) || amount < 1) {
+        throw new Error('Bids must be whole dollars, at least $1');
+    }
+    if (state.highBid && amount <= state.highBid.amount) {
+        throw new Error(`Bid must be more than $${state.highBid.amount}`);
+    }
+    if (amount > seat.budget) {
+        throw new Error(`You only have $${seat.budget} left`);
+    }
+    if (seat.team.length >= TEAM_SIZE) {
+        throw new Error('Your team is already full');
+    }
+    if (state.highBid?.username === username) {
+        throw new Error('You already have the high bid');
+    }
+
+    return {
+        ...state,
+        highBid: { username, amount },
+        deadline: now + BID_MS,
+    };
+}
+
+function isFull(seat: Seat): boolean {
+    return seat.team.length >= TEAM_SIZE;
+}
+
+// Adds a player to someone's team and charges them the price they bid
+function giveTo(
+    state: GameState,
+    username: string,
+    playerId: string,
+    price: number,
+): GameState {
+    return {
+        ...state,
+        seats: state.seats.map((seat) =>
+            seat.username === username
+                ? {
+                      ...seat,
+                      team: [...seat.team, playerId],
+                      budget: seat.budget - price,
+                  }
+                : seat,
+        ),
+    };
+}
+
+// Removes next player from the queue
+function takeNext(state: GameState): { playerId: string; state: GameState } {
+    const [next, ...rest] = state.queue;
+    if (!next) {
+        throw new Error('No players left in the queue');
+    }
+    return { playerId: next, state: { ...state, queue: rest } };
+}
+
+function finish(state: GameState): GameState {
+    return {
+        ...state,
+        phase: 'finished',
+        current: null,
+        highBid: null,
+        deadline: null,
+        chooser: null,
+    };
+}
+
+// Decides what happens after a player is assigned/skipped
+function advance(state: GameState, now: number): GameState {
+    const [first, second] = state.seats;
+    if (!first || !second) {
+        throw new Error('The game needs two players');
+    }
+
+    // Both teams full -> game over
+    if (isFull(first) && isFull(second)) {
+        return finish(state);
+    }
+
+    // One team full -> other gets the next players for free
+    if (isFull(first) || isFull(second)) {
+        const open = isFull(first) ? second : first;
+        let next = state;
+        for (let i = open.team.length; i < TEAM_SIZE; i++) {
+            const taken = takeNext(next);
+            next = giveTo(taken.state, open.username, taken.playerId, 0);
+        }
+        return finish(next);
+    }
+
+    // One out of money -> other keeps or gives each player
+    if (first.budget === 0 || second.budget === 0) {
+        const chooser = first.budget === 0 ? second : first;
+        const taken = takeNext(state);
+        return {
+            ...taken.state,
+            phase: 'choosing',
+            current: taken.playerId,
+            chooser: chooser.username,
+            highBid: null,
+            deadline: null,
+        };
+    }
+
+    const fewer = first.team.length <= second.team.length ? first : second;
+
+    // Nobody has bid for a full lap -> hand out the next player to seat with fewer players
+    if (state.skippedInARow > 0 && state.skippedInARow >= state.queue.length) {
+        const taken = takeNext(state);
+        const given = giveTo(taken.state, fewer.username, taken.playerId, 0);
+        return advance({ ...given, skippedInARow: 0 }, now);
+    }
+
+    // Normal -> auction next player
+    return revealNext(state, now);
+}
+
+// Bidding timer runs out
+export function closeLot(state: GameState, now: number): GameState {
+    if (state.phase !== 'bidding' || !state.current) {
+        throw new Error('There is no player up for bidding');
+    }
+
+    if (state.highBid) {
+        const sold = giveTo(
+            state,
+            state.highBid.username,
+            state.current,
+            state.highBid.amount,
+        );
+        return advance(
+            { ...sold, current: null, highBid: null, skippedInARow: 0 },
+            now,
+        );
+    }
+
+    // Nobody bid -> send player to back of the line
+    return advance(
+        {
+            ...state,
+            queue: [...state.queue, state.current],
+            current: null,
+            skippedInARow: state.skippedInARow + 1,
+        },
+        now,
+    );
+}
+
+// Chooser keeps or gives the current player
+export function choose(
+    state: GameState,
+    username: string,
+    keep: boolean,
+    now: number,
+): GameState {
+    if (state.phase !== 'choosing' || !state.current) {
+        throw new Error('There is no player to choose');
+    }
+    if (username !== state.chooser) {
+        throw new Error('It is not your turn to choose');
+    }
+
+    const other = state.seats.find((seat) => seat.username !== username);
+    if (!other) {
+        throw new Error('The game needs two players');
+    }
+
+    const receiver = keep ? username : other.username;
+    const given = giveTo(state, receiver, state.current, 0);
+    return advance({ ...given, current: null, chooser: null }, now);
+}

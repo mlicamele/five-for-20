@@ -4,6 +4,7 @@ import cors from 'cors';
 import authRoutes from './routes/authRoutes.ts';
 import profileRoutes from './routes/profileRoutes.ts';
 import cookieParser from 'cookie-parser';
+import playerRoutes from './routes/playerRoutes.ts';
 // import redisClient from "./config/redis.ts";
 dotenv.config();
 
@@ -25,6 +26,7 @@ app.get('/', (req, res) => {
 
 app.use(authRoutes);
 app.use(profileRoutes);
+app.use(playerRoutes);
 app.listen(PORT, () => {
     // eslint-disable-next-line no-console
     console.log(`Server running on http://localhost:${PORT}`);

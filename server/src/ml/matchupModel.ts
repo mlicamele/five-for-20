@@ -116,7 +116,7 @@ export type GameResult = {
     final: { a: number; b: number };
 };
 
-const MARGIN_SCALE = 7; // Bigger -> more spread out margins (tweak this to liking)
+const MARGIN_SCALE = 5; // Bigger -> more spread out margins (tweak this to liking)
 
 // Random point margin for team A (negative -> B won) chosen so that team A ends up ahead exactly pAWins of the time
 function randomMargin(pAWins: number): number {
@@ -136,7 +136,7 @@ function randomMargin(pAWins: number): number {
 
 // Splits total score into 4 quarters (should be uneven)
 function splitIntoQuarters(total: number): number[] {
-    const weights = [0, 0, 0, 0].map(() => 0.5 + Math.random());
+    const weights = [0, 0, 0, 0].map(() => 0.75 + Math.random() * 0.5);
     let weightSum = 0;
     weights.forEach((w) => {
         weightSum += w;

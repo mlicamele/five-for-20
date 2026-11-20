@@ -3,7 +3,8 @@
         "start": "nodemon --watch src --ext ts,tsx --exec tsx src/index.ts",
         "format": "prettier --write ./src",
         "lint": "eslint ./src",
-        "seed": "tsx ./scripts/seedPlayer.ts"
+        "seed": "tsx ./scripts/seedPlayer.ts",
+        "test:model": "tsx ./scripts/testModel.ts"
     },
     "type": "module",
     "devDependencies": {

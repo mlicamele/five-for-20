@@ -4,7 +4,9 @@
         "format": "prettier --write ./src",
         "lint": "eslint ./src",
         "seed": "tsx ./scripts/seedPlayer.ts",
-        "test:model": "tsx ./scripts/testModel.ts"
+        "test:engine": "tsx --test src/game/engine.test.ts",
+        "test:model": "tsx scripts/testModel.ts",
+        "test": "npm run test:engine && npm run test:model"
     },
     "type": "module",
     "devDependencies": {

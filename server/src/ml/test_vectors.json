@@ -1,0 +1,42 @@
+[
+    {
+        "team_a": ["nba_07", "nba_22", "nba_40", "nba_37", "nba_33"],
+        "team_b": ["nba_61", "nba_30", "nba_36", "nba_08", "nba_45"],
+        "p_a_wins": 0.532752
+    },
+    {
+        "team_a": ["nba_22", "nba_49", "nba_40", "nba_29", "nba_33"],
+        "team_b": ["nba_25", "nba_06", "nba_30", "nba_48", "nba_60"],
+        "p_a_wins": 0.471379
+    },
+    {
+        "team_a": ["mtv_31", "mtv_50", "mtv_39", "mtv_12", "mtv_01"],
+        "team_b": ["mtv_58", "mtv_53", "mtv_64", "mtv_60", "mtv_70"],
+        "p_a_wins": 0.594044
+    },
+    {
+        "team_a": ["pkmn_65", "pkmn_32", "pkmn_44", "pkmn_30", "pkmn_33"],
+        "team_b": ["pkmn_54", "pkmn_22", "pkmn_73", "pkmn_61", "pkmn_79"],
+        "p_a_wins": 0.431263
+    },
+    {
+        "team_a": ["mtv_48", "mtv_20", "mtv_57", "pkmn_49", "mtv_71"],
+        "team_b": ["nba_06", "nba_30", "nba_35", "pkmn_45", "pkmn_42"],
+        "p_a_wins": 0.406977
+    },
+    {
+        "team_a": ["nba_30", "mtv_28", "mtv_02", "pkmn_63", "mtv_47"],
+        "team_b": ["nba_04", "nba_32", "mtv_17", "mtv_76", "pkmn_01"],
+        "p_a_wins": 0.421812
+    },
+    {
+        "team_a": ["mtv_58", "mtv_52", "mtv_55", "mtv_73", "mtv_12"],
+        "team_b": ["mtv_69", "mtv_18", "mtv_04", "mtv_74", "mtv_60"],
+        "p_a_wins": 0.476749
+    },
+    {
+        "team_a": ["nba_73", "nba_42", "nba_16", "nba_23", "nba_49"],
+        "team_b": ["nba_47", "nba_48", "nba_76", "nba_10", "nba_78"],
+        "p_a_wins": 0.665903
+    }
+]

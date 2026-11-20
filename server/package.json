@@ -6,7 +6,8 @@
         "seed": "tsx ./scripts/seedPlayer.ts",
         "test:engine": "tsx --test src/game/engine.test.ts",
         "test:model": "tsx scripts/testModel.ts",
-        "test": "npm run test:engine && npm run test:model"
+        "test:simulate": "tsx scripts/simulateDraft.ts",
+        "test": "npm run test:engine && npm run test:model && npm run test:simulate"
     },
     "type": "module",
     "devDependencies": {

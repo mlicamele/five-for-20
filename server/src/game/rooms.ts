@@ -22,7 +22,7 @@ function newRoomCode(): string {
         const index = Math.floor(Math.random() * CODE_CHARACTERS.length);
         code += CODE_CHARACTERS[index];
     }
-    while (!rooms.has(code)) {
+    while (rooms.has(code)) {
         code = '';
         for (let i = 0; i < 4; i++) {
             const index = Math.floor(Math.random() * CODE_CHARACTERS.length);

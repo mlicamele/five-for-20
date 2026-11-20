@@ -84,6 +84,23 @@ export async function getPlayer(playerId: string): Promise<Player | null> {
     return player;
 }
 
+export async function getPlayersByCategory(
+    category: string,
+): Promise<Player[]> {
+    const categoryKey = `category:${category}`;
+
+    const playerIds = await redisClient.lRange(categoryKey, 0, -1);
+    const players: Player[] = [];
+    for (const pid of playerIds) {
+        const player = await getPlayer(pid);
+        if (!player) {
+            continue;
+        }
+        players.push(player);
+    }
+    return players;
+}
+
 export async function getPlayerIdsByCategory(
     category: string,
 ): Promise<string[]> {

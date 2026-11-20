@@ -31,6 +31,7 @@ app.use(playerRoutes);
 app.use(gameRoutes);
 
 await loadMatchupModel();
+// eslint-disable-next-line no-console
 console.log('Matchup model loaded');
 
 const server = createServer(app);

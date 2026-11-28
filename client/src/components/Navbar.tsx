@@ -1,6 +1,6 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { fetchCurrentUser } from '../util/util';
+import { API_URL, fetchCurrentUser } from '../util/util';
 
 const Navbar = () => {
     const navigate = useNavigate();
@@ -9,21 +9,23 @@ const Navbar = () => {
     const loggedIn = currentUser !== null;
 
     useEffect(() => {
-        fetchCurrentUser().then((user) => setCurrentUser(user?.username ?? null));
+        fetchCurrentUser().then((user) =>
+            setCurrentUser(user?.username ?? null),
+        );
     }, [location.pathname]);
 
     const handleLogout = async () => {
-        await fetch(`${import.meta.env.VITE_API_URL}/logout`, {
-            method: "POST",
-            credentials: "include",
+        await fetch(`${API_URL}/logout`, {
+            method: 'POST',
+            credentials: 'include',
         });
 
         setCurrentUser(null);
 
-        if (location.pathname === "/") {
+        if (location.pathname === '/') {
             window.location.reload();
         } else {
-            navigate("/");
+            navigate('/');
         }
     };
 
@@ -63,6 +65,12 @@ const Navbar = () => {
                         Logged in as: {currentUser}
                     </span>
                     <span className="mx-8 border-l border-white h-10 inline-block align-middle"></span>
+                    <Link
+                        to="/history"
+                        className="text-white font-semibold hover:bg-blue-700 px-3 py-2 rounded transition"
+                    >
+                        History
+                    </Link>
                     <Link
                         to="/profile"
                         className="text-white font-semibold hover:bg-blue-700 px-3 py-2 rounded transition"

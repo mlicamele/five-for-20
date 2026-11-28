@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { API_URL } from '../util/util';
 
 const Profile = () => {
     const [profile, setProfile] = useState({
@@ -22,15 +23,10 @@ const Profile = () => {
         setForm({ ...form, [e.target.name]: e.target.value });
     };
 
-    // TODO: Initially load profile
-    // - Sends a GET request to /profile with the current user's JWT token
-    // - On success, populate the profile state and form state with the returned data
-    // - On failure, set an appropriate error message
-    // This effect only runs once when the component mounts.
     useEffect(() => {
         const fetchProfile = async () => {
             try {
-                const res = await fetch(`${import.meta.env.VITE_API_URL}/profile`, {
+                const res = await fetch(`${API_URL}/profile`, {
                     credentials: 'include',
                 });
 
@@ -62,15 +58,11 @@ const Profile = () => {
         fetchProfile();
     }, []);
 
-    // TODO: Handle profile update
-    // - Sends a PATCH request to /profile with the updated profile data and JWT token
-    // - On success, update the profile state, show a success message, and exit edit mode
-    // - On failure, show an appropriate error message
     const handleUpdate = async () => {
         setError('');
         setSuccess('');
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/profile`, {
+            const res = await fetch(`${API_URL}/profile`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',

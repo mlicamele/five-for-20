@@ -4,6 +4,7 @@ import type { GameState } from './type.ts';
 import {
     BID_MS,
     FIRST_BID_MS,
+    POOL_SIZE,
     choose,
     closeLot,
     createGame,
@@ -41,7 +42,7 @@ test('Second player joining starts auction', () => {
     assert.equal(game.phase, 'bidding');
     assert.equal(game.seats.length, 2);
     assert.ok(game.current);
-    assert.equal(game.queue.length, IDS.length - 1);
+    assert.equal(game.queue.length, POOL_SIZE - 1); 
     assert.equal(game.deadline, FIRST_BID_MS);
 });
 

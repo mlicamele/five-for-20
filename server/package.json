@@ -1,5 +1,6 @@
 {
     "scripts": {
+        "start:prod": "tsx src/index.ts",
         "start": "nodemon --watch src --ext ts,tsx --exec tsx src/index.ts",
         "format": "prettier --write ./src",
         "lint": "eslint ./src",

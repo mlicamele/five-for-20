@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '../util/util';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -11,19 +12,13 @@ const Login = () => {
         setForm({ ...form, [e.target.name]: e.target.value });
     };
 
-    // TODO: Handle form submission for login
-    // - Send POST request to /login with form data
-    // - On success, store JWT token and currentUser in separate cookies and redirect to home.
-    // - Cookies should be set with the following options: { path: '/', secure: true, sameSite: 'strict' }, with an expiration of 1 day.
-    // - On failure, display error message
-    // You may elect to have a 1 second timeout delay before navigation for a better user experience.
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError('');
         setSuccess('');
 
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
+            const res = await fetch(`${API_URL}/login`, {
                 method: 'POST',
                 credentials: 'include',
                 headers: {
@@ -38,7 +33,7 @@ const Login = () => {
                 setError(data.error || 'Login failed');
                 return;
             }
-            
+
             setSuccess('Login successful! Redirecting...');
 
             setTimeout(() => {

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '../util/util';
 
 const Register = () => {
     const navigate = useNavigate();
@@ -12,11 +13,6 @@ const Register = () => {
         setForm({ ...form, [e.target.name]: e.target.value });
     };
 
-    // TODO: Handle registration form submission
-    // - Send POST request to /register endpoint with form data
-    // - On success, show success message and redirect to login page after a short delay
-    // - On failure, show error message
-    // You may elect to have a 1 second timeout delay before navigation for a better user experience.
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError('');
@@ -24,7 +20,7 @@ const Register = () => {
         setLoading(true);
 
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/register`, {
+            const res = await fetch(`${API_URL}/register`, {
                 method: 'POST',
                 credentials: 'include',
                 headers: {

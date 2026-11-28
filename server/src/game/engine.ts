@@ -2,6 +2,7 @@ import type { GameState, Seat } from './type.ts';
 
 export const STARTING_BUDGET = 20;
 export const TEAM_SIZE = 5;
+export const POOL_SIZE = TEAM_SIZE * 2;
 
 // How long players have to bid, in ms (making them env vars lets the test script speed things up)
 export const FIRST_BID_MS = Number(process.env.FIRST_BID_MS) || 10000;
@@ -29,7 +30,7 @@ export function createGame(
         category,
         phase: 'waiting',
         seats: [newSeat(host)],
-        queue: shuffle(playerIds),
+        queue: shuffle(playerIds).slice(0, POOL_SIZE),
         current: null,
         highBid: null,
         deadline: null,

@@ -1,0 +1,415 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import type { Socket } from 'socket.io-client';
+import { motion } from 'motion/react';
+import { createSocket } from '../util/socket';
+import { categoryLabel, fetchCurrentUser } from '../util/util';
+import { usePlayers } from '../util/usePlayers';
+import type { GameState, Player, Seat } from '../util/types';
+import PlayerCard from '../components/PlayerCard';
+import GameResultView from '../components/GameResultView';
+
+const TEAM_SIZE = 5;
+const BID_STEPS = [1, 2, 5];
+
+type DraftRoomProps = {
+    mode: 'create' | 'join';
+};
+
+type TeamPanelProps = {
+    seat: Seat;
+    isMe: boolean;
+    hasHighBid: boolean;
+    players: Record<string, Player>;
+};
+
+const TeamPanel = ({ seat, isMe, hasHighBid, players }: TeamPanelProps) => {
+    const emptySlots = TEAM_SIZE - seat.team.length;
+
+    return (
+        <div
+            className={`bg-white p-4 rounded shadow-md border-2 ${hasHighBid ? 'border-green-500' : 'border-transparent'}`}
+        >
+            <div className="flex justify-between items-center mb-3">
+                <h2 className="text-xl font-bold">
+                    {seat.username}
+                    {isMe && (
+                        <span className="text-sm text-gray-500"> (you)</span>
+                    )}
+                </h2>
+                <span className="text-lg font-semibold text-green-600">
+                    ${seat.budget}
+                </span>
+            </div>
+            <div className="space-y-2">
+                {seat.team.map((id) => (
+                    <motion.div
+                        key={id}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                    >
+                        <PlayerCard
+                            id={id}
+                            player={players[id]}
+                            variant="compact"
+                        />
+                    </motion.div>
+                ))}
+                {Array.from({ length: emptySlots }, (_, i) => (
+                    <div
+                        key={`empty-${i}`}
+                        className="p-2 border-2 border-dashed rounded text-gray-400 text-center"
+                    >
+                        Empty slot
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+};
+
+const DraftRoom = ({ mode }: DraftRoomProps) => {
+    const { value = '' } = useParams();
+    const socketRef = useRef<Socket | null>(null);
+    const [state, setState] = useState<GameState | null>(null);
+    const [me, setMe] = useState<string | null>(null);
+    const [error, setError] = useState('');
+    const [customBid, setCustomBid] = useState('');
+    const [now, setNow] = useState(() => Date.now());
+    const players = usePlayers(
+        state
+            ? [state.current ?? '', ...state.seats.flatMap((seat) => seat.team)]
+            : [],
+    );
+
+    useEffect(() => {
+        fetchCurrentUser().then((user) => setMe(user?.username ?? null));
+    }, []);
+
+    useEffect(() => {
+        const socket = createSocket();
+        socketRef.current = socket;
+
+        socket.on('room:state', (newState: GameState) => {
+            setState(newState);
+            setError('');
+        });
+        socket.on('room:error', (data: { message: string }) => {
+            setError(data.message);
+        });
+        socket.on('connect_error', (err) => {
+            setError(
+                err.message === 'Unauthorized'
+                    ? 'You need to be logged in to play'
+                    : 'Could not connect to server',
+            );
+        });
+
+        socket.once('connect', () => {
+            if (mode === 'create') {
+                socket.emit('room:create', { category: value });
+            } else {
+                socket.emit('room:join', { code: value });
+            }
+        });
+
+        socket.connect();
+
+        return () => {
+            socket.disconnect();
+            socketRef.current = null;
+        };
+    }, [mode, value]);
+
+    useEffect(() => {
+        const interval = setInterval(() => setNow(Date.now()), 100);
+        return () => clearInterval(interval);
+    }, []);
+
+    const placeBid = (amount: number) => {
+        socketRef.current?.emit('bid', { amount });
+    };
+
+    const handleCustomBid = (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        placeBid(Number(customBid));
+        setCustomBid('');
+    };
+
+    const choose = (keep: boolean) => {
+        socketRef.current?.emit('choose', { keep });
+    };
+
+    if (!state) {
+        return (
+            <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
+                <div className="bg-white p-6 rounded shadow-md w-96 text-center">
+                    {error ? (
+                        <>
+                            <div className="text-red-500 mb-4">{error}</div>
+                            <Link
+                                to="/"
+                                className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
+                            >
+                                Back to Home
+                            </Link>
+                        </>
+                    ) : (
+                        <div className="text-gray-500">
+                            Connecting to room...
+                        </div>
+                    )}
+                </div>
+            </div>
+        );
+    }
+
+    const [seatA, seatB] = state.seats;
+    if (state.result && seatA && seatB) {
+        return (
+            <div className="min-h-screen bg-gray-100 p-6">
+                <div className="max-w-5xl mx-auto">
+                    {error && (
+                        <div className="bg-red-100 text-red-600 p-2 rounded mb-4">
+                            {error}
+                        </div>
+                    )}
+                    <GameResultView
+                        result={{
+                            category: state.category,
+                            playerA: seatA.username,
+                            playerB: seatB.username,
+                            teamA: seatA.team,
+                            teamB: seatB.team,
+                            moneyLeftA: seatA.budget,
+                            moneyLeftB: seatB.budget,
+                            winner: state.result.game.winner,
+                            quarters: state.result.game.quarters,
+                        }}
+                        players={players}
+                        me={me}
+                    />
+                </div>
+            </div>
+        );
+    }
+
+    const mySeat = state.seats.find((seat) => seat.username === me);
+    const highAmount = state.highBid?.amount ?? 0;
+    const secondsLeft =
+        state.deadline !== null
+            ? Math.max(0, (state.deadline - now) / 1000)
+            : 0;
+    const iHaveHighBid = state.highBid?.username === me;
+    const canBid =
+        state.phase === 'bidding' &&
+        mySeat !== undefined &&
+        mySeat.team.length < TEAM_SIZE &&
+        !iHaveHighBid &&
+        secondsLeft > 0;
+
+    return (
+        <div className="min-h-screen bg-gray-100 p-6">
+            <div className="max-w-5xl mx-auto">
+                <div className="flex justify-between items-center mb-4">
+                    <div>
+                        <span className="text-gray-500">Room code: </span>
+                        <span className="text-2xl font-mono font-bold">
+                            {state.code}
+                        </span>
+                    </div>
+                    <div className="text-gray-500">
+                        {categoryLabel(state.category)} · {state.queue.length}{' '}
+                        players left in queue
+                    </div>
+                </div>
+
+                {error && (
+                    <div className="bg-red-100 text-red-600 p-2 rounded mb-4">
+                        {error}
+                    </div>
+                )}
+
+                <div className="grid grid-cols-3 gap-6">
+                    {state.seats[0] && (
+                        <TeamPanel
+                            seat={state.seats[0]}
+                            isMe={state.seats[0].username === me}
+                            hasHighBid={
+                                state.highBid?.username ===
+                                state.seats[0].username
+                            }
+                            players={players}
+                        />
+                    )}
+
+                    <div className="space-y-4">
+                        {state.phase === 'waiting' && (
+                            <div className="bg-white p-6 rounded shadow-md text-center">
+                                <h2 className="text-xl font-bold mb-2">
+                                    Waiting for an opponent
+                                </h2>
+                                <p className="text-gray-700">
+                                    Share the code{' '}
+                                    <span className="font-mono font-bold">
+                                        {state.code}
+                                    </span>{' '}
+                                    with a friend. The draft starts as soon as
+                                    they join.
+                                </p>
+                            </div>
+                        )}
+
+                        {state.current && (
+                            <motion.div
+                                key={state.current}
+                                initial={{ opacity: 0, y: 30 }}
+                                animate={{ opacity: 1, y: 0 }}
+                            >
+                                <PlayerCard
+                                    id={state.current}
+                                    player={players[state.current]}
+                                />
+                            </motion.div>
+                        )}
+
+                        {state.phase === 'bidding' && (
+                            <div className="bg-white p-4 rounded shadow-md">
+                                <div className="flex justify-between items-center mb-3">
+                                    <div>
+                                        {state.highBid ? (
+                                            <>
+                                                <span className="font-semibold">
+                                                    {state.highBid.username}
+                                                </span>{' '}
+                                                bid ${state.highBid.amount}
+                                            </>
+                                        ) : (
+                                            <span className="text-gray-500">
+                                                No bids yet
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div
+                                        className={`text-2xl font-bold ${secondsLeft <= 3 ? 'text-red-500' : 'text-gray-700'}`}
+                                    >
+                                        {secondsLeft.toFixed(1)}s
+                                    </div>
+                                </div>
+                                <div className="grid grid-cols-3 gap-2 mb-2">
+                                    {BID_STEPS.map((step) => {
+                                        const amount = highAmount + step;
+                                        const disabled =
+                                            !canBid ||
+                                            amount > (mySeat?.budget ?? 0);
+                                        return (
+                                            <button
+                                                key={step}
+                                                className={`bg-blue-500 text-white font-semibold p-2 rounded transition ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600 cursor-pointer'}`}
+                                                disabled={disabled}
+                                                onClick={() => placeBid(amount)}
+                                            >
+                                                ${amount}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                                <form
+                                    className="flex space-x-2"
+                                    onSubmit={handleCustomBid}
+                                >
+                                    <input
+                                        className="flex-1 p-2 border rounded"
+                                        type="number"
+                                        min={highAmount + 1}
+                                        max={mySeat?.budget ?? 0}
+                                        placeholder="Custom bid"
+                                        value={customBid}
+                                        onChange={(e) =>
+                                            setCustomBid(e.target.value)
+                                        }
+                                        disabled={!canBid}
+                                        required
+                                    />
+                                    <button
+                                        className={`bg-green-500 text-white font-semibold px-4 rounded transition ${!canBid ? 'opacity-50 cursor-not-allowed' : 'hover:bg-green-600 cursor-pointer'}`}
+                                        type="submit"
+                                        disabled={!canBid}
+                                    >
+                                        Bid
+                                    </button>
+                                </form>
+                                {iHaveHighBid && (
+                                    <div className="text-green-600 mt-2 text-sm">
+                                        You have the high bid
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {state.phase === 'choosing' && (
+                            <div className="bg-white p-4 rounded shadow-md text-center">
+                                {state.chooser === me ? (
+                                    <>
+                                        <p className="mb-3 text-gray-700">
+                                            Your opponent is out of money. Keep
+                                            this player or give them away?
+                                        </p>
+                                        <div className="flex justify-center space-x-2">
+                                            <button
+                                                className="bg-green-500 hover:bg-green-600 text-white font-semibold px-6 py-2 rounded transition cursor-pointer"
+                                                onClick={() => choose(true)}
+                                            >
+                                                Keep
+                                            </button>
+                                            <button
+                                                className="bg-gray-400 hover:bg-gray-500 text-white font-semibold px-6 py-2 rounded transition cursor-pointer"
+                                                onClick={() => choose(false)}
+                                            >
+                                                Give
+                                            </button>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <p className="text-gray-700">
+                                        {state.chooser} is deciding whether to
+                                        keep or give this player...
+                                    </p>
+                                )}
+                            </div>
+                        )}
+
+                        {state.phase === 'finished' && (
+                            <div className="bg-white p-6 rounded shadow-md text-center">
+                                <h2 className="text-xl font-bold mb-2">
+                                    Teams are set!
+                                </h2>
+                                <p className="text-gray-500">
+                                    Simulating the game...
+                                </p>
+                            </div>
+                        )}
+                    </div>
+
+                    {state.seats[1] ? (
+                        <TeamPanel
+                            seat={state.seats[1]}
+                            isMe={state.seats[1].username === me}
+                            hasHighBid={
+                                state.highBid?.username ===
+                                state.seats[1].username
+                            }
+                            players={players}
+                        />
+                    ) : (
+                        <div className="bg-white p-4 rounded shadow-md border-2 border-dashed text-gray-400 flex items-center justify-center">
+                            Waiting for opponent...
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default DraftRoom;

@@ -8,6 +8,7 @@ import {
     useTransform,
 } from 'motion/react';
 import { categoryLabel } from '../util/util';
+import { sortTeamIds } from '../util/sortTeam';
 import type { Player, Quarter } from '../util/types';
 import PlayerCard from './PlayerCard';
 
@@ -78,7 +79,7 @@ const TeamColumn = ({
             <span className="text-sm text-gray-500">${moneyLeft} left</span>
         </div>
         <div className="space-y-2">
-            {team.map((id, i) => (
+            {sortTeamIds(team, players).map((id, i) => (
                 <motion.div
                     key={id}
                     initial={{ opacity: 0, y: 20 }}

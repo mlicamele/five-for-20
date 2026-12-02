@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { createSocket } from '../util/socket';
 import { categoryLabel, fetchCurrentUser } from '../util/util';
 import { usePlayers } from '../util/usePlayers';
+import { sortTeamIds } from '../util/sortTeam';
 import type { GameState, Player, Seat } from '../util/types';
 import PlayerCard from '../components/PlayerCard';
 import GameResultView from '../components/GameResultView';
@@ -42,7 +43,7 @@ const TeamPanel = ({ seat, isMe, hasHighBid, players }: TeamPanelProps) => {
                 </span>
             </div>
             <div className="space-y-2">
-                {seat.team.map((id) => (
+                {sortTeamIds(seat.team, players).map((id) => (
                     <motion.div
                         key={id}
                         initial={{ opacity: 0, scale: 0.8 }}

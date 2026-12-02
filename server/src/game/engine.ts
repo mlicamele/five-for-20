@@ -7,6 +7,7 @@ export const POOL_SIZE = TEAM_SIZE * 2;
 // How long players have to bid, in ms (making them env vars lets the test script speed things up)
 export const FIRST_BID_MS = Number(process.env.FIRST_BID_MS) || 10000;
 export const BID_MS = Number(process.env.BID_MS) || 6000;
+export const CHOOSE_MS = Number(process.env.CHOOSE_MS) || 10000;
 
 function shuffle(ids: string[]): string[] {
     return ids
@@ -208,7 +209,7 @@ function advance(state: GameState, now: number): GameState {
             current: taken.playerId,
             chooser: chooser.username,
             highBid: null,
-            deadline: null,
+            deadline: now + CHOOSE_MS,
         };
     }
 
@@ -261,6 +262,14 @@ export function closeLot(state: GameState, now: number): GameState {
         },
         now,
     );
+}
+
+// Choose timer runs out -> award randomly
+export function closeChoice(state: GameState, now: number): GameState {
+    if (state.phase !== 'choosing' || !state.chooser) {
+        throw new Error('There is no choice to close');
+    }
+    return choose(state, state.chooser, Math.random() < 0.5, now);
 }
 
 // Chooser keeps or gives the current player

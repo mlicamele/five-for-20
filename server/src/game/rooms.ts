@@ -2,6 +2,7 @@ import type { GameState } from './type.ts';
 import {
     createGame,
     choose,
+    closeChoice,
     closeLot,
     joinGame,
     placeBid,
@@ -75,11 +76,17 @@ function resetTimer(code: string): void {
         clearTimeout(room.timer);
         room.timer = null;
     }
-    if (room.state.phase === 'bidding' && room.state.deadline !== null) {
+    const action =
+        room.state.phase === 'bidding'
+            ? closeLot
+            : room.state.phase === 'choosing'
+              ? closeChoice
+              : null;
+    if (action && room.state.deadline !== null) {
         const delay = Math.max(0, room.state.deadline - Date.now());
         room.timer = setTimeout(() => {
             try {
-                updateRoom(code, (state, now) => closeLot(state, now));
+                updateRoom(code, action);
             } catch {
                 // Room changed or closed before the timer fired
             }

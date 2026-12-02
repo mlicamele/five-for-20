@@ -394,6 +394,11 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
 
                         {state.phase === 'choosing' && (
                             <div className="bg-white p-4 rounded shadow-md text-center">
+                                <div
+                                    className={`text-2xl font-bold mb-2 ${secondsLeft <= 3 ? 'text-red-500' : 'text-gray-700'}`}
+                                >
+                                    {secondsLeft.toFixed(1)}s
+                                </div>
                                 {state.chooser === me ? (
                                     <>
                                         <p className="mb-3 text-gray-700">

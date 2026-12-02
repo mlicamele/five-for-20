@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import type { GameState } from './type.ts';
 import {
     BID_MS,
+    CHOOSE_MS,
     FIRST_BID_MS,
     POOL_SIZE,
     choose,
+    closeChoice,
     closeLot,
     createGame,
     joinGame,
@@ -173,14 +175,13 @@ test('Spending your last dollar starts the choosing phase', () => {
     assert.equal(game.phase, 'choosing');
     assert.equal(game.chooser, 'MJ');
     assert.equal(game.current, 'p1');
-    assert.equal(game.deadline, null);
+    assert.equal(game.deadline, 100 + CHOOSE_MS);
 });
 
 function choosingGame(): GameState {
     return gameWith({
         phase: 'choosing',
         chooser: 'MJ',
-        deadline: null,
         seats: [
             { username: 'Lebron', budget: 0, team: ['x1'] },
             { username: 'MJ', budget: 12, team: ['y1', 'y2', 'y3'] },
@@ -200,6 +201,16 @@ test('Keep adds the player to the chooser, while give sends it to the opponent',
 
 test('Only the chooser can choose', () => {
     assert.throws(() => choose(choosingGame(), 'Lebron', true, 0));
+});
+
+test('Choose timer closes by randomly awarding the player', () => {
+    const result = closeChoice(choosingGame(), 100);
+    const lebronHas = result.seats[0]?.team.includes('p0');
+    const mjHas = result.seats[1]?.team.includes('p0');
+    assert.ok(lebronHas !== mjHas, 'p0 should land on exactly one team');
+    assert.equal(result.phase, 'choosing');
+    assert.equal(result.current, 'p1');
+    assert.equal(result.deadline, 100 + CHOOSE_MS);
 });
 
 test('Once the chooser is full, the rest go to the player with no money', () => {

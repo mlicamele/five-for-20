@@ -6,6 +6,7 @@ import { createSocket } from '../util/socket';
 import { categoryLabel, fetchCurrentUser } from '../util/util';
 import { usePlayers } from '../util/usePlayers';
 import { sortTeamIds } from '../util/sortTeam';
+import { useSlowFlag } from '../util/useSlowFlag';
 import type { GameState, Player, Seat } from '../util/types';
 import PlayerCard from '../components/PlayerCard';
 import GameResultView from '../components/GameResultView';
@@ -137,6 +138,8 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
         return () => clearTimeout(timer);
     }, [highBidAmount, currentPlayerId]);
 
+    const slowConnect = useSlowFlag(!state && !error);
+
     const start = () => {
         socketRef.current?.emit('room:start');
     };
@@ -170,9 +173,17 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                             </Link>
                         </>
                     ) : (
-                        <div className="text-gray-500">
-                            Connecting to room...
-                        </div>
+                        <>
+                            <div className="text-gray-500">
+                                Connecting to room...
+                            </div>
+                            {slowConnect && (
+                                <div className="text-gray-400 text-sm mt-2">
+                                    The server may be waking up — this can take
+                                    ~30 seconds.
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
             </div>

@@ -74,12 +74,20 @@ export async function register(
         return;
     }
 
-    if (
-        !isValidUsername(username) ||
-        !isValidPassword(password) ||
-        !isValidEmail(email)
-    ) {
-        res.status(400).json({ error: 'Invalid username, password, or email' });
+    if (!isValidUsername(username)) {
+        res.status(400).json({
+            error: 'Username must be 3-20 characters, letters and digits only',
+        });
+        return;
+    }
+    if (!isValidPassword(password)) {
+        res.status(400).json({
+            error: 'Password must be at least 8 characters and include a letter and a digit',
+        });
+        return;
+    }
+    if (!isValidEmail(email)) {
+        res.status(400).json({ error: 'Email is not a valid address' });
         return;
     }
 

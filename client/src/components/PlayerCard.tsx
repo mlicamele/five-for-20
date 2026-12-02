@@ -78,6 +78,10 @@ const PlayerCard = ({ player, id, variant = 'full' }: PlayerCardProps) => {
                 {player.role} · {player.franchise}
             </div>
             <p className="text-gray-700">{player.description}</p>
+            <p className="text-gray-700 mt-2">
+                <span className="font-semibold">Playstyle:</span>{' '}
+                {player.basketball_traits}
+            </p>
         </div>
     );
 };

@@ -1,5 +1,14 @@
 import type { GameState } from './type.ts';
-import { createGame, choose, closeLot, joinGame, placeBid } from './engine.ts';
+import {
+    createGame,
+    choose,
+    closeAward,
+    closeChoice,
+    closeLot,
+    joinGame,
+    placeBid,
+    startGame,
+} from './engine.ts';
 import { getPlayerIdsByCategory } from '../services/playerService.ts';
 import { createId } from '@paralleldrive/cuid2';
 import { predictWinProbability, simulateGame } from '../ml/matchupModel.ts';
@@ -68,11 +77,19 @@ function resetTimer(code: string): void {
         clearTimeout(room.timer);
         room.timer = null;
     }
-    if (room.state.phase === 'bidding' && room.state.deadline !== null) {
+    const action =
+        room.state.phase === 'bidding'
+            ? closeLot
+            : room.state.phase === 'choosing'
+              ? closeChoice
+              : room.state.phase === 'awarding'
+                ? closeAward
+                : null;
+    if (action && room.state.deadline !== null) {
         const delay = Math.max(0, room.state.deadline - Date.now());
         room.timer = setTimeout(() => {
             try {
-                updateRoom(code, (state, now) => closeLot(state, now));
+                updateRoom(code, action);
             } catch {
                 // Room changed or closed before the timer fired
             }
@@ -100,7 +117,11 @@ function updateRoom(
 }
 
 export function joinRoom(code: string, username: string): GameState {
-    return updateRoom(code, (state, now) => joinGame(state, username, now));
+    return updateRoom(code, (state) => joinGame(state, username));
+}
+
+export function startInRoom(code: string, username: string): GameState {
+    return updateRoom(code, (state, now) => startGame(state, username, now));
 }
 
 export function bidInRoom(
@@ -135,7 +156,10 @@ async function finishGame(code: string): Promise<void> {
     }
 
     try {
-        const pAWins = await predictWinProbability(seatA.team, seatB.team);
+        const [pAWins] = await Promise.all([
+            predictWinProbability(seatA.team, seatB.team),
+            new Promise<void>((resolve) => setTimeout(resolve, 1000)),
+        ]);
         const game = simulateGame(pAWins);
         const gameId = createId();
 

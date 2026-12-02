@@ -5,6 +5,8 @@ import { motion } from 'motion/react';
 import { createSocket } from '../util/socket';
 import { categoryLabel, fetchCurrentUser } from '../util/util';
 import { usePlayers } from '../util/usePlayers';
+import { sortTeamIds } from '../util/sortTeam';
+import { useSlowFlag } from '../util/useSlowFlag';
 import type { GameState, Player, Seat } from '../util/types';
 import PlayerCard from '../components/PlayerCard';
 import GameResultView from '../components/GameResultView';
@@ -42,7 +44,7 @@ const TeamPanel = ({ seat, isMe, hasHighBid, players }: TeamPanelProps) => {
                 </span>
             </div>
             <div className="space-y-2">
-                {seat.team.map((id) => (
+                {sortTeamIds(seat.team, players).map((id) => (
                     <motion.div
                         key={id}
                         initial={{ opacity: 0, scale: 0.8 }}
@@ -76,6 +78,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
     const [error, setError] = useState('');
     const [customBid, setCustomBid] = useState('');
     const [now, setNow] = useState(() => Date.now());
+    const [frozen, setFrozen] = useState(false);
     const players = usePlayers(
         state
             ? [state.current ?? '', ...state.seats.flatMap((seat) => seat.team)]
@@ -126,6 +129,21 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
         return () => clearInterval(interval);
     }, []);
 
+    const highBidAmount = state?.highBid?.amount;
+    const currentPlayerId = state?.current;
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setFrozen(true);
+        const timer = setTimeout(() => setFrozen(false), 500);
+        return () => clearTimeout(timer);
+    }, [highBidAmount, currentPlayerId]);
+
+    const slowConnect = useSlowFlag(!state && !error);
+
+    const start = () => {
+        socketRef.current?.emit('room:start');
+    };
+
     const placeBid = (amount: number) => {
         socketRef.current?.emit('bid', { amount });
     };
@@ -155,9 +173,17 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                             </Link>
                         </>
                     ) : (
-                        <div className="text-gray-500">
-                            Connecting to room...
-                        </div>
+                        <>
+                            <div className="text-gray-500">
+                                Connecting to room...
+                            </div>
+                            {slowConnect && (
+                                <div className="text-gray-400 text-sm mt-2">
+                                    The server may be waking up — this can take
+                                    ~30 seconds.
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
             </div>
@@ -246,17 +272,47 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                     <div className="space-y-4">
                         {state.phase === 'waiting' && (
                             <div className="bg-white p-6 rounded shadow-md text-center">
-                                <h2 className="text-xl font-bold mb-2">
-                                    Waiting for an opponent
-                                </h2>
-                                <p className="text-gray-700">
-                                    Share the code{' '}
-                                    <span className="font-mono font-bold">
-                                        {state.code}
-                                    </span>{' '}
-                                    with a friend. The draft starts as soon as
-                                    they join.
-                                </p>
+                                {state.seats.length < 2 ? (
+                                    <>
+                                        <h2 className="text-xl font-bold mb-2">
+                                            Waiting for an opponent
+                                        </h2>
+                                        <p className="text-gray-700">
+                                            Share the code{' '}
+                                            <span className="font-mono font-bold">
+                                                {state.code}
+                                            </span>{' '}
+                                            with a friend.
+                                        </p>
+                                    </>
+                                ) : state.seats[0]?.username === me ? (
+                                    <>
+                                        <h2 className="text-xl font-bold mb-2">
+                                            Ready to start
+                                        </h2>
+                                        <p className="text-gray-700 mb-3">
+                                            Your opponent is in. Click to begin
+                                            the draft.
+                                        </p>
+                                        <button
+                                            className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-2 rounded transition cursor-pointer"
+                                            onClick={start}
+                                        >
+                                            Start Game
+                                        </button>
+                                    </>
+                                ) : (
+                                    <>
+                                        <h2 className="text-xl font-bold mb-2">
+                                            Waiting for{' '}
+                                            {state.seats[0]?.username} to start
+                                        </h2>
+                                        <p className="text-gray-700">
+                                            The host will begin the draft any
+                                            moment.
+                                        </p>
+                                    </>
+                                )}
                             </div>
                         )}
 
@@ -301,11 +357,12 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         const amount = highAmount + step;
                                         const disabled =
                                             !canBid ||
-                                            amount > (mySeat?.budget ?? 0);
+                                            amount > (mySeat?.budget ?? 0) ||
+                                            frozen;
                                         return (
                                             <button
                                                 key={step}
-                                                className={`bg-blue-500 text-white font-semibold p-2 rounded transition ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600 cursor-pointer'}`}
+                                                className={`bg-blue-500 text-white font-semibold p-2 rounded transition ${disabled ? 'opacity-50' : 'hover:bg-blue-600 cursor-pointer'}`}
                                                 disabled={disabled}
                                                 onClick={() => placeBid(amount)}
                                             >
@@ -332,9 +389,9 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         required
                                     />
                                     <button
-                                        className={`bg-green-500 text-white font-semibold px-4 rounded transition ${!canBid ? 'opacity-50 cursor-not-allowed' : 'hover:bg-green-600 cursor-pointer'}`}
+                                        className={`bg-green-500 text-white font-semibold px-4 rounded transition ${!canBid || frozen ? 'opacity-50' : 'hover:bg-green-600 cursor-pointer'}`}
                                         type="submit"
-                                        disabled={!canBid}
+                                        disabled={!canBid || frozen}
                                     >
                                         Bid
                                     </button>
@@ -349,6 +406,11 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
 
                         {state.phase === 'choosing' && (
                             <div className="bg-white p-4 rounded shadow-md text-center">
+                                <div
+                                    className={`text-2xl font-bold mb-2 ${secondsLeft <= 3 ? 'text-red-500' : 'text-gray-700'}`}
+                                >
+                                    {secondsLeft.toFixed(1)}s
+                                </div>
                                 {state.chooser === me ? (
                                     <>
                                         <p className="mb-3 text-gray-700">
@@ -376,6 +438,18 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         keep or give this player...
                                     </p>
                                 )}
+                            </div>
+                        )}
+
+                        {state.phase === 'awarding' && (
+                            <div className="bg-white p-4 rounded shadow-md text-center">
+                                <h2 className="text-xl font-bold">
+                                    {state.seats.some(
+                                        (s) => s.team.length >= TEAM_SIZE,
+                                    )
+                                        ? `Awarded to ${state.chooser}`
+                                        : `No bids — awarded to ${state.chooser}`}
+                                </h2>
                             </div>
                         )}
 

@@ -20,7 +20,8 @@ export type Player = {
     basketball_traits: string;
 };
 
-export type Phase = 'waiting' | 'bidding' | 'choosing' | 'finished';
+export type Phase =
+    'waiting' | 'bidding' | 'choosing' | 'awarding' | 'finished';
 
 export type Seat = {
     username: string;

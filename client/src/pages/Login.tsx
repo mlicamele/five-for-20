@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../util/util';
+import { useSlowFlag } from '../util/useSlowFlag';
 
 const Login = () => {
     const navigate = useNavigate();
     const [form, setForm] = useState({ username: '', password: '' });
     const [success, setSuccess] = useState('');
     const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+    const slow = useSlowFlag(loading);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -16,6 +19,7 @@ const Login = () => {
         e.preventDefault();
         setError('');
         setSuccess('');
+        setLoading(true);
 
         try {
             const res = await fetch(`${API_URL}/login`, {
@@ -31,6 +35,7 @@ const Login = () => {
 
             if (!res.ok) {
                 setError(data.error || 'Login failed');
+                setLoading(false);
                 return;
             }
 
@@ -41,6 +46,7 @@ const Login = () => {
             }, 1000);
         } catch (err) {
             setError((err as Error).message || 'Could not connect to server');
+            setLoading(false);
         }
     };
 
@@ -78,6 +84,11 @@ const Login = () => {
                 {error && <div className="text-red-500 mt-2">{error}</div>}
                 {success && (
                     <div className="text-green-500 mt-2">{success}</div>
+                )}
+                {slow && !success && !error && (
+                    <div className="text-gray-500 text-sm mt-2">
+                        The server may be waking up — this can take ~30 seconds.
+                    </div>
                 )}
             </form>
         </div>

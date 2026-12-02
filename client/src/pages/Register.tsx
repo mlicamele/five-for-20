@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../util/util';
+import { useSlowFlag } from '../util/useSlowFlag';
 
 const Register = () => {
     const navigate = useNavigate();
@@ -8,6 +9,7 @@ const Register = () => {
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
     const [loading, setLoading] = useState(false);
+    const slow = useSlowFlag(loading);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -83,7 +85,7 @@ const Register = () => {
                     required
                 />
                 <button
-                    className={`w-full bg-blue-500 text-white p-2 rounded mt-2 transition hover:bg-blue-600 cursor-pointer ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    className={`w-full bg-blue-500 text-white p-2 rounded mt-2 transition hover:bg-blue-600 cursor-pointer ${loading ? 'opacity-50' : ''}`}
                     type="submit"
                     disabled={loading}
                 >
@@ -92,6 +94,11 @@ const Register = () => {
                 {error && <div className="text-red-500 mt-2">{error}</div>}
                 {success && (
                     <div className="text-green-500 mt-2">{success}</div>
+                )}
+                {slow && !success && !error && (
+                    <div className="text-gray-500 text-sm mt-2">
+                        The server may be waking up — this can take ~30 seconds.
+                    </div>
                 )}
             </form>
         </div>

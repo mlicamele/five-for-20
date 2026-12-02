@@ -7,6 +7,8 @@ export const POOL_SIZE = TEAM_SIZE * 2;
 // How long players have to bid, in ms (making them env vars lets the test script speed things up)
 export const FIRST_BID_MS = Number(process.env.FIRST_BID_MS) || 10000;
 export const BID_MS = Number(process.env.BID_MS) || 6000;
+export const CHOOSE_MS = Number(process.env.CHOOSE_MS) || 10000;
+export const AWARD_MS = Number(process.env.AWARD_MS) || 1500;
 
 function shuffle(ids: string[]): string[] {
     return ids
@@ -56,7 +58,20 @@ export function revealNext(state: GameState, now: number): GameState {
     };
 }
 
-export function joinGame(
+export function joinGame(state: GameState, username: string): GameState {
+    if (state.phase !== 'waiting') {
+        throw new Error('This game has already started');
+    }
+    if (state.seats.length >= 2) {
+        throw new Error('This game is full');
+    }
+    if (state.seats.some((seat) => seat.username === username)) {
+        throw new Error('You are already in this game');
+    }
+    return { ...state, seats: [...state.seats, newSeat(username)] };
+}
+
+export function startGame(
     state: GameState,
     username: string,
     now: number,
@@ -64,12 +79,14 @@ export function joinGame(
     if (state.phase !== 'waiting') {
         throw new Error('This game has already started');
     }
-    if (state.seats.some((seat) => seat.username === username)) {
-        throw new Error('You are already in this game');
+    const [host] = state.seats;
+    if (!host || state.seats.length < 2) {
+        throw new Error('Need two players to start');
     }
-
-    const joined = { ...state, seats: [...state.seats, newSeat(username)] };
-    return revealNext(joined, now);
+    if (host.username !== username) {
+        throw new Error('Only the host can start');
+    }
+    return revealNext(state, now);
 }
 
 function findSeat(state: GameState, username: string): Seat | undefined {
@@ -172,15 +189,18 @@ function advance(state: GameState, now: number): GameState {
         return finish(state);
     }
 
-    // One team full -> other gets the next players for free
+    // One team full -> other gets the next player for free, paced by the award timer
     if (isFull(first) || isFull(second)) {
         const open = isFull(first) ? second : first;
-        let next = state;
-        for (let i = open.team.length; i < TEAM_SIZE; i++) {
-            const taken = takeNext(next);
-            next = giveTo(taken.state, open.username, taken.playerId, 0);
-        }
-        return finish(next);
+        const taken = takeNext(state);
+        return {
+            ...taken.state,
+            phase: 'awarding',
+            current: taken.playerId,
+            chooser: open.username,
+            highBid: null,
+            deadline: now + AWARD_MS,
+        };
     }
 
     // One out of money -> other keeps or gives each player
@@ -193,7 +213,7 @@ function advance(state: GameState, now: number): GameState {
             current: taken.playerId,
             chooser: chooser.username,
             highBid: null,
-            deadline: null,
+            deadline: now + CHOOSE_MS,
         };
     }
 
@@ -206,11 +226,18 @@ function advance(state: GameState, now: number): GameState {
               ? first
               : second;
 
-    // Nobody has bid for a full lap -> hand out the next player to seat with fewer players
+    // Nobody has bid for a full lap -> award next player to seat with fewer players
     if (state.skippedInARow > 0 && state.skippedInARow >= state.queue.length) {
         const taken = takeNext(state);
-        const given = giveTo(taken.state, fewer.username, taken.playerId, 0);
-        return advance({ ...given, skippedInARow: 0 }, now);
+        return {
+            ...taken.state,
+            phase: 'awarding',
+            current: taken.playerId,
+            chooser: fewer.username,
+            highBid: null,
+            deadline: now + AWARD_MS,
+            skippedInARow: 0,
+        };
     }
 
     // Normal -> auction next player
@@ -246,6 +273,23 @@ export function closeLot(state: GameState, now: number): GameState {
         },
         now,
     );
+}
+
+// Award timer runs out -> give current player to receiver, continue or finish
+export function closeAward(state: GameState, now: number): GameState {
+    if (state.phase !== 'awarding' || !state.current || !state.chooser) {
+        throw new Error('There is no player to award');
+    }
+    const given = giveTo(state, state.chooser, state.current, 0);
+    return advance({ ...given, current: null, chooser: null }, now);
+}
+
+// Choose timer runs out -> award randomly
+export function closeChoice(state: GameState, now: number): GameState {
+    if (state.phase !== 'choosing' || !state.chooser) {
+        throw new Error('There is no choice to close');
+    }
+    return choose(state, state.chooser, Math.random() < 0.5, now);
 }
 
 // Chooser keeps or gives the current player

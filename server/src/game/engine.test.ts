@@ -7,6 +7,7 @@ import {
     CHOOSE_MS,
     FIRST_BID_MS,
     POOL_SIZE,
+    changeCategory,
     choose,
     closeAward,
     closeChoice,
@@ -72,6 +73,27 @@ test('Host can start a full room, non-host cannot', () => {
 test('Cannot start with only one player', () => {
     const waiting = createGame('TEST', 'nba', 'Lebron', IDS);
     assert.throws(() => startGame(waiting, 'Lebron', 0));
+});
+
+test('Host can change category while waiting', () => {
+    const state = createGame('TEST', 'nba', 'Lebron', IDS);
+    const changed = changeCategory(state, 'Lebron', 'pokemon', IDS);
+    assert.equal(changed.category, 'pokemon');
+    assert.equal(changed.queue.length, POOL_SIZE);
+});
+
+test('Non-host cannot change category', () => {
+    const full = joinGame(createGame('TEST', 'nba', 'Lebron', IDS), 'MJ');
+    assert.throws(() => changeCategory(full, 'MJ', 'pokemon', IDS));
+});
+
+test('Cannot change category after game has started', () => {
+    const started = startGame(
+        joinGame(createGame('TEST', 'nba', 'Lebron', IDS), 'MJ'),
+        'Lebron',
+        0,
+    );
+    assert.throws(() => changeCategory(started, 'Lebron', 'pokemon', IDS));
 });
 
 // Bidding

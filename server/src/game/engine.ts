@@ -90,6 +90,26 @@ export function startGame(
     return revealNext(state, now);
 }
 
+export function changeCategory(
+    state: GameState,
+    username: string,
+    category: string,
+    freshPlayerIds: string[],
+): GameState {
+    if (state.phase !== 'waiting') {
+        throw new Error('Can only change category while waiting');
+    }
+    const [host] = state.seats;
+    if (!host || host.username !== username) {
+        throw new Error('Only the host can change category');
+    }
+    return {
+        ...state,
+        category,
+        queue: shuffle(freshPlayerIds).slice(0, POOL_SIZE),
+    };
+}
+
 // First rejoin marks the requester; second rejoin from the opponent resets the room
 export function rejoinGame(
     state: GameState,

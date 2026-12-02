@@ -1,5 +1,6 @@
 import type { GameState } from './type.ts';
 import {
+    changeCategory,
     createGame,
     choose,
     closeAward,
@@ -10,7 +11,10 @@ import {
     rejoinGame,
     startGame,
 } from './engine.ts';
-import { getPlayerIdsByCategory } from '../services/playerService.ts';
+import {
+    CATEGORIES,
+    getPlayerIdsByCategory,
+} from '../services/playerService.ts';
 import { createId } from '@paralleldrive/cuid2';
 import { predictWinProbability, simulateGame } from '../ml/matchupModel.ts';
 import { saveGame } from '../services/gameService.ts';
@@ -123,6 +127,23 @@ export function joinRoom(code: string, username: string): GameState {
 
 export function startInRoom(code: string, username: string): GameState {
     return updateRoom(code, (state, now) => startGame(state, username, now));
+}
+
+export async function changeCategoryInRoom(
+    code: string,
+    username: string,
+    category: string,
+): Promise<GameState> {
+    if (!CATEGORIES.includes(category)) {
+        throw new Error('Invalid category');
+    }
+    const freshIds = await getPlayerIdsByCategory(category);
+    if (freshIds.length < 10) {
+        throw new Error('Not enough players in this category');
+    }
+    return updateRoom(code, (state) =>
+        changeCategory(state, username, category, freshIds),
+    );
 }
 
 export async function rejoinInRoom(

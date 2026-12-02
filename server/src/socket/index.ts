@@ -4,6 +4,7 @@ import { verifyToken } from '../util/auth.ts';
 import { CATEGORIES } from '../services/playerService.ts';
 import {
     bidInRoom,
+    changeCategoryInRoom,
     chooseInRoom,
     closeRoom,
     createRoom,
@@ -103,6 +104,24 @@ export function setupSocket(io: Server): void {
                 sendError(socket, err);
             }
         });
+
+        socket.on(
+            'room:changeCategory',
+            async (data: { category?: unknown }) => {
+                try {
+                    if (typeof data?.category !== 'string') {
+                        throw new Error('Category must be a string');
+                    }
+                    await changeCategoryInRoom(
+                        getRoomCode(socket),
+                        getUsername(socket),
+                        data.category,
+                    );
+                } catch (err) {
+                    sendError(socket, err);
+                }
+            },
+        );
 
         socket.on('bid', (data: { amount?: unknown }) => {
             try {

@@ -10,6 +10,7 @@ const baseCookieOptions = {
     httpOnly: true,
     secure: isProd,
     sameSite: (isProd ? 'none' : 'lax') as 'none' | 'lax',
+    partitioned: isProd,
 };
 const cookieOptions = { ...baseCookieOptions, maxAge: 24 * 60 * 60 * 1000 };
 

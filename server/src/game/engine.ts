@@ -226,11 +226,18 @@ function advance(state: GameState, now: number): GameState {
               ? first
               : second;
 
-    // Nobody has bid for a full lap -> hand out the next player to seat with fewer players
+    // Nobody has bid for a full lap -> award next player to seat with fewer players
     if (state.skippedInARow > 0 && state.skippedInARow >= state.queue.length) {
         const taken = takeNext(state);
-        const given = giveTo(taken.state, fewer.username, taken.playerId, 0);
-        return advance({ ...given, skippedInARow: 0 }, now);
+        return {
+            ...taken.state,
+            phase: 'awarding',
+            current: taken.playerId,
+            chooser: fewer.username,
+            highBid: null,
+            deadline: now + AWARD_MS,
+            skippedInARow: 0,
+        };
     }
 
     // Normal -> auction next player

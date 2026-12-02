@@ -123,7 +123,7 @@ test('Player nobody bids on goes to the back of the line', () => {
     assert.equal(game.current, 'p1');
 });
 
-test('After a full lap with no bids, next player goes to the team with fewer', () => {
+test('After a full lap with no bids, next player is awarded to team with fewer', () => {
     // p0 skipped now, p1 and p2 already skipped, so everyone left has been passed on
     const game = closeLot(
         gameWith({
@@ -136,9 +136,15 @@ test('After a full lap with no bids, next player goes to the team with fewer', (
         }),
         100,
     );
-    assert.deepEqual(game.seats[1]?.team, ['p1']); // MJ had fewer
+    assert.equal(game.phase, 'awarding');
+    assert.equal(game.chooser, 'MJ'); // MJ had fewer
+    assert.equal(game.current, 'p1');
     assert.equal(game.skippedInARow, 0);
-    assert.equal(game.current, 'p2');
+
+    const awarded = closeAward(game, 100 + AWARD_MS);
+    assert.deepEqual(awarded.seats[1]?.team, ['p1']); // MJ got p1
+    assert.equal(awarded.current, 'p2'); // next up for bidding
+    assert.equal(awarded.phase, 'bidding');
 });
 
 // Full Team

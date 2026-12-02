@@ -432,7 +432,11 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                         {state.phase === 'awarding' && (
                             <div className="bg-white p-4 rounded shadow-md text-center">
                                 <h2 className="text-xl font-bold">
-                                    Awarded to {state.chooser}
+                                    {state.seats.some(
+                                        (s) => s.team.length >= TEAM_SIZE,
+                                    )
+                                        ? `Awarded to ${state.chooser}`
+                                        : `No bids — awarded to ${state.chooser}`}
                                 </h2>
                             </div>
                         )}

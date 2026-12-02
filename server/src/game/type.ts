@@ -3,8 +3,10 @@ import type { GameResult } from '../ml/matchupModel.ts';
 // waiting: one player in room, waiting for an opponent
 // bidding: a player is up for auction
 // choosing: one side out of money, other keeps or gives each remaining player
+// awarding: one team full, other is being handed the rest one at a time (chooser = receiver)
 // finished: both teams have 5 players
-export type Phase = 'waiting' | 'bidding' | 'choosing' | 'finished';
+export type Phase =
+    'waiting' | 'bidding' | 'choosing' | 'awarding' | 'finished';
 
 export type Seat = {
     username: string;

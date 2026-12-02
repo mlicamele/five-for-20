@@ -429,6 +429,14 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                             </div>
                         )}
 
+                        {state.phase === 'awarding' && (
+                            <div className="bg-white p-4 rounded shadow-md text-center">
+                                <h2 className="text-xl font-bold">
+                                    Awarded to {state.chooser}
+                                </h2>
+                            </div>
+                        )}
+
                         {state.phase === 'finished' && (
                             <div className="bg-white p-6 rounded shadow-md text-center">
                                 <h2 className="text-xl font-bold mb-2">

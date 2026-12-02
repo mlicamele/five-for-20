@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { GameState } from './type.ts';
 import {
+    AWARD_MS,
     BID_MS,
     CHOOSE_MS,
     FIRST_BID_MS,
     POOL_SIZE,
     choose,
+    closeAward,
     closeChoice,
     closeLot,
     createGame,
@@ -141,17 +143,27 @@ test('After a full lap with no bids, next player goes to the team with fewer', (
 
 // Full Team
 
-test('When one team fills up, other team gets the rest of the players for free', () => {
+test('When one team fills up, the other is paced the rest of the players for free', () => {
     const almostFull = gameWith({
         seats: [
             { username: 'Lebron', budget: 10, team: ['x1', 'x2', 'x3', 'x4'] },
             { username: 'MJ', budget: 20, team: [] },
         ],
     });
-    const game = closeLot(placeBid(almostFull, 'Lebron', 2, 0), 100);
+    let game = closeLot(placeBid(almostFull, 'Lebron', 2, 0), 100);
+    assert.equal(game.phase, 'awarding');
+    assert.equal(game.chooser, 'MJ');
+    assert.equal(game.current, 'p1');
+    assert.equal(game.deadline, 100 + AWARD_MS);
+
+    const expected = ['p1', 'p2', 'p3', 'p4', 'p5'];
+    for (let i = 0; i < 5; i++) {
+        assert.equal(game.current, expected[i]);
+        game = closeAward(game, 100 + (i + 1) * AWARD_MS);
+    }
     assert.equal(game.phase, 'finished');
     assert.equal(game.seats[0]?.team.length, 5);
-    assert.deepEqual(game.seats[1]?.team, ['p1', 'p2', 'p3', 'p4', 'p5']);
+    assert.deepEqual(game.seats[1]?.team, expected);
     assert.equal(game.seats[1]?.budget, 20); // Check that it was for free
 });
 
@@ -213,9 +225,14 @@ test('Choose timer closes by randomly awarding the player', () => {
     assert.equal(result.deadline, 100 + CHOOSE_MS);
 });
 
-test('Once the chooser is full, the rest go to the player with no money', () => {
+test('Once the chooser is full, the rest are awarded to the player with no money', () => {
     const afterOne = choose(choosingGame(), 'MJ', true, 0); // MJ 4
-    const game = choose(afterOne, 'MJ', true, 0); // MJ 5
+    let game = choose(afterOne, 'MJ', true, 0); // MJ 5, triggers awarding
+    assert.equal(game.phase, 'awarding');
+    assert.equal(game.chooser, 'Lebron');
+    for (let i = 0; i < 4; i++) {
+        game = closeAward(game, 100 + (i + 1) * AWARD_MS);
+    }
     assert.equal(game.phase, 'finished');
     assert.equal(game.seats[1]?.team.length, 5);
     assert.equal(game.seats[0]?.team.length, 5); // Lebron filled for free

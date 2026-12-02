@@ -2,6 +2,7 @@ import type { GameState } from './type.ts';
 import {
     createGame,
     choose,
+    closeAward,
     closeChoice,
     closeLot,
     joinGame,
@@ -81,7 +82,9 @@ function resetTimer(code: string): void {
             ? closeLot
             : room.state.phase === 'choosing'
               ? closeChoice
-              : null;
+              : room.state.phase === 'awarding'
+                ? closeAward
+                : null;
     if (action && room.state.deadline !== null) {
         const delay = Math.max(0, room.state.deadline - Date.now());
         room.timer = setTimeout(() => {
@@ -153,7 +156,10 @@ async function finishGame(code: string): Promise<void> {
     }
 
     try {
-        const pAWins = await predictWinProbability(seatA.team, seatB.team);
+        const [pAWins] = await Promise.all([
+            predictWinProbability(seatA.team, seatB.team),
+            new Promise<void>((resolve) => setTimeout(resolve, 1000)),
+        ]);
         const game = simulateGame(pAWins);
         const gameId = createId();
 

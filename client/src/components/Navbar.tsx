@@ -54,12 +54,13 @@ const Navbar = () => {
                 </>
             ) : (
                 <>
-                    <div
+                    <button
+                        type="button"
                         className="text-white font-semibold hover:bg-blue-700 px-3 py-2 rounded transition cursor-pointer"
                         onClick={handleLogout}
                     >
                         Logout
-                    </div>
+                    </button>
                     <span className="mx-8 border-l border-white h-10 inline-block align-middle"></span>
                     <span className="text-white font-semibold px-3 py-2 rounded transition">
                         Logged in as: {currentUser}

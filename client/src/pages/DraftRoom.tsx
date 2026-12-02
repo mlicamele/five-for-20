@@ -362,7 +362,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         return (
                                             <button
                                                 key={step}
-                                                className={`bg-blue-500 text-white font-semibold p-2 rounded transition ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600 cursor-pointer'}`}
+                                                className={`bg-blue-500 text-white font-semibold p-2 rounded transition ${disabled ? 'opacity-50' : 'hover:bg-blue-600 cursor-pointer'}`}
                                                 disabled={disabled}
                                                 onClick={() => placeBid(amount)}
                                             >
@@ -389,7 +389,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         required
                                     />
                                     <button
-                                        className={`bg-green-500 text-white font-semibold px-4 rounded transition ${!canBid || frozen ? 'opacity-50 cursor-not-allowed' : 'hover:bg-green-600 cursor-pointer'}`}
+                                        className={`bg-green-500 text-white font-semibold px-4 rounded transition ${!canBid || frozen ? 'opacity-50' : 'hover:bg-green-600 cursor-pointer'}`}
                                         type="submit"
                                         disabled={!canBid || frozen}
                                     >

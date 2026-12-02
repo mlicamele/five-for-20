@@ -85,7 +85,7 @@ const Register = () => {
                     required
                 />
                 <button
-                    className={`w-full bg-blue-500 text-white p-2 rounded mt-2 transition hover:bg-blue-600 cursor-pointer ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    className={`w-full bg-blue-500 text-white p-2 rounded mt-2 transition hover:bg-blue-600 cursor-pointer ${loading ? 'opacity-50' : ''}`}
                     type="submit"
                     disabled={loading}
                 >

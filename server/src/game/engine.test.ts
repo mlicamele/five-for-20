@@ -7,6 +7,7 @@ import {
     CHOOSE_MS,
     FIRST_BID_MS,
     POOL_SIZE,
+    changeCategory,
     choose,
     closeAward,
     closeChoice,
@@ -14,6 +15,7 @@ import {
     createGame,
     joinGame,
     placeBid,
+    rejoinGame,
     startGame,
 } from './engine.ts';
 
@@ -36,6 +38,7 @@ function gameWith(overrides: Partial<GameState> = {}): GameState {
         skippedInARow: 0,
         chooser: null,
         result: null,
+        rejoinRequested: null,
         ...overrides,
     };
 }
@@ -70,6 +73,27 @@ test('Host can start a full room, non-host cannot', () => {
 test('Cannot start with only one player', () => {
     const waiting = createGame('TEST', 'nba', 'Lebron', IDS);
     assert.throws(() => startGame(waiting, 'Lebron', 0));
+});
+
+test('Host can change category while waiting', () => {
+    const state = createGame('TEST', 'nba', 'Lebron', IDS);
+    const changed = changeCategory(state, 'Lebron', 'pokemon', IDS);
+    assert.equal(changed.category, 'pokemon');
+    assert.equal(changed.queue.length, POOL_SIZE);
+});
+
+test('Non-host cannot change category', () => {
+    const full = joinGame(createGame('TEST', 'nba', 'Lebron', IDS), 'MJ');
+    assert.throws(() => changeCategory(full, 'MJ', 'pokemon', IDS));
+});
+
+test('Cannot change category after game has started', () => {
+    const started = startGame(
+        joinGame(createGame('TEST', 'nba', 'Lebron', IDS), 'MJ'),
+        'Lebron',
+        0,
+    );
+    assert.throws(() => changeCategory(started, 'Lebron', 'pokemon', IDS));
 });
 
 // Bidding
@@ -242,4 +266,63 @@ test('Once the chooser is full, the rest are awarded to the player with no money
     assert.equal(game.phase, 'finished');
     assert.equal(game.seats[1]?.team.length, 5);
     assert.equal(game.seats[0]?.team.length, 5); // Lebron filled for free
+});
+
+// Rejoin
+
+function finishedGame(): GameState {
+    return gameWith({
+        phase: 'finished',
+        deadline: null,
+        current: null,
+        seats: [
+            {
+                username: 'Lebron',
+                budget: 5,
+                team: ['p1', 'p2', 'p3', 'p4', 'p5'],
+            },
+            {
+                username: 'MJ',
+                budget: 10,
+                team: ['p6', 'p7', 'p8', 'p9', 'p10'],
+            },
+        ],
+        result: {
+            gameId: 'g1',
+            game: {
+                winner: 'A',
+                pAWins: 0.6,
+                quarters: [],
+                final: { a: 100, b: 90 },
+            },
+        },
+    });
+}
+
+test('First rejoin request marks the requester', () => {
+    const game = rejoinGame(finishedGame(), 'Lebron', IDS);
+    assert.equal(game.rejoinRequested, 'Lebron');
+    assert.equal(game.phase, 'finished');
+    assert.ok(game.result);
+});
+
+test('Second rejoin from opponent resets to a fresh waiting game', () => {
+    const first = rejoinGame(finishedGame(), 'Lebron', IDS);
+    const reset = rejoinGame(first, 'MJ', IDS);
+    assert.equal(reset.phase, 'waiting');
+    assert.equal(reset.result, null);
+    assert.equal(reset.rejoinRequested, null);
+    assert.equal(reset.seats[0]?.team.length, 0);
+    assert.equal(reset.seats[1]?.team.length, 0);
+    assert.equal(reset.seats[0]?.budget, 20);
+    assert.equal(reset.queue.length, POOL_SIZE);
+});
+
+test('Cannot rejoin before game is finished', () => {
+    assert.throws(() => rejoinGame(gameWith(), 'Lebron', IDS));
+});
+
+test('Cannot rejoin twice as the same player', () => {
+    const once = rejoinGame(finishedGame(), 'Lebron', IDS);
+    assert.throws(() => rejoinGame(once, 'Lebron', IDS));
 });

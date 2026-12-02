@@ -50,6 +50,7 @@ export type GameState = {
     skippedInARow: number;
     chooser: string | null;
     result: { gameId: string; game: GameResult } | null;
+    rejoinRequested: string | null;
 };
 
 export type SavedGame = {

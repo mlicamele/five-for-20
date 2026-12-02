@@ -39,6 +39,7 @@ export function createGame(
         skippedInARow: 0,
         chooser: null,
         result: null,
+        rejoinRequested: null,
     };
 }
 
@@ -87,6 +88,63 @@ export function startGame(
         throw new Error('Only the host can start');
     }
     return revealNext(state, now);
+}
+
+export function changeCategory(
+    state: GameState,
+    username: string,
+    category: string,
+    freshPlayerIds: string[],
+): GameState {
+    if (state.phase !== 'waiting') {
+        throw new Error('Can only change category while waiting');
+    }
+    const [host] = state.seats;
+    if (!host || host.username !== username) {
+        throw new Error('Only the host can change category');
+    }
+    return {
+        ...state,
+        category,
+        queue: shuffle(freshPlayerIds).slice(0, POOL_SIZE),
+    };
+}
+
+// First rejoin marks the requester; second rejoin from the opponent resets the room
+export function rejoinGame(
+    state: GameState,
+    username: string,
+    freshPlayerIds: string[],
+): GameState {
+    if (!state.result) {
+        throw new Error('No finished game to rejoin');
+    }
+    if (!state.seats.some((seat) => seat.username === username)) {
+        throw new Error('You were not in this game');
+    }
+    if (state.rejoinRequested === username) {
+        throw new Error('You already requested a rejoin');
+    }
+    if (state.rejoinRequested && state.rejoinRequested !== username) {
+        return {
+            ...state,
+            phase: 'waiting',
+            seats: state.seats.map((seat) => ({
+                username: seat.username,
+                budget: STARTING_BUDGET,
+                team: [],
+            })),
+            queue: shuffle(freshPlayerIds).slice(0, POOL_SIZE),
+            current: null,
+            highBid: null,
+            deadline: null,
+            skippedInARow: 0,
+            chooser: null,
+            result: null,
+            rejoinRequested: null,
+        };
+    }
+    return { ...state, rejoinRequested: username };
 }
 
 function findSeat(state: GameState, username: string): Seat | undefined {

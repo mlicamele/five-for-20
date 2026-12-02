@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import type { Socket } from 'socket.io-client';
 import { motion } from 'motion/react';
 import { createSocket } from '../util/socket';
-import { categoryLabel, fetchCurrentUser } from '../util/util';
+import { CATEGORIES, categoryLabel, fetchCurrentUser } from '../util/util';
 import { usePlayers } from '../util/usePlayers';
 import { sortTeamIds } from '../util/sortTeam';
 import { useSlowFlag } from '../util/useSlowFlag';
@@ -144,6 +144,14 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
         socketRef.current?.emit('room:start');
     };
 
+    const rejoin = () => {
+        socketRef.current?.emit('room:rejoin');
+    };
+
+    const changeCategory = (category: string) => {
+        socketRef.current?.emit('room:changeCategory', { category });
+    };
+
     const placeBid = (amount: number) => {
         socketRef.current?.emit('bid', { amount });
     };
@@ -214,6 +222,8 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                         }}
                         players={players}
                         me={me}
+                        rejoinRequested={state.rejoinRequested}
+                        onRejoin={rejoin}
                     />
                 </div>
             </div>
@@ -272,6 +282,29 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                     <div className="space-y-4">
                         {state.phase === 'waiting' && (
                             <div className="bg-white p-6 rounded shadow-md text-center">
+                                {state.seats[0]?.username === me && (
+                                    <div className="mb-4 text-left">
+                                        <label className="block text-sm text-gray-600 mb-1">
+                                            Category
+                                        </label>
+                                        <select
+                                            className="w-full p-2 border rounded"
+                                            value={state.category}
+                                            onChange={(e) =>
+                                                changeCategory(e.target.value)
+                                            }
+                                        >
+                                            {CATEGORIES.map((c) => (
+                                                <option
+                                                    key={c.value}
+                                                    value={c.value}
+                                                >
+                                                    {c.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                )}
                                 {state.seats.length < 2 ? (
                                     <>
                                         <h2 className="text-xl font-bold mb-2">

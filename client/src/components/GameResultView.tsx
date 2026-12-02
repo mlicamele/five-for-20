@@ -31,6 +31,8 @@ type GameResultViewProps = {
     result: ResultData;
     players: Record<string, Player>;
     me: string | null;
+    rejoinRequested?: string | null;
+    onRejoin?: () => void;
 };
 
 const CountUp = ({ value }: { value: number }) => {
@@ -93,7 +95,13 @@ const TeamColumn = ({
     </motion.div>
 );
 
-const GameResultView = ({ result, players, me }: GameResultViewProps) => {
+const GameResultView = ({
+    result,
+    players,
+    me,
+    rejoinRequested,
+    onRejoin,
+}: GameResultViewProps) => {
     const [step, setStep] = useState(0);
 
     const quarterCount = result.quarters.length;
@@ -223,6 +231,26 @@ const GameResultView = ({ result, players, me }: GameResultViewProps) => {
                     </AnimatePresence>
 
                     <div className="flex justify-center flex-wrap gap-2 mt-4">
+                        {onRejoin &&
+                            (rejoinRequested === me ? (
+                                <button
+                                    type="button"
+                                    className="bg-gray-300 text-white px-4 py-2 rounded opacity-70"
+                                    disabled
+                                >
+                                    Waiting for opponent to accept...
+                                </button>
+                            ) : (
+                                <button
+                                    type="button"
+                                    className="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded transition cursor-pointer"
+                                    onClick={onRejoin}
+                                >
+                                    {rejoinRequested
+                                        ? `Accept ${rejoinRequested}'s rematch`
+                                        : 'Rejoin'}
+                                </button>
+                            ))}
                         <Link
                             to="/history"
                             className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded transition"
@@ -233,7 +261,7 @@ const GameResultView = ({ result, players, me }: GameResultViewProps) => {
                             to="/"
                             className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded transition"
                         >
-                            Play Again
+                            Home
                         </Link>
                     </div>
                 </div>

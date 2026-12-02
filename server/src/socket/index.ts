@@ -4,12 +4,14 @@ import { verifyToken } from '../util/auth.ts';
 import { CATEGORIES } from '../services/playerService.ts';
 import {
     bidInRoom,
+    changeCategoryInRoom,
     chooseInRoom,
     closeRoom,
     createRoom,
     getRoom,
     joinRoom,
     onRoomUpdate,
+    rejoinInRoom,
     startInRoom,
 } from '../game/rooms.ts';
 
@@ -74,7 +76,9 @@ export function setupSocket(io: Server): void {
                 }
                 const code = (data?.code ?? '').toUpperCase();
                 if (!getRoom(code)) {
-                    throw new Error('Room not found');
+                    throw new Error(
+                        'This room does not exist. It may have ended or expired.',
+                    );
                 }
                 socket.data.code = code;
                 await socket.join(code);
@@ -92,6 +96,32 @@ export function setupSocket(io: Server): void {
                 sendError(socket, err);
             }
         });
+
+        socket.on('room:rejoin', async () => {
+            try {
+                await rejoinInRoom(getRoomCode(socket), getUsername(socket));
+            } catch (err) {
+                sendError(socket, err);
+            }
+        });
+
+        socket.on(
+            'room:changeCategory',
+            async (data: { category?: unknown }) => {
+                try {
+                    if (typeof data?.category !== 'string') {
+                        throw new Error('Category must be a string');
+                    }
+                    await changeCategoryInRoom(
+                        getRoomCode(socket),
+                        getUsername(socket),
+                        data.category,
+                    );
+                } catch (err) {
+                    sendError(socket, err);
+                }
+            },
+        );
 
         socket.on('bid', (data: { amount?: unknown }) => {
             try {

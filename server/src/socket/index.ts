@@ -74,7 +74,9 @@ export function setupSocket(io: Server): void {
                 }
                 const code = (data?.code ?? '').toUpperCase();
                 if (!getRoom(code)) {
-                    throw new Error('Room not found');
+                    throw new Error(
+                        'This room does not exist. It may have ended or expired.',
+                    );
                 }
                 socket.data.code = code;
                 await socket.join(code);

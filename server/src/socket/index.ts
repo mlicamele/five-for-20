@@ -10,6 +10,7 @@ import {
     getRoom,
     joinRoom,
     onRoomUpdate,
+    rejoinInRoom,
     startInRoom,
 } from '../game/rooms.ts';
 
@@ -90,6 +91,14 @@ export function setupSocket(io: Server): void {
         socket.on('room:start', () => {
             try {
                 startInRoom(getRoomCode(socket), getUsername(socket));
+            } catch (err) {
+                sendError(socket, err);
+            }
+        });
+
+        socket.on('room:rejoin', async () => {
+            try {
+                await rejoinInRoom(getRoomCode(socket), getUsername(socket));
             } catch (err) {
                 sendError(socket, err);
             }

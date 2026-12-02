@@ -31,4 +31,5 @@ export type GameState = {
     skippedInARow: number;
     chooser: string | null; // Username deciding keep/give in the choosing phase
     result: { gameId: string; game: GameResult } | null;
+    rejoinRequested: string | null; // Username who clicked rejoin first, waiting for opponent
 };

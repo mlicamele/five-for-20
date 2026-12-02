@@ -144,6 +144,10 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
         socketRef.current?.emit('room:start');
     };
 
+    const rejoin = () => {
+        socketRef.current?.emit('room:rejoin');
+    };
+
     const placeBid = (amount: number) => {
         socketRef.current?.emit('bid', { amount });
     };
@@ -214,6 +218,8 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                         }}
                         players={players}
                         me={me}
+                        rejoinRequested={state.rejoinRequested}
+                        onRejoin={rejoin}
                     />
                 </div>
             </div>

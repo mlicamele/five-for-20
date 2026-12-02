@@ -7,6 +7,7 @@ import {
     closeLot,
     joinGame,
     placeBid,
+    rejoinGame,
     startGame,
 } from './engine.ts';
 import { getPlayerIdsByCategory } from '../services/playerService.ts';
@@ -124,6 +125,21 @@ export function startInRoom(code: string, username: string): GameState {
     return updateRoom(code, (state, now) => startGame(state, username, now));
 }
 
+export async function rejoinInRoom(
+    code: string,
+    username: string,
+): Promise<GameState> {
+    const room = rooms.get(code);
+    if (!room) {
+        throw new Error('This room no longer exists. It may have expired.');
+    }
+    const freshIds = await getPlayerIdsByCategory(room.state.category);
+    if (freshIds.length < 10) {
+        throw new Error('Not enough players in this category');
+    }
+    return updateRoom(code, (state) => rejoinGame(state, username, freshIds));
+}
+
 export function bidInRoom(
     code: string,
     username: string,
@@ -186,7 +202,12 @@ async function finishGame(code: string): Promise<void> {
         console.error(err);
     }
 
-    setTimeout(() => rooms.delete(code), FINISHED_ROOM_MS);
+    setTimeout(() => {
+        const current = rooms.get(code);
+        if (current?.state.phase === 'finished') {
+            rooms.delete(code);
+        }
+    }, FINISHED_ROOM_MS);
 }
 
 export function closeRoom(code: string): void {

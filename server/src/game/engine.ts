@@ -56,7 +56,20 @@ export function revealNext(state: GameState, now: number): GameState {
     };
 }
 
-export function joinGame(
+export function joinGame(state: GameState, username: string): GameState {
+    if (state.phase !== 'waiting') {
+        throw new Error('This game has already started');
+    }
+    if (state.seats.length >= 2) {
+        throw new Error('This game is full');
+    }
+    if (state.seats.some((seat) => seat.username === username)) {
+        throw new Error('You are already in this game');
+    }
+    return { ...state, seats: [...state.seats, newSeat(username)] };
+}
+
+export function startGame(
     state: GameState,
     username: string,
     now: number,
@@ -64,12 +77,14 @@ export function joinGame(
     if (state.phase !== 'waiting') {
         throw new Error('This game has already started');
     }
-    if (state.seats.some((seat) => seat.username === username)) {
-        throw new Error('You are already in this game');
+    const [host] = state.seats;
+    if (!host || state.seats.length < 2) {
+        throw new Error('Need two players to start');
     }
-
-    const joined = { ...state, seats: [...state.seats, newSeat(username)] };
-    return revealNext(joined, now);
+    if (host.username !== username) {
+        throw new Error('Only the host can start');
+    }
+    return revealNext(state, now);
 }
 
 function findSeat(state: GameState, username: string): Seat | undefined {

@@ -10,6 +10,7 @@ import {
     createGame,
     joinGame,
     placeBid,
+    startGame,
 } from './engine.ts';
 
 const IDS = Array.from({ length: 30 }, (_, i) => `p${i}`);
@@ -37,20 +38,34 @@ function gameWith(overrides: Partial<GameState> = {}): GameState {
 
 // Start
 
-test('Second player joining starts auction', () => {
-    const game = joinGame(createGame('TEST', 'nba', 'Lebron', IDS), 'MJ', 0);
-    assert.equal(game.phase, 'bidding');
+test('Second player joining fills the room but waits for host to start', () => {
+    const game = joinGame(createGame('TEST', 'nba', 'Lebron', IDS), 'MJ');
+    assert.equal(game.phase, 'waiting');
     assert.equal(game.seats.length, 2);
-    assert.ok(game.current);
-    assert.equal(game.queue.length, POOL_SIZE - 1);
-    assert.equal(game.deadline, FIRST_BID_MS);
+    assert.equal(game.current, null);
+    assert.equal(game.deadline, null);
 });
 
-test('Cannot join own game or a started game', () => {
+test('Cannot join own game or a full game', () => {
     const waiting = createGame('TEST', 'nba', 'Lebron', IDS);
-    assert.throws(() => joinGame(waiting, 'Lebron', 0));
-    const started = joinGame(waiting, 'MJ', 0);
-    assert.throws(() => joinGame(started, 'SGA', 0));
+    assert.throws(() => joinGame(waiting, 'Lebron'));
+    const full = joinGame(waiting, 'MJ');
+    assert.throws(() => joinGame(full, 'SGA'));
+});
+
+test('Host can start a full room, non-host cannot', () => {
+    const full = joinGame(createGame('TEST', 'nba', 'Lebron', IDS), 'MJ');
+    assert.throws(() => startGame(full, 'MJ', 0));
+    const started = startGame(full, 'Lebron', 0);
+    assert.equal(started.phase, 'bidding');
+    assert.ok(started.current);
+    assert.equal(started.queue.length, POOL_SIZE - 1);
+    assert.equal(started.deadline, FIRST_BID_MS);
+});
+
+test('Cannot start with only one player', () => {
+    const waiting = createGame('TEST', 'nba', 'Lebron', IDS);
+    assert.throws(() => startGame(waiting, 'Lebron', 0));
 });
 
 // Bidding

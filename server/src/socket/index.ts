@@ -10,6 +10,7 @@ import {
     getRoom,
     joinRoom,
     onRoomUpdate,
+    startInRoom,
 } from '../game/rooms.ts';
 
 function getUsername(socket: Socket): string {
@@ -80,6 +81,14 @@ export function setupSocket(io: Server): void {
                 joinRoom(code, getUsername(socket));
             } catch (err) {
                 socket.data.code = undefined;
+                sendError(socket, err);
+            }
+        });
+
+        socket.on('room:start', () => {
+            try {
+                startInRoom(getRoomCode(socket), getUsername(socket));
+            } catch (err) {
                 sendError(socket, err);
             }
         });

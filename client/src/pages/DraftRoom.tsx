@@ -136,6 +136,10 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
         return () => clearTimeout(timer);
     }, [highBidAmount, currentPlayerId]);
 
+    const start = () => {
+        socketRef.current?.emit('room:start');
+    };
+
     const placeBid = (amount: number) => {
         socketRef.current?.emit('bid', { amount });
     };
@@ -256,17 +260,47 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                     <div className="space-y-4">
                         {state.phase === 'waiting' && (
                             <div className="bg-white p-6 rounded shadow-md text-center">
-                                <h2 className="text-xl font-bold mb-2">
-                                    Waiting for an opponent
-                                </h2>
-                                <p className="text-gray-700">
-                                    Share the code{' '}
-                                    <span className="font-mono font-bold">
-                                        {state.code}
-                                    </span>{' '}
-                                    with a friend. The draft starts as soon as
-                                    they join.
-                                </p>
+                                {state.seats.length < 2 ? (
+                                    <>
+                                        <h2 className="text-xl font-bold mb-2">
+                                            Waiting for an opponent
+                                        </h2>
+                                        <p className="text-gray-700">
+                                            Share the code{' '}
+                                            <span className="font-mono font-bold">
+                                                {state.code}
+                                            </span>{' '}
+                                            with a friend.
+                                        </p>
+                                    </>
+                                ) : state.seats[0]?.username === me ? (
+                                    <>
+                                        <h2 className="text-xl font-bold mb-2">
+                                            Ready to start
+                                        </h2>
+                                        <p className="text-gray-700 mb-3">
+                                            Your opponent is in. Click to begin
+                                            the draft.
+                                        </p>
+                                        <button
+                                            className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-2 rounded transition cursor-pointer"
+                                            onClick={start}
+                                        >
+                                            Start Game
+                                        </button>
+                                    </>
+                                ) : (
+                                    <>
+                                        <h2 className="text-xl font-bold mb-2">
+                                            Waiting for{' '}
+                                            {state.seats[0]?.username} to start
+                                        </h2>
+                                        <p className="text-gray-700">
+                                            The host will begin the draft any
+                                            moment.
+                                        </p>
+                                    </>
+                                )}
                             </div>
                         )}
 

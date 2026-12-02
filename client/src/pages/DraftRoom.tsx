@@ -76,6 +76,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
     const [error, setError] = useState('');
     const [customBid, setCustomBid] = useState('');
     const [now, setNow] = useState(() => Date.now());
+    const [frozen, setFrozen] = useState(false);
     const players = usePlayers(
         state
             ? [state.current ?? '', ...state.seats.flatMap((seat) => seat.team)]
@@ -125,6 +126,15 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
         const interval = setInterval(() => setNow(Date.now()), 100);
         return () => clearInterval(interval);
     }, []);
+
+    const highBidAmount = state?.highBid?.amount;
+    const currentPlayerId = state?.current;
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setFrozen(true);
+        const timer = setTimeout(() => setFrozen(false), 500);
+        return () => clearTimeout(timer);
+    }, [highBidAmount, currentPlayerId]);
 
     const placeBid = (amount: number) => {
         socketRef.current?.emit('bid', { amount });
@@ -301,7 +311,8 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         const amount = highAmount + step;
                                         const disabled =
                                             !canBid ||
-                                            amount > (mySeat?.budget ?? 0);
+                                            amount > (mySeat?.budget ?? 0) ||
+                                            frozen;
                                         return (
                                             <button
                                                 key={step}
@@ -332,9 +343,9 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         required
                                     />
                                     <button
-                                        className={`bg-green-500 text-white font-semibold px-4 rounded transition ${!canBid ? 'opacity-50 cursor-not-allowed' : 'hover:bg-green-600 cursor-pointer'}`}
+                                        className={`bg-green-500 text-white font-semibold px-4 rounded transition ${!canBid || frozen ? 'opacity-50 cursor-not-allowed' : 'hover:bg-green-600 cursor-pointer'}`}
                                         type="submit"
-                                        disabled={!canBid}
+                                        disabled={!canBid || frozen}
                                     >
                                         Bid
                                     </button>

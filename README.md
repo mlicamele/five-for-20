@@ -4,6 +4,10 @@ A live two-player draft game based on the TikTok trend: you and a friend each ge
 
 CIS 1962 (JavaScript) final project, Fall 2026, by Michael Licamele and Lucas Zhang.
 
+## Live demo
+
+Deployed at **https://five-for-20.vercel.app/** (frontend on Vercel, backend on Render, Redis Cloud, ML inference via ONNX Runtime).
+
 ## Project layout
 
 ```
@@ -44,7 +48,7 @@ See [`five-for-20-ml/README.md`](five-for-20-ml/README.md) for how the player da
 
 ## Tech
 
-- Frontend: React, Vite, React Router, Tailwind, Motion (planned)
-- Backend: Express, TypeScript, Redis Cloud, JWT, cookie-parser, Socket.io (planned)
+- Frontend: React, Vite, React Router, Tailwind, Motion
+- Backend: Express, TypeScript, Redis Cloud, JWT in httpOnly cookie, Socket.io
 - ML: PyTorch (training), ONNX Runtime (inference in Node), Gemini (labeling training data)
-- Deployment (planned): Vercel (client), Render (server)
+- Deployment: Vercel (client), Render (server), Redis Cloud (DB)

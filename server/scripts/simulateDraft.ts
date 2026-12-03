@@ -119,7 +119,9 @@ for (const bot of bots) {
 
 socketA.on('room:state', (state: GameState) => {
     if (state.highBid) {
-        console.log(`\t${state.current}: ${state.highBid.username} bids $${state.highBid.amount}`);
+        console.log(
+            `\t${state.current}: ${state.highBid.username} bids $${state.highBid.amount}`,
+        );
     }
 });
 
@@ -133,18 +135,24 @@ socketA.on('room:state', async (state: GameState) => {
 
     state.seats.forEach((seat, i) => {
         const side = i === 0 ? 'A' : 'B';
-        console.log(`${side} ${seat.username} ($${seat.budget} left): ${seat.team.join(', ')}`);
+        console.log(
+            `${side} ${seat.username} ($${seat.budget} left): ${seat.team.join(', ')}`,
+        );
     });
 
     console.log(`P(A wins): ${game.pAWins.toFixed(3)}`);
     game.quarters.forEach((quarter, i) => {
         console.log(`\tQ${i + 1}: ${quarter.a} - ${quarter.b}`);
     });
-    console.log(`Final: ${game.final.a} - ${game.final.b}, winner: ${game.winner}`);
+    console.log(
+        `Final: ${game.final.a} - ${game.final.b}, winner: ${game.winner}`,
+    );
 
     const res = await fetch(`${API}/games`, { headers: { cookie: cookieA } });
     const games = (await res.json()) as { id: string }[];
-    console.log(`GET /games: ${res.status}, ${games.length} saved, newest is this game: ${games[0]?.id === gameId}`);
+    console.log(
+        `GET /games: ${res.status}, ${games.length} saved, newest is this game: ${games[0]?.id === gameId}`,
+    );
 
     process.exit(0);
 });
@@ -161,11 +169,18 @@ socketA.emit('room:create', { category: 'nba' });
 const created = await nextState(socketA);
 console.log(`Room ${created.code} created, phase: ${created.phase}`);
 
-// Player B joins
-const started = nextState(socketA);
+// Player B joins (both players now seated, phase still 'waiting')
+const joined = nextState(socketA);
 socketB.emit('room:join', { code: created.code });
+await joined;
+
+// Host A starts the game
+const started = nextState(socketA);
+socketA.emit('room:start');
 const game = await started;
-console.log(`Game started, phase: ${game.phase}, first player up: ${game.current}`);
+console.log(
+    `Game started, phase: ${game.phase}, first player up: ${game.current}`,
+);
 
 setTimeout(() => {
     console.log('Timed out waiting for the game to finish');

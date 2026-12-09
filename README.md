@@ -52,3 +52,7 @@ See [`five-for-20-ml/README.md`](five-for-20-ml/README.md) for how the player da
 - Backend: Express, TypeScript, Redis Cloud, JWT in httpOnly cookie, Socket.io
 - ML: PyTorch (training), ONNX Runtime (inference in Node), Gemini (labeling training data)
 - Deployment: Vercel (client), Render (server), Redis Cloud (DB)
+
+## Changes since the Dec 3 presentation
+
+The frontend was redesigned from the light theme with blue buttons and plain white cards shown in the deck to a dark, warm palette with orange accents, a "5 for $20" logo mark, and a new headline section at the top of the Home page. All listed features remain in place.

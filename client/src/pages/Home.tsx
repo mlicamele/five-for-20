@@ -58,7 +58,7 @@ const Home = () => {
                     <div className={`${eyebrow} mb-4`}>
                         Live 1v1 auction draft
                     </div>
-                    <h1 className="mb-5 text-5xl font-black tracking-tight text-white sm:text-7xl">
+                    <h1 className="mb-5 text-5xl font-black tracking-tight text-[#d0c8b6] sm:text-7xl">
                         Build your five.
                         <br />
                         <span className="text-orange-500">Spend $20.</span>
@@ -128,7 +128,7 @@ const Home = () => {
                             className={`${card} flex flex-col p-6 transition hover:border-zinc-600`}
                             onSubmit={handleJoin}
                         >
-                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-800 text-xl font-bold text-zinc-300">
+                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-700 text-xl font-bold text-zinc-200">
                                 #
                             </div>
                             <h2 className="mb-1 text-lg font-bold text-white">

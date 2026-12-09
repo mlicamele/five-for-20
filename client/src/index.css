@@ -1,5 +1,21 @@
 @import 'tailwindcss';
 
+/* Overrides Tailwind's built-in color tokens so bg-orange-500, text-zinc-100 etc.
+   resolve to warmer, lower-chroma values app-wide. Delete this block to restore defaults. */
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-zinc-950: #0d0a07;
+    --color-zinc-900: #17120e;
+    --color-zinc-800: #2a2622;
+    --color-zinc-700: #3d3732;
+    --color-zinc-600: #5a544a;
+    --color-zinc-500: #7a7367;
+    --color-zinc-400: #a89f8f;
+    --color-zinc-100: #dfd8ca;
+    --color-white: #dfd8ca;
+
+    --color-orange-500: #e07a3e;
+    --color-orange-400: #ed9469;
+    --color-orange-300: #f3b18d;
 }

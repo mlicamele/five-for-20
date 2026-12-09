@@ -30,7 +30,7 @@ export async function getUserProfile(
 export async function updateUserProfile(
     username: string,
     update: UpdateBody,
-): Promise<UserBody | null> {
+): Promise<UserBody | 'email_taken' | null> {
     const userKey = `user:${username}`;
 
     const user = await redisClient.hGetAll(userKey);
@@ -39,17 +39,14 @@ export async function updateUserProfile(
         return null;
     }
 
-    if (update.email) {
-        await redisClient.hSet(userKey, {
-            email: update.email,
-        });
+    if (update.email && update.email !== user.email) {
+        const owner = await redisClient.hGet('emails', update.email);
+        if (owner && owner !== username) {
+            return 'email_taken';
+        }
+        await redisClient.hSet(userKey, { email: update.email });
         await redisClient.hDel('emails', user.email);
         await redisClient.hSet('emails', update.email, username);
-    }
-    if (update.role) {
-        await redisClient.hSet(userKey, {
-            role: update.role,
-        });
     }
     if (update.description !== undefined) {
         await redisClient.hSet(userKey, {

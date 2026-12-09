@@ -38,7 +38,7 @@ function isValidPassword(password: string): boolean {
     );
 }
 
-function isValidEmail(email: string): boolean {
+export function isValidEmail(email: string): boolean {
     const parts = email.split('@');
     if (parts.length !== 2 || email.includes(' ')) {
         return false;

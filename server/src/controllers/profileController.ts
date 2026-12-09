@@ -3,10 +3,10 @@ import {
     getUserProfile,
     updateUserProfile,
 } from '../services/profileService.ts';
+import { isValidEmail } from './authController.ts';
 
 export type UpdateBody = {
     email?: string;
-    role?: string;
     description?: string;
 };
 
@@ -52,17 +52,24 @@ export async function updateProfile(
     }
 
     try {
-        const { email, role, description } = req.body ?? {};
-        const profile = await updateUserProfile(username, {
+        const { email, description } = req.body ?? {};
+        if (email !== undefined && !isValidEmail(email)) {
+            res.status(400).json({ error: 'Email is not a valid address' });
+            return;
+        }
+        const result = await updateUserProfile(username, {
             email,
-            role,
             description,
         });
-        if (!profile) {
+        if (result === 'email_taken') {
+            res.status(409).json({ error: 'Email already in use' });
+            return;
+        }
+        if (!result) {
             res.status(500).json({ error: 'Failed to update profile' });
             return;
         }
-        res.status(200).json(profile);
+        res.status(200).json(result);
     } catch {
         res.status(500).json({ error: 'Failed to update profile' });
     }

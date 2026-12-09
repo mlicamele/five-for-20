@@ -34,6 +34,12 @@ Create the environment files from the examples and fill in the values:
 - `server/.env` (see `server/.env.example`): `REDIS_URL`, `JWT_TOKEN_SECRET`, `CLIENT_ORIGIN`, `NODE_ENV`
 - `client/.env` (see `client/.env.example`): `VITE_API_URL`
 
+Seed the player data into Redis (one time, before the first run):
+
+```bash
+cd server && npm run seed && cd ..
+```
+
 Start both the client and server:
 
 ```bash

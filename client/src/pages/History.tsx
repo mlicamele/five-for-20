@@ -2,6 +2,15 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { API_URL, categoryLabel, fetchCurrentUser } from '../util/util';
 import type { SavedGame } from '../util/types';
+import {
+    alertError,
+    alertSuccess,
+    btnGhost,
+    btnSecondary,
+    card,
+    label,
+    page,
+} from '../util/styles';
 
 const History = () => {
     const [games, setGames] = useState<SavedGame[]>([]);
@@ -73,31 +82,44 @@ const History = () => {
     });
 
     return (
-        <div className="flex flex-col items-center min-h-screen bg-gray-100 p-6">
-            <div className="bg-white p-6 rounded shadow-md w-full max-w-2xl">
-                <div className="flex justify-between items-center mb-4">
-                    <h2 className="text-2xl font-bold">Game History</h2>
+        <div className={page}>
+            <div className="mx-auto w-full max-w-3xl">
+                <div className="mb-6 flex items-end justify-between">
+                    <div>
+                        <h2 className="text-2xl font-bold tracking-tight">
+                            Game History
+                        </h2>
+                        <p className="text-sm text-zinc-500">
+                            Your past drafts and results.
+                        </p>
+                    </div>
                     {games.length > 0 && (
-                        <span className="text-gray-500">
-                            {wins}-{games.length - wins} record
-                        </span>
+                        <div className={`${card} px-4 py-2 text-right`}>
+                            <div className={`${label} mb-0`}>Record</div>
+                            <div className="text-lg font-bold tabular-nums">
+                                {wins}-{games.length - wins}
+                            </div>
+                        </div>
                     )}
                 </div>
-                {error && <div className="text-red-500 mb-2">{error}</div>}
+                {error && <div className={`${alertError} mb-4`}>{error}</div>}
                 {success && (
-                    <div className="text-green-500 mb-2">{success}</div>
+                    <div className={`${alertSuccess} mb-4`}>{success}</div>
                 )}
                 {loading ? (
-                    <div className="text-gray-500">Loading games...</div>
+                    <div className="text-zinc-500">Loading games...</div>
                 ) : games.length === 0 && !error ? (
-                    <div className="text-gray-400">
+                    <div className={`${card} p-10 text-center text-zinc-500`}>
                         No games yet.{' '}
-                        <Link to="/" className="text-blue-500 hover:underline">
+                        <Link
+                            to="/"
+                            className="font-semibold text-orange-400 hover:underline"
+                        >
                             Start a draft
                         </Link>
                     </div>
                 ) : (
-                    <ul className="space-y-3">
+                    <ul className={`${card} divide-y divide-zinc-800`}>
                         {games.map((game) => {
                             const winnerName =
                                 game.winner === 'A'
@@ -107,34 +129,34 @@ const History = () => {
                             return (
                                 <li
                                     key={game.id}
-                                    className="flex items-center justify-between p-3 border rounded"
+                                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
                                 >
                                     <div>
                                         <div className="font-semibold">
                                             {game.playerA} vs {game.playerB}
                                         </div>
-                                        <div className="text-sm text-gray-500">
+                                        <div className="text-xs text-zinc-500">
                                             {categoryLabel(game.category)} ·{' '}
                                             {new Date(
                                                 game.createdAt,
                                             ).toLocaleString()}
                                         </div>
                                     </div>
-                                    <div className="flex items-center space-x-3">
+                                    <div className="flex items-center gap-2">
                                         <span
-                                            className={`font-bold ${won ? 'text-green-600' : 'text-red-500'}`}
+                                            className={`mr-2 rounded-md px-2 py-1 text-sm font-bold tabular-nums ${won ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'}`}
                                         >
                                             {won ? 'W' : 'L'} {game.scoreA}-
                                             {game.scoreB}
                                         </span>
                                         <Link
                                             to={`/results/${game.id}`}
-                                            className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded transition"
+                                            className={`${btnSecondary} px-3 py-1.5`}
                                         >
                                             View
                                         </Link>
                                         <button
-                                            className="bg-gray-400 hover:bg-gray-500 text-white px-3 py-1 rounded transition cursor-pointer"
+                                            className={`${btnGhost} px-3 py-1.5`}
                                             onClick={() =>
                                                 handleDelete(game.id)
                                             }

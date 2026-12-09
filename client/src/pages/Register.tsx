@@ -1,7 +1,16 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { API_URL } from '../util/util';
 import { useSlowFlag } from '../util/useSlowFlag';
+import { motion } from 'motion/react';
+import {
+    alertError,
+    alertSuccess,
+    btnPrimary,
+    input,
+    label,
+    pageCenter,
+} from '../util/styles';
 
 const Register = () => {
     const navigate = useNavigate();
@@ -51,56 +60,84 @@ const Register = () => {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-            <form
-                className="bg-white p-6 rounded shadow-md w-80"
+        <div className={pageCenter}>
+            <motion.form
+                className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-2xl shadow-black/40"
                 onSubmit={handleSubmit}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
             >
-                <h2 className="text-2xl font-bold mb-4">Register</h2>
+                <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-orange-500 text-lg font-black text-zinc-950">
+                    5
+                </div>
+                <h2 className="mb-1 text-2xl font-bold tracking-tight text-white">
+                    Create an account
+                </h2>
+                <p className="mb-8 text-sm text-zinc-500">
+                    It only takes a second.
+                </p>
+                <label className={label} htmlFor="username">
+                    Username
+                </label>
                 <input
-                    className="w-full mb-2 p-2 border rounded"
+                    id="username"
+                    className={`${input} mb-4`}
                     type="text"
                     name="username"
-                    placeholder="Username"
                     value={form.username}
                     onChange={handleChange}
                     required
                 />
+                <label className={label} htmlFor="email">
+                    Email
+                </label>
                 <input
-                    className="w-full mb-2 p-2 border rounded"
+                    id="email"
+                    className={`${input} mb-4`}
                     type="email"
                     name="email"
-                    placeholder="Email"
                     value={form.email}
                     onChange={handleChange}
                     required
                 />
+                <label className={label} htmlFor="password">
+                    Password
+                </label>
                 <input
-                    className="w-full mb-2 p-2 border rounded"
+                    id="password"
+                    className={`${input} mb-6`}
                     type="password"
                     name="password"
-                    placeholder="Password"
                     value={form.password}
                     onChange={handleChange}
                     required
                 />
                 <button
-                    className={`w-full bg-blue-500 text-white p-2 rounded mt-2 transition hover:bg-blue-600 cursor-pointer ${loading ? 'opacity-50' : ''}`}
+                    className={`${btnPrimary} w-full`}
                     type="submit"
                     disabled={loading}
                 >
-                    {loading ? 'Registering...' : 'Register'}
+                    {loading ? 'Creating account...' : 'Sign up'}
                 </button>
-                {error && <div className="text-red-500 mt-2">{error}</div>}
+                {error && <div className={`${alertError} mt-4`}>{error}</div>}
                 {success && (
-                    <div className="text-green-500 mt-2">{success}</div>
+                    <div className={`${alertSuccess} mt-4`}>{success}</div>
                 )}
                 {slow && !success && !error && (
-                    <div className="text-gray-500 text-sm mt-2">
+                    <div className="mt-4 text-sm text-zinc-500">
                         The server may be waking up — this can take ~30 seconds.
                     </div>
                 )}
-            </form>
+                <p className="mt-8 text-center text-sm text-zinc-500">
+                    Already have an account?{' '}
+                    <Link
+                        to="/login"
+                        className="font-semibold text-orange-400 hover:text-orange-300"
+                    >
+                        Log in
+                    </Link>
+                </p>
+            </motion.form>
         </div>
     );
 };

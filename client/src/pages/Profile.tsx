@@ -1,5 +1,16 @@
 import { useEffect, useState } from 'react';
 import { API_URL } from '../util/util';
+import {
+    alertError,
+    alertSuccess,
+    btnGhost,
+    btnPrimary,
+    btnSecondary,
+    card,
+    input,
+    label,
+    pageCenter,
+} from '../util/styles';
 
 const Profile = () => {
     const [profile, setProfile] = useState({
@@ -99,88 +110,120 @@ const Profile = () => {
         }
     };
 
+    const fields = [
+        { label: 'Username', value: profile.username },
+        { label: 'Email', value: profile.email },
+        { label: 'Role', value: profile.role },
+    ];
+
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-            <div className="bg-white p-6 rounded shadow-md w-96">
-                <h2 className="text-2xl font-bold mb-4">Profile</h2>
-                {error && <div className="text-red-500 mb-2">{error}</div>}
+        <div className={pageCenter}>
+            <div className={`${card} w-full max-w-md p-8`}>
+                <div className="mb-6 flex items-center gap-4">
+                    <div className="flex shrink-0 items-center justify-center rounded-full font-bold uppercase h-14 w-14 bg-orange-500 text-xl text-zinc-950">
+                        {profile.username.charAt(0) || '?'}
+                    </div>
+                    <div className="min-w-0">
+                        <h2 className="truncate text-2xl font-bold tracking-tight">
+                            {profile.username || 'Profile'}
+                        </h2>
+                        <p className="text-sm text-zinc-500 capitalize">
+                            {profile.role}
+                        </p>
+                    </div>
+                </div>
+                {error && <div className={`${alertError} mb-4`}>{error}</div>}
                 {success && (
-                    <div className="text-green-500 mb-2">{success}</div>
+                    <div className={`${alertSuccess} mb-4`}>{success}</div>
                 )}
                 {!edit ? (
                     <>
-                        <div className="mb-2">
-                            <span className="font-semibold">Username:</span>{' '}
-                            {profile.username}
-                        </div>
-                        <div className="mb-2">
-                            <span className="font-semibold">Email:</span>{' '}
-                            {profile.email}
-                        </div>
-                        <div className="mb-2">
-                            <span className="font-semibold">Role:</span>{' '}
-                            {profile.role}
-                        </div>
-                        <div className="mb-2">
-                            <span className="font-semibold">Description:</span>{' '}
-                            {profile.description || (
-                                <span className="text-gray-400">
-                                    No description
-                                </span>
-                            )}
+                        <dl className="divide-y divide-zinc-800 border-y border-zinc-800">
+                            {fields.map((f) => (
+                                <div
+                                    key={f.label}
+                                    className="flex justify-between gap-4 py-3 text-sm"
+                                >
+                                    <dt className="text-zinc-500">{f.label}</dt>
+                                    <dd className="truncate font-medium">
+                                        {f.value}
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <div className="mt-5">
+                            <div className={label}>About</div>
+                            <p className="text-sm text-zinc-300">
+                                {profile.description || (
+                                    <span className="text-zinc-500">
+                                        No description yet
+                                    </span>
+                                )}
+                            </p>
                         </div>
                         <button
-                            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded mt-4"
+                            className={`${btnSecondary} mt-6 w-full`}
                             onClick={() => setEdit(true)}
                         >
-                            Update Profile
+                            Edit profile
                         </button>
                     </>
                 ) : (
                     <>
+                        <label className={label} htmlFor="username">
+                            Username
+                        </label>
                         <input
-                            className="w-full mb-2 p-2 border rounded"
+                            id="username"
+                            className={`${input} mb-4`}
                             type="text"
                             name="username"
                             value={form.username}
                             onChange={handleChange}
-                            placeholder="Username"
                         />
+                        <label className={label} htmlFor="email">
+                            Email
+                        </label>
                         <input
-                            className="w-full mb-2 p-2 border rounded"
+                            id="email"
+                            className={`${input} mb-4`}
                             type="email"
                             name="email"
                             value={form.email}
                             onChange={handleChange}
-                            placeholder="Email"
                         />
+                        <label className={label} htmlFor="description">
+                            About
+                        </label>
                         <textarea
-                            className="w-full mb-2 p-2 border rounded"
+                            id="description"
+                            className={`${input} mb-6`}
                             name="description"
                             value={form.description}
                             onChange={handleChange}
-                            placeholder="Description"
                             rows={3}
                         />
-                        <button
-                            className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded mt-2"
-                            onClick={handleUpdate}
-                        >
-                            Save
-                        </button>
-                        <button
-                            className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded mt-2 ml-2"
-                            onClick={() => {
-                                setForm({
-                                    username: profile.username,
-                                    email: profile.email,
-                                    description: profile.description,
-                                });
-                                setEdit(false);
-                            }}
-                        >
-                            Cancel
-                        </button>
+                        <div className="flex gap-2">
+                            <button
+                                className={`${btnPrimary} flex-1`}
+                                onClick={handleUpdate}
+                            >
+                                Save
+                            </button>
+                            <button
+                                className={`${btnGhost} flex-1`}
+                                onClick={() => {
+                                    setForm({
+                                        username: profile.username,
+                                        email: profile.email,
+                                        description: profile.description,
+                                    });
+                                    setEdit(false);
+                                }}
+                            >
+                                Cancel
+                            </button>
+                        </div>
                     </>
                 )}
             </div>

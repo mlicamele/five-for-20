@@ -11,13 +11,7 @@ import { categoryLabel } from '../util/util';
 import { sortTeamIds } from '../util/sortTeam';
 import type { Player, Quarter } from '../util/types';
 import PlayerCard from './PlayerCard';
-import {
-    btnGhost,
-    btnPrimary,
-    btnSecondary,
-    card,
-    label,
-} from '../util/styles';
+import { btnBlack, btnGray, btnOrange, card } from '../util/styles';
 
 const QUARTER_MS = 1800;
 
@@ -74,7 +68,7 @@ const TeamColumn = ({
     showWinner,
 }: TeamColumnProps) => (
     <motion.div
-        className={`${card} p-5 ${showWinner && won ? 'border-orange-500' : ''}`}
+        className={`${card} border-2 p-4 ${showWinner && won ? 'border-orange-500 shadow-orange-200' : 'border-transparent'}`}
         initial={{ opacity: 0, x: fromLeft ? -80 : 80 }}
         animate={{
             opacity: showWinner && !won ? 0.6 : 1,
@@ -83,13 +77,17 @@ const TeamColumn = ({
         }}
         transition={{ type: 'spring', stiffness: 120, damping: 15 }}
     >
-        <div className="mb-4 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 truncate text-lg font-bold text-white">
-                {username}
+        <div className="flex justify-between items-center mb-3">
+            <h2 className="flex min-w-0 items-center gap-2 text-xl font-bold">
+                <span className="truncate">{username}</span>
                 {showWinner && won && (
-                    <span className="rounded-full bg-orange-500 px-2 py-0.5 text-[11px] font-bold tracking-wider text-zinc-950 uppercase">
-                        Winner
-                    </span>
+                    <motion.span
+                        className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-700"
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                    >
+                        🏆 Winner
+                    </motion.span>
                 )}
             </h2>
             <span className="shrink-0 text-sm text-zinc-500">
@@ -149,7 +147,7 @@ const GameResultView = ({
 
     return (
         <>
-            <div className="mb-6 text-center text-sm text-zinc-500">
+            <div className="mb-4 text-center text-zinc-500">
                 {categoryLabel(result.category)}
                 {result.createdAt &&
                     ` · ${new Date(result.createdAt).toLocaleString()}`}
@@ -166,42 +164,57 @@ const GameResultView = ({
                     showWinner={showWinner}
                 />
 
-                <div className="rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-950 p-6 text-center shadow-2xl shadow-black/40 lg:sticky lg:top-24">
-                    <div className={`${label} mb-2`}>
+                <div className={`${card} p-5 text-center lg:sticky lg:top-24`}>
+                    <div className="mb-3 flex justify-center gap-1.5">
+                        {result.quarters.map((_, i) => (
+                            <span
+                                key={i}
+                                className={`h-1.5 w-8 rounded-full transition-colors duration-500 ${i < step ? 'bg-orange-500' : 'bg-zinc-200'}`}
+                            />
+                        ))}
+                    </div>
+                    <div className="mb-1 text-sm font-medium tracking-wide text-zinc-500 uppercase">
                         {showWinner
                             ? 'Final'
                             : step === 0
                               ? 'Tip-off'
                               : `End of Q${step}`}
                     </div>
-                    <div className="mb-6 flex items-center justify-center gap-5 font-mono text-6xl font-black tracking-tight text-white tabular-nums">
-                        <span>
+                    <div className="mb-4 flex items-center justify-center space-x-4 text-5xl font-extrabold tabular-nums">
+                        <span
+                            className={
+                                showWinner && result.winner === 'A'
+                                    ? 'text-orange-500'
+                                    : ''
+                            }
+                        >
                             <CountUp value={scoreA} />
                         </span>
-                        <span className="text-zinc-600">–</span>
-                        <span>
+                        <span className="text-zinc-300">-</span>
+                        <span
+                            className={
+                                showWinner && result.winner === 'B'
+                                    ? 'text-orange-500'
+                                    : ''
+                            }
+                        >
                             <CountUp value={scoreB} />
                         </span>
                     </div>
 
-                    <table className="mb-6 w-full text-sm tabular-nums">
+                    <table className="mb-4 w-full text-sm tabular-nums">
                         <thead>
-                            <tr className="border-b border-zinc-800 text-xs text-zinc-500">
+                            <tr className="border-b border-zinc-200 text-zinc-500">
                                 <th></th>
                                 {result.quarters.map((_, i) => (
-                                    <th key={i} className="pb-2 font-semibold">
-                                        Q{i + 1}
-                                    </th>
+                                    <th key={i}>Q{i + 1}</th>
                                 ))}
                             </tr>
                         </thead>
                         <tbody>
                             {(['a', 'b'] as const).map((side) => (
-                                <tr
-                                    key={side}
-                                    className="border-b border-zinc-800 last:border-0"
-                                >
-                                    <td className="max-w-24 truncate py-2 text-left font-semibold">
+                                <tr key={side}>
+                                    <td className="max-w-24 truncate py-1.5 text-left font-semibold">
                                         {side === 'a'
                                             ? result.playerA
                                             : result.playerB}
@@ -222,7 +235,7 @@ const GameResultView = ({
                                                     {q[side]}
                                                 </motion.span>
                                             ) : (
-                                                <span className="text-zinc-600">
+                                                <span className="text-zinc-300">
                                                     -
                                                 </span>
                                             )}
@@ -236,7 +249,7 @@ const GameResultView = ({
                     <AnimatePresence>
                         {showWinner && (
                             <motion.h2
-                                className={`text-2xl font-extrabold tracking-tight ${me === winnerName ? 'text-orange-400' : ''}`}
+                                className={`text-2xl font-bold ${me === winnerName ? 'text-orange-500' : ''}`}
                                 initial={{ opacity: 0, scale: 0.5 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.5 }}
@@ -251,12 +264,12 @@ const GameResultView = ({
                         )}
                     </AnimatePresence>
 
-                    <div className="mt-6 flex flex-wrap justify-center gap-2">
+                    <div className="flex justify-center flex-wrap gap-2 mt-4">
                         {onRejoin &&
                             (rejoinRequested === me ? (
                                 <button
                                     type="button"
-                                    className={btnGhost}
+                                    className={btnGray}
                                     disabled
                                 >
                                     Waiting for opponent to accept...
@@ -264,7 +277,7 @@ const GameResultView = ({
                             ) : (
                                 <button
                                     type="button"
-                                    className={btnPrimary}
+                                    className={btnBlack}
                                     onClick={onRejoin}
                                 >
                                     {rejoinRequested
@@ -272,10 +285,10 @@ const GameResultView = ({
                                         : 'Rejoin'}
                                 </button>
                             ))}
-                        <Link to="/history" className={btnGhost}>
-                            History
+                        <Link to="/history" className={btnGray}>
+                            Back to History
                         </Link>
-                        <Link to="/" className={btnSecondary}>
+                        <Link to="/" className={btnOrange}>
                             Home
                         </Link>
                     </div>

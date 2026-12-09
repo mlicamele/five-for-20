@@ -6,9 +6,9 @@ import { motion } from 'motion/react';
 import {
     alertError,
     alertSuccess,
-    btnPrimary,
+    btnOrange,
+    card,
     input,
-    label,
     pageCenter,
 } from '../util/styles';
 
@@ -62,81 +62,67 @@ const Register = () => {
     return (
         <div className={pageCenter}>
             <motion.form
-                className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-2xl shadow-black/40"
+                className={`${card} w-full max-w-sm p-7`}
                 onSubmit={handleSubmit}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
             >
-                <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-orange-500 text-lg font-black text-zinc-950">
-                    5
-                </div>
-                <h2 className="mb-1 text-2xl font-bold tracking-tight text-white">
-                    Create an account
-                </h2>
-                <p className="mb-8 text-sm text-zinc-500">
-                    It only takes a second.
+                <h2 className="mb-1 text-2xl font-bold">Register</h2>
+                <p className="mb-5 text-sm text-zinc-500">
+                    Create an account to start drafting.
                 </p>
-                <label className={label} htmlFor="username">
-                    Username
-                </label>
                 <input
-                    id="username"
-                    className={`${input} mb-4`}
+                    className={`${input} mb-3`}
                     type="text"
                     name="username"
+                    placeholder="Username"
                     value={form.username}
                     onChange={handleChange}
                     required
                 />
-                <label className={label} htmlFor="email">
-                    Email
-                </label>
                 <input
-                    id="email"
-                    className={`${input} mb-4`}
+                    className={`${input} mb-3`}
                     type="email"
                     name="email"
+                    placeholder="Email"
                     value={form.email}
                     onChange={handleChange}
                     required
                 />
-                <label className={label} htmlFor="password">
-                    Password
-                </label>
                 <input
-                    id="password"
-                    className={`${input} mb-6`}
+                    className={`${input} mb-3`}
                     type="password"
                     name="password"
+                    placeholder="Password"
                     value={form.password}
                     onChange={handleChange}
                     required
                 />
                 <button
-                    className={`${btnPrimary} w-full`}
+                    className={`${btnOrange} mt-1 w-full`}
                     type="submit"
                     disabled={loading}
                 >
-                    {loading ? 'Creating account...' : 'Sign up'}
+                    {loading ? 'Registering...' : 'Register'}
                 </button>
-                {error && <div className={`${alertError} mt-4`}>{error}</div>}
+                {error && <div className={`${alertError} mt-3`}>{error}</div>}
                 {success && (
-                    <div className={`${alertSuccess} mt-4`}>{success}</div>
+                    <div className={`${alertSuccess} mt-3`}>{success}</div>
                 )}
-                {slow && !success && !error && (
-                    <div className="mt-4 text-sm text-zinc-500">
-                        The server may be waking up — this can take ~30 seconds.
-                    </div>
-                )}
-                <p className="mt-8 text-center text-sm text-zinc-500">
+                <p className="mt-5 text-center text-sm text-zinc-500">
                     Already have an account?{' '}
                     <Link
                         to="/login"
-                        className="font-semibold text-orange-400 hover:text-orange-300"
+                        className="font-semibold text-orange-600 hover:underline"
                     >
-                        Log in
+                        Login
                     </Link>
                 </p>
+                {slow && !success && !error && (
+                    <div className="mt-3 text-sm text-zinc-500">
+                        The server may be waking up — this can take ~30 seconds.
+                    </div>
+                )}
             </motion.form>
         </div>
     );

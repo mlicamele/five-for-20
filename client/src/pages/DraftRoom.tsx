@@ -12,18 +12,18 @@ import PlayerCard from '../components/PlayerCard';
 import GameResultView from '../components/GameResultView';
 import {
     alertError,
-    btnGhost,
-    btnPrimary,
-    btnSecondary,
+    btnOrange,
+    btnGray,
+    btnBlack,
     card,
     input,
-    label,
     page,
     pageCenter,
 } from '../util/styles';
 
 const TEAM_SIZE = 5;
 const BID_STEPS = [1, 2, 5];
+const STARTING_BUDGET = 20;
 
 type DraftRoomProps = {
     mode: 'create' | 'join';
@@ -41,39 +41,46 @@ const TeamPanel = ({ seat, isMe, hasHighBid, players }: TeamPanelProps) => {
 
     return (
         <div
-            className={`${card} p-5 transition ${hasHighBid ? 'border-orange-500 shadow-orange-500/10' : ''}`}
+            className={`${card} border-2 p-4 transition ${hasHighBid ? 'border-orange-500 shadow-orange-200' : 'border-transparent'}`}
         >
-            <div className="mb-3 flex items-center justify-between">
-                <div className="flex min-w-0 items-center gap-3">
+            <div className="mb-2 flex items-center justify-between">
+                <h2 className="flex min-w-0 items-center gap-2 text-xl font-bold">
                     <span
-                        className={`flex shrink-0 items-center justify-center rounded-full font-bold uppercase h-9 w-9 text-sm ${isMe ? 'bg-orange-500 text-white' : 'bg-zinc-800 text-zinc-400'}`}
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm text-white uppercase ${isMe ? 'bg-orange-500' : 'bg-zinc-900'}`}
                     >
                         {seat.username.charAt(0)}
                     </span>
-                    <div className="min-w-0">
-                        <h2 className="truncate text-lg font-bold text-white">
-                            {seat.username}
-                        </h2>
-                        <div className="text-xs text-zinc-500">
-                            {isMe ? 'You' : 'Opponent'} · {seat.team.length}/
-                            {TEAM_SIZE} players
-                        </div>
-                    </div>
-                </div>
-                <div className="text-right">
-                    <div className="text-2xl font-black text-white tabular-nums">
-                        ${seat.budget}
-                    </div>
-                    <div className="text-[11px] tracking-wider text-zinc-500 uppercase">
-                        left
-                    </div>
-                </div>
+                    <span className="truncate">{seat.username}</span>
+                    {isMe && (
+                        <span className="text-sm font-normal text-zinc-500">
+                            (you)
+                        </span>
+                    )}
+                </h2>
+                <motion.span
+                    key={seat.budget}
+                    className="text-lg font-bold text-zinc-900 tabular-nums"
+                    initial={{ scale: 1.3 }}
+                    animate={{ scale: 1 }}
+                >
+                    ${seat.budget}
+                </motion.span>
             </div>
-            <div className="mb-4 h-1 rounded-full bg-zinc-800">
+            <div className="mb-1 h-1.5 rounded-full bg-zinc-100">
                 <motion.div
-                    className="h-1 rounded-full bg-emerald-500"
-                    animate={{ width: `${(seat.budget / 20) * 100}%` }}
+                    className="h-1.5 rounded-full bg-orange-500"
+                    animate={{
+                        width: `${(seat.budget / STARTING_BUDGET) * 100}%`,
+                    }}
                 />
+            </div>
+            <div className="mb-3 text-xs text-zinc-500">
+                {seat.team.length}/{TEAM_SIZE} players
+                {hasHighBid && (
+                    <span className="ml-2 font-semibold text-orange-600">
+                        · Winning bid
+                    </span>
+                )}
             </div>
             <div className="space-y-2">
                 {sortTeamIds(seat.team, players).map((id) => (
@@ -92,9 +99,9 @@ const TeamPanel = ({ seat, isMe, hasHighBid, players }: TeamPanelProps) => {
                 {Array.from({ length: emptySlots }, (_, i) => (
                     <div
                         key={`empty-${i}`}
-                        className="rounded-lg border border-dashed border-zinc-700 py-3 text-center text-xs text-zinc-500"
+                        className="rounded-lg border-2 border-dashed border-zinc-200 p-2 text-center text-sm text-zinc-400"
                     >
-                        Open slot
+                        Empty slot
                     </div>
                 ))}
             </div>
@@ -111,6 +118,8 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
     const [customBid, setCustomBid] = useState('');
     const [now, setNow] = useState(() => Date.now());
     const [frozen, setFrozen] = useState(false);
+    const [copied, setCopied] = useState(false);
+    const [timerTotal, setTimerTotal] = useState(1);
     const players = usePlayers(
         state
             ? [state.current ?? '', ...state.seats.flatMap((seat) => seat.team)]
@@ -170,7 +179,28 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
         return () => clearTimeout(timer);
     }, [highBidAmount, currentPlayerId]);
 
+    const deadline = state?.deadline ?? null;
+    useEffect(() => {
+        if (deadline !== null) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setTimerTotal(Math.max(1, deadline - Date.now()));
+        }
+    }, [deadline]);
+
     const slowConnect = useSlowFlag(!state && !error);
+
+    const copyCode = async () => {
+        if (!state) {
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(state.code);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
+        } catch {
+            setCopied(false);
+        }
+    };
 
     const start = () => {
         socketRef.current?.emit('room:start');
@@ -201,22 +231,22 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
     if (!state) {
         return (
             <div className={pageCenter}>
-                <div className={`${card} w-full max-w-sm p-8 text-center`}>
+                <div className={`${card} w-96 p-6 text-center`}>
                     {error ? (
                         <>
-                            <div className={`${alertError} mb-6`}>{error}</div>
-                            <Link to="/" className={btnSecondary}>
+                            <div className={`${alertError} mb-4`}>{error}</div>
+                            <Link to="/" className={btnOrange}>
                                 Back to Home
                             </Link>
                         </>
                     ) : (
                         <>
-                            <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-zinc-800 border-t-orange-500" />
-                            <div className="text-zinc-400">
+                            <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-zinc-200 border-t-orange-500" />
+                            <div className="text-zinc-500">
                                 Connecting to room...
                             </div>
                             {slowConnect && (
-                                <div className="mt-2 text-sm text-zinc-500">
+                                <div className="mt-2 text-sm text-zinc-400">
                                     The server may be waking up — this can take
                                     ~30 seconds.
                                 </div>
@@ -232,7 +262,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
     if (state.result && seatA && seatB) {
         return (
             <div className={page}>
-                <div className="mx-auto max-w-6xl">
+                <div className="max-w-5xl mx-auto">
                     {error && (
                         <div className={`${alertError} mb-4`}>{error}</div>
                     )}
@@ -274,27 +304,24 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
 
     return (
         <div className={page}>
-            <div className="mx-auto max-w-6xl">
-                <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-zinc-900 px-5 py-4">
-                    <div>
-                        <div className={`${label} mb-0.5`}>Room code</div>
-                        <div className="font-mono text-2xl font-black tracking-[0.3em] text-orange-400">
+            <div className="max-w-5xl mx-auto">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                        <span className="text-zinc-500">Room code: </span>
+                        <span className="rounded-lg bg-white px-3 py-1 font-mono text-2xl font-bold tracking-widest shadow-sm ring-1 ring-zinc-900/5">
                             {state.code}
-                        </div>
+                        </span>
+                        <button
+                            type="button"
+                            className="cursor-pointer rounded-lg px-2 py-1 text-sm font-medium text-orange-600 transition hover:bg-orange-50"
+                            onClick={copyCode}
+                        >
+                            {copied ? 'Copied!' : 'Copy'}
+                        </button>
                     </div>
-                    <div className="flex gap-8 text-right">
-                        <div>
-                            <div className={`${label} mb-0.5`}>Pool</div>
-                            <div className="font-semibold text-white">
-                                {categoryLabel(state.category)}
-                            </div>
-                        </div>
-                        <div>
-                            <div className={`${label} mb-0.5`}>In queue</div>
-                            <div className="font-semibold text-white tabular-nums">
-                                {state.queue.length}
-                            </div>
-                        </div>
+                    <div className="rounded-full bg-white px-3 py-1 text-sm text-zinc-500 shadow-sm ring-1 ring-zinc-900/5">
+                        {categoryLabel(state.category)} · {state.queue.length}{' '}
+                        players left in queue
                     </div>
                 </div>
 
@@ -318,7 +345,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                             <div className={`${card} p-6 text-center`}>
                                 {state.seats[0]?.username === me && (
                                     <div className="mb-4 text-left">
-                                        <label className={label}>
+                                        <label className="mb-1 block text-sm text-zinc-600">
                                             Category
                                         </label>
                                         <select
@@ -341,10 +368,24 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                 )}
                                 {state.seats.length < 2 ? (
                                     <>
-                                        <h2 className="text-xl font-bold mb-2">
+                                        <div className="mx-auto mb-3 flex w-fit gap-1.5">
+                                            {[0, 1, 2].map((i) => (
+                                                <motion.span
+                                                    key={i}
+                                                    className="h-2.5 w-2.5 rounded-full bg-orange-500"
+                                                    animate={{ y: [0, -6, 0] }}
+                                                    transition={{
+                                                        repeat: Infinity,
+                                                        duration: 0.8,
+                                                        delay: i * 0.15,
+                                                    }}
+                                                />
+                                            ))}
+                                        </div>
+                                        <h2 className="mb-2 text-xl font-bold">
                                             Waiting for an opponent
                                         </h2>
-                                        <p className="text-zinc-400">
+                                        <p className="text-zinc-600">
                                             Share the code{' '}
                                             <span className="font-mono font-bold">
                                                 {state.code}
@@ -357,12 +398,12 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         <h2 className="text-xl font-bold mb-2">
                                             Ready to start
                                         </h2>
-                                        <p className="text-zinc-400 mb-3">
+                                        <p className="text-zinc-600 mb-3">
                                             Your opponent is in. Click to begin
                                             the draft.
                                         </p>
                                         <button
-                                            className={`${btnPrimary} px-6`}
+                                            className={`${btnOrange} px-6`}
                                             onClick={start}
                                         >
                                             Start Game
@@ -374,7 +415,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                             Waiting for{' '}
                                             {state.seats[0]?.username} to start
                                         </h2>
-                                        <p className="text-zinc-400">
+                                        <p className="text-zinc-600">
                                             The host will begin the draft any
                                             moment.
                                         </p>
@@ -398,25 +439,22 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
 
                         {state.phase === 'bidding' && (
                             <div className={`${card} p-4`}>
-                                <div className="mb-4 flex items-center justify-between">
+                                <div className="mb-2 flex items-center justify-between">
                                     <div>
                                         {state.highBid ? (
-                                            <>
-                                                <div
-                                                    className={`${label} mb-0`}
-                                                >
-                                                    High bid
-                                                </div>
-                                                <div className="text-lg">
-                                                    <span className="font-extrabold text-orange-400">
-                                                        ${state.highBid.amount}
-                                                    </span>{' '}
-                                                    <span className="text-zinc-500">
-                                                        by{' '}
-                                                        {state.highBid.username}
-                                                    </span>
-                                                </div>
-                                            </>
+                                            <motion.div
+                                                key={state.highBid.amount}
+                                                initial={{ opacity: 0, y: -8 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                            >
+                                                <span className="font-semibold">
+                                                    {state.highBid.username}
+                                                </span>{' '}
+                                                bid{' '}
+                                                <span className="font-bold text-orange-600">
+                                                    ${state.highBid.amount}
+                                                </span>
+                                            </motion.div>
                                         ) : (
                                             <span className="text-zinc-500">
                                                 No bids yet
@@ -424,10 +462,18 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         )}
                                     </div>
                                     <div
-                                        className={`rounded-lg px-2.5 py-1 font-mono text-2xl font-bold tabular-nums ${secondsLeft <= 3 ? 'animate-pulse bg-red-500/10 text-red-400' : 'bg-zinc-800 text-zinc-100'}`}
+                                        className={`text-2xl font-bold tabular-nums ${secondsLeft <= 3 ? 'animate-pulse text-red-500' : 'text-zinc-700'}`}
                                     >
                                         {secondsLeft.toFixed(1)}s
                                     </div>
+                                </div>
+                                <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-zinc-100">
+                                    <div
+                                        className={`h-full rounded-full transition-[width] duration-100 ease-linear ${secondsLeft <= 3 ? 'bg-red-500' : 'bg-orange-500'}`}
+                                        style={{
+                                            width: `${Math.min(100, ((secondsLeft * 1000) / timerTotal) * 100)}%`,
+                                        }}
+                                    />
                                 </div>
                                 <div className="grid grid-cols-3 gap-2 mb-2">
                                     {BID_STEPS.map((step) => {
@@ -439,7 +485,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         return (
                                             <button
                                                 key={step}
-                                                className={`${btnPrimary} text-base`}
+                                                className={btnOrange}
                                                 disabled={disabled}
                                                 onClick={() => placeBid(amount)}
                                             >
@@ -466,7 +512,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         required
                                     />
                                     <button
-                                        className={btnSecondary}
+                                        className={btnBlack}
                                         type="submit"
                                         disabled={!canBid || frozen}
                                     >
@@ -474,7 +520,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                     </button>
                                 </form>
                                 {iHaveHighBid && (
-                                    <div className="mt-3 text-sm font-medium text-orange-400">
+                                    <div className="mt-2 text-sm font-medium text-orange-600">
                                         You have the high bid
                                     </div>
                                 )}
@@ -482,27 +528,27 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                         )}
 
                         {state.phase === 'choosing' && (
-                            <div className={`${card} p-5 text-center`}>
+                            <div className={`${card} p-4 text-center`}>
                                 <div
-                                    className={`mb-2 font-mono text-2xl font-bold tabular-nums ${secondsLeft <= 3 ? 'text-red-400' : 'text-zinc-100'}`}
+                                    className={`mb-2 text-2xl font-bold tabular-nums ${secondsLeft <= 3 ? 'animate-pulse text-red-500' : 'text-zinc-700'}`}
                                 >
                                     {secondsLeft.toFixed(1)}s
                                 </div>
                                 {state.chooser === me ? (
                                     <>
-                                        <p className="mb-3 text-zinc-400">
+                                        <p className="mb-3 text-zinc-600">
                                             Your opponent is out of money. Keep
                                             this player or give them away?
                                         </p>
                                         <div className="flex justify-center space-x-2">
                                             <button
-                                                className={`${btnPrimary} px-6`}
+                                                className={`${btnBlack} px-6`}
                                                 onClick={() => choose(true)}
                                             >
                                                 Keep
                                             </button>
                                             <button
-                                                className={`${btnGhost} px-6`}
+                                                className={`${btnGray} px-6`}
                                                 onClick={() => choose(false)}
                                             >
                                                 Give
@@ -510,7 +556,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                                         </div>
                                     </>
                                 ) : (
-                                    <p className="text-zinc-400">
+                                    <p className="text-zinc-600">
                                         {state.chooser} is deciding whether to
                                         keep or give this player...
                                     </p>
@@ -519,19 +565,24 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                         )}
 
                         {state.phase === 'awarding' && (
-                            <div className={`${card} p-5 text-center`}>
-                                <h2 className="text-lg font-bold">
+                            <motion.div
+                                className={`${card} p-4 text-center`}
+                                initial={{ scale: 0.9, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                            >
+                                <h2 className="text-xl font-bold">
                                     {state.seats.some(
                                         (s) => s.team.length >= TEAM_SIZE,
                                     )
                                         ? `Awarded to ${state.chooser}`
                                         : `No bids — awarded to ${state.chooser}`}
                                 </h2>
-                            </div>
+                            </motion.div>
                         )}
 
                         {state.phase === 'finished' && (
                             <div className={`${card} p-6 text-center`}>
+                                <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-zinc-200 border-t-orange-500" />
                                 <h2 className="mb-2 text-xl font-bold">
                                     Teams are set!
                                 </h2>
@@ -553,7 +604,7 @@ const DraftRoom = ({ mode }: DraftRoomProps) => {
                             players={players}
                         />
                     ) : (
-                        <div className="flex min-h-48 items-center justify-center rounded-xl border-2 border-dashed border-zinc-700 text-sm text-zinc-500">
+                        <div className="flex min-h-48 items-center justify-center rounded-xl border-2 border-dashed border-zinc-300 bg-white/50 text-zinc-400">
                             Waiting for opponent...
                         </div>
                     )}

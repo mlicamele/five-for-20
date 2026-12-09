@@ -4,13 +4,7 @@ import { API_URL, fetchCurrentUser } from '../util/util';
 import { usePlayers } from '../util/usePlayers';
 import type { SavedGame } from '../util/types';
 import GameResultView from '../components/GameResultView';
-import {
-    alertError,
-    btnSecondary,
-    card,
-    page,
-    pageCenter,
-} from '../util/styles';
+import { alertError, btnOrange, card, page, pageCenter } from '../util/styles';
 
 const Results = () => {
     const { id } = useParams();
@@ -51,9 +45,9 @@ const Results = () => {
     if (error) {
         return (
             <div className={pageCenter}>
-                <div className={`${card} w-full max-w-sm p-8 text-center`}>
-                    <div className={`${alertError} mb-6`}>{error}</div>
-                    <Link to="/history" className={btnSecondary}>
+                <div className={`${card} w-96 p-6 text-center`}>
+                    <div className={`${alertError} mb-4`}>{error}</div>
+                    <Link to="/history" className={btnOrange}>
                         Back to History
                     </Link>
                 </div>
@@ -64,6 +58,7 @@ const Results = () => {
     if (!game) {
         return (
             <div className={pageCenter}>
+                <div className="mb-3 h-8 w-8 animate-spin rounded-full border-4 border-zinc-200 border-t-orange-500" />
                 <div className="text-zinc-500">Loading game...</div>
             </div>
         );
@@ -71,7 +66,7 @@ const Results = () => {
 
     return (
         <div className={page}>
-            <div className="mx-auto max-w-6xl">
+            <div className="max-w-5xl mx-auto">
                 <GameResultView result={game} players={players} me={me} />
             </div>
         </div>

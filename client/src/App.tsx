@@ -11,7 +11,7 @@ import History from './pages/History';
 function App() {
     return (
         <Router>
-            <div className="min-h-screen bg-zinc-950 text-zinc-100 antialiased">
+            <div className="min-h-screen bg-white text-zinc-900 antialiased">
                 <Navbar />
                 <Routes>
                     <Route path="/" element={<Home />} />

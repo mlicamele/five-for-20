@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { API_URL } from '../util/util';
+import { motion } from 'motion/react';
 import {
     alertError,
     alertSuccess,
-    btnGhost,
-    btnPrimary,
-    btnSecondary,
+    btnOrange,
+    btnGray,
+    btnBlack,
     card,
     input,
-    label,
     pageCenter,
 } from '../util/styles';
 
@@ -110,108 +110,98 @@ const Profile = () => {
         }
     };
 
-    const fields = [
-        { label: 'Username', value: profile.username },
-        { label: 'Email', value: profile.email },
-        { label: 'Role', value: profile.role },
-    ];
-
     return (
         <div className={pageCenter}>
-            <div className={`${card} w-full max-w-md p-8`}>
-                <div className="mb-6 flex items-center gap-4">
-                    <div className="flex shrink-0 items-center justify-center rounded-full font-bold uppercase h-14 w-14 bg-orange-500 text-xl text-zinc-950">
-                        {profile.username.charAt(0) || '?'}
+            <motion.div
+                className={`${card} w-full max-w-md overflow-hidden`}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+            >
+                <div className="h-20 bg-zinc-950" />
+                <div className="px-6 pb-6">
+                    <div className="-mt-8 mb-4 flex items-end gap-3">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-white bg-orange-500 text-2xl font-bold text-white uppercase shadow-md">
+                            {profile.username.charAt(0) || '?'}
+                        </div>
+                        <h2 className="pb-1 text-2xl font-bold">Profile</h2>
                     </div>
-                    <div className="min-w-0">
-                        <h2 className="truncate text-2xl font-bold tracking-tight">
-                            {profile.username || 'Profile'}
-                        </h2>
-                        <p className="text-sm text-zinc-500 capitalize">
-                            {profile.role}
-                        </p>
-                    </div>
-                </div>
-                {error && <div className={`${alertError} mb-4`}>{error}</div>}
-                {success && (
-                    <div className={`${alertSuccess} mb-4`}>{success}</div>
-                )}
-                {!edit ? (
-                    <>
-                        <dl className="divide-y divide-zinc-800 border-y border-zinc-800">
-                            {fields.map((f) => (
-                                <div
-                                    key={f.label}
-                                    className="flex justify-between gap-4 py-3 text-sm"
-                                >
-                                    <dt className="text-zinc-500">{f.label}</dt>
-                                    <dd className="truncate font-medium">
-                                        {f.value}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                        <div className="mt-5">
-                            <div className={label}>About</div>
-                            <p className="text-sm text-zinc-300">
+                    {error && (
+                        <div className={`${alertError} mb-3`}>{error}</div>
+                    )}
+                    {success && (
+                        <div className={`${alertSuccess} mb-3`}>{success}</div>
+                    )}
+                    {!edit ? (
+                        <>
+                            <div className="flex justify-between gap-4 border-b border-zinc-100 py-2.5">
+                                <span className="font-semibold text-zinc-500">
+                                    Username:
+                                </span>{' '}
+                                {profile.username}
+                            </div>
+                            <div className="flex justify-between gap-4 border-b border-zinc-100 py-2.5">
+                                <span className="font-semibold text-zinc-500">
+                                    Email:
+                                </span>{' '}
+                                {profile.email}
+                            </div>
+                            <div className="flex justify-between gap-4 border-b border-zinc-100 py-2.5">
+                                <span className="font-semibold text-zinc-500">
+                                    Role:
+                                </span>{' '}
+                                {profile.role}
+                            </div>
+                            <div className="flex justify-between gap-4 border-b border-zinc-100 py-2.5">
+                                <span className="font-semibold text-zinc-500">
+                                    Description:
+                                </span>{' '}
                                 {profile.description || (
-                                    <span className="text-zinc-500">
-                                        No description yet
+                                    <span className="text-zinc-400">
+                                        No description
                                     </span>
                                 )}
-                            </p>
-                        </div>
-                        <button
-                            className={`${btnSecondary} mt-6 w-full`}
-                            onClick={() => setEdit(true)}
-                        >
-                            Edit profile
-                        </button>
-                    </>
-                ) : (
-                    <>
-                        <label className={label} htmlFor="username">
-                            Username
-                        </label>
-                        <input
-                            id="username"
-                            className={`${input} mb-4`}
-                            type="text"
-                            name="username"
-                            value={form.username}
-                            onChange={handleChange}
-                        />
-                        <label className={label} htmlFor="email">
-                            Email
-                        </label>
-                        <input
-                            id="email"
-                            className={`${input} mb-4`}
-                            type="email"
-                            name="email"
-                            value={form.email}
-                            onChange={handleChange}
-                        />
-                        <label className={label} htmlFor="description">
-                            About
-                        </label>
-                        <textarea
-                            id="description"
-                            className={`${input} mb-6`}
-                            name="description"
-                            value={form.description}
-                            onChange={handleChange}
-                            rows={3}
-                        />
-                        <div className="flex gap-2">
+                            </div>
                             <button
-                                className={`${btnPrimary} flex-1`}
+                                className={`${btnOrange} mt-4`}
+                                onClick={() => setEdit(true)}
+                            >
+                                Update Profile
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <input
+                                className={`${input} mb-3`}
+                                type="text"
+                                name="username"
+                                value={form.username}
+                                onChange={handleChange}
+                                placeholder="Username"
+                            />
+                            <input
+                                className={`${input} mb-3`}
+                                type="email"
+                                name="email"
+                                value={form.email}
+                                onChange={handleChange}
+                                placeholder="Email"
+                            />
+                            <textarea
+                                className={`${input} mb-3`}
+                                name="description"
+                                value={form.description}
+                                onChange={handleChange}
+                                placeholder="Description"
+                                rows={3}
+                            />
+                            <button
+                                className={`${btnBlack} mt-2`}
                                 onClick={handleUpdate}
                             >
                                 Save
                             </button>
                             <button
-                                className={`${btnGhost} flex-1`}
+                                className={`${btnGray} mt-2 ml-2`}
                                 onClick={() => {
                                     setForm({
                                         username: profile.username,
@@ -223,10 +213,10 @@ const Profile = () => {
                             >
                                 Cancel
                             </button>
-                        </div>
-                    </>
-                )}
-            </div>
+                        </>
+                    )}
+                </div>
+            </motion.div>
         </div>
     );
 };

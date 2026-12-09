@@ -1,6 +1,32 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { CATEGORIES, fetchCurrentUser } from '../util/util';
+import {
+    btnGhost,
+    btnPrimary,
+    btnSecondary,
+    card,
+    eyebrow,
+    input,
+    label,
+    page,
+} from '../util/styles';
+
+const STEPS = [
+    {
+        title: 'Get $20',
+        text: 'You and a friend each start with the same budget.',
+    },
+    {
+        title: 'Bid on players',
+        text: 'Players are revealed one at a time. Outbid each other until both teams have 5.',
+    },
+    {
+        title: 'Watch the game',
+        text: 'Our model simulates the matchup quarter by quarter and picks a winner.',
+    },
+];
 
 const Home = () => {
     const navigate = useNavigate();
@@ -22,23 +48,66 @@ const Home = () => {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-            <div className="bg-white p-8 rounded shadow-md w-full max-w-2xl text-center">
-                <h1 className="text-3xl font-bold mb-4">5 for $20</h1>
-                <p className="mb-6 text-gray-700">
-                    You and a friend each get $20. Players are revealed one at a
-                    time and you bid against each other until you both have a
-                    team of 5. Then our model decides who wins, showing you a
-                    simulated game.
-                </p>
-                {loggedIn ? (
-                    <div className="grid grid-cols-2 gap-6 text-left">
-                        <div>
-                            <h2 className="text-xl font-bold mb-2">
+        <div className={page}>
+            <div className="mx-auto max-w-5xl">
+                <motion.div
+                    className="mb-14 pt-6 text-center"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                >
+                    <div className={`${eyebrow} mb-4`}>
+                        Live 1v1 auction draft
+                    </div>
+                    <h1 className="mb-5 text-5xl font-black tracking-tight text-white sm:text-7xl">
+                        Build your five.
+                        <br />
+                        <span className="text-orange-500">Spend $20.</span>
+                    </h1>
+                    <p className="mx-auto max-w-xl text-lg text-zinc-400">
+                        Bid head-to-head against a friend for NBA stars, Pokémon
+                        and cartoon legends, then watch our model play out the
+                        game.
+                    </p>
+                    {!loggedIn && (
+                        <div className="mt-8 flex justify-center gap-3">
+                            <Link
+                                to="/register"
+                                className={`${btnPrimary} px-6`}
+                            >
+                                Get started
+                            </Link>
+                            <Link to="/login" className={`${btnGhost} px-6`}>
+                                I have an account
+                            </Link>
+                        </div>
+                    )}
+                </motion.div>
+
+                {loggedIn && (
+                    <motion.div
+                        className="mx-auto mb-16 grid max-w-3xl gap-4 sm:grid-cols-2"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 }}
+                    >
+                        <div
+                            className={`${card} flex flex-col p-6 transition hover:border-orange-500/50`}
+                        >
+                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/10 text-xl font-bold text-orange-400">
+                                +
+                            </div>
+                            <h2 className="mb-1 text-lg font-bold text-white">
                                 Create a room
                             </h2>
+                            <p className="mb-5 text-sm text-zinc-500">
+                                Pick a player pool and invite a friend.
+                            </p>
+                            <label className={label} htmlFor="category">
+                                Category
+                            </label>
                             <select
-                                className="w-full mb-2 p-2 border rounded"
+                                id="category"
+                                className={`${input} mb-5`}
                                 value={category}
                                 onChange={(e) => setCategory(e.target.value)}
                             >
@@ -49,49 +118,73 @@ const Home = () => {
                                 ))}
                             </select>
                             <button
-                                className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold p-2 rounded transition cursor-pointer"
+                                className={`${btnPrimary} mt-auto w-full`}
                                 onClick={handleCreate}
                             >
-                                Create
+                                Create room
                             </button>
                         </div>
-                        <form onSubmit={handleJoin}>
-                            <h2 className="text-xl font-bold mb-2">
+                        <form
+                            className={`${card} flex flex-col p-6 transition hover:border-zinc-600`}
+                            onSubmit={handleJoin}
+                        >
+                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-800 text-xl font-bold text-zinc-300">
+                                #
+                            </div>
+                            <h2 className="mb-1 text-lg font-bold text-white">
                                 Join a room
                             </h2>
+                            <p className="mb-5 text-sm text-zinc-500">
+                                Enter the 4-letter code from your friend.
+                            </p>
+                            <label className={label} htmlFor="code">
+                                Room code
+                            </label>
                             <input
-                                className="w-full mb-2 p-2 border rounded uppercase"
+                                id="code"
+                                className={`${input} mb-5 text-center font-mono text-lg tracking-[0.5em] uppercase`}
                                 type="text"
-                                placeholder="Room code"
+                                placeholder="ABCD"
                                 maxLength={4}
                                 value={code}
                                 onChange={(e) => setCode(e.target.value)}
                                 required
                             />
                             <button
-                                className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold p-2 rounded transition cursor-pointer"
+                                className={`${btnSecondary} mt-auto w-full`}
                                 type="submit"
                             >
-                                Join
+                                Join room
                             </button>
                         </form>
-                    </div>
-                ) : (
-                    <div className="flex justify-center space-x-4">
-                        <Link
-                            to="/login"
-                            className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-2 rounded transition"
-                        >
-                            Login
-                        </Link>
-                        <Link
-                            to="/register"
-                            className="bg-green-500 hover:bg-green-600 text-white font-semibold px-6 py-2 rounded transition"
-                        >
-                            Register
-                        </Link>
-                    </div>
+                    </motion.div>
                 )}
+
+                <div className="border-t border-zinc-800 pt-10">
+                    <div className={`${eyebrow} mb-6 text-center`}>
+                        How it works
+                    </div>
+                    <div className="grid gap-8 sm:grid-cols-3">
+                        {STEPS.map((step, i) => (
+                            <motion.div
+                                key={step.title}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 + i * 0.1 }}
+                            >
+                                <div className="mb-3 text-4xl font-black text-zinc-700">
+                                    0{i + 1}
+                                </div>
+                                <h3 className="mb-1 font-semibold text-white">
+                                    {step.title}
+                                </h3>
+                                <p className="text-sm text-zinc-500">
+                                    {step.text}
+                                </p>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
             </div>
         </div>
     );

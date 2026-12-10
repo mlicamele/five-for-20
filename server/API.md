@@ -44,7 +44,13 @@ Public. Clears the `token` cookie. Always `200`.
 
 ### `PATCH /profile`
 
-**Login required.** Body: any of `{ "email", "role", "description" }`. Returns the updated profile.
+**Login required.** Body: any of `{ "email", "description" }`. Returns the updated profile.
+
+- `200`: updated profile
+- `400`: `{ "error": "Email is not a valid address" }`
+- `409`: `{ "error": "Email already in use" }`
+
+`role` is set once at registration and cannot be changed through this endpoint.
 
 ## Players
 
@@ -130,12 +136,15 @@ the socket, and an unauthenticated connection is rejected with `Error: Unauthori
 
 ### Client → server
 
-| Event         | Payload                 | Notes                                                                |
-| ------------- | ----------------------- | -------------------------------------------------------------------- |
-| `room:create` | `{ category?: string }` | Creates a room (default category `"all"`); caller becomes host.      |
-| `room:join`   | `{ code: string }`      | Joins a room by its 4-char code (case-insensitive). The game starts immediately: state jumps from `waiting` to `bidding` on the first player reveal. |
-| `bid`         | `{ amount: number }`    | Places a bid on the current player during the `bidding` phase.       |
-| `choose`      | `{ keep: boolean }`     | Keep or give the current player during the `choosing` phase.         |
+| Event                 | Payload                 | Notes                                                                                            |
+| --------------------- | ----------------------- | ------------------------------------------------------------------------------------------------ |
+| `room:create`         | `{ category?: string }` | Creates a room (default category `"all"`); caller becomes host.                                  |
+| `room:join`           | `{ code: string }`      | Joins a room by its 4-char code (case-insensitive). Does not start the game.                     |
+| `room:start`          | none                    | Host starts the game once both players are in. Phase goes from `waiting` to `bidding`.           |
+| `room:changeCategory` | `{ category: string }`  | Host switches the room's category while still in `waiting`.                                      |
+| `room:rejoin`         | none                    | After a finished game, either player can request a rematch. First click waits, second starts it. |
+| `bid`                 | `{ amount: number }`    | Places a bid on the current player during the `bidding` phase.                                   |
+| `choose`              | `{ keep: boolean }`     | Keep or give the current player during the `choosing` phase.                                     |
 
 ### Server → client
 
@@ -147,7 +156,7 @@ Common `room:error` messages (useful for the UI):
 
 - `"You are already in a room"`: socket tried `room:create` or `room:join` while already in one.
 - `"Invalid category"`: unknown category on `room:create`.
-- `"Room not found"`: `room:join` with a code that doesn't exist.
+- `"This room does not exist. It may have ended or expired."`: `room:join` with a code that doesn't exist.
 - `"Bidding on this player has closed"`: bid arrived after the deadline.
 - `"Bid must be more than $X"`: bid was not higher than the current high bid.
 - `"You only have $X left"`: bid exceeds remaining budget.
@@ -166,15 +175,16 @@ ignored, and the finished room stays in memory for 10 minutes so the result stay
 {
     code: string;           // 4-char room code
     category: string;
-    phase: "waiting" | "bidding" | "choosing" | "finished";
+    phase: "waiting" | "bidding" | "choosing" | "awarding" | "finished";
     seats: { username: string; budget: number; team: string[] }[];
     queue: string[];        // player ids still to auction
     current: string | null; // player id currently up
     highBid: { username: string; amount: number } | null;
     deadline: number | null;   // ms epoch; bidding timer
     skippedInARow: number;
-    chooser: string | null;    // username deciding keep/give
+    chooser: string | null;    // username deciding keep/give (or receiving in awarding phase)
     result: { gameId: string; game: GameResult } | null; // set once simulated
+    rejoinRequested: string | null; // username who requested a rematch, waiting for opponent
 }
 ```
 
